@@ -18,11 +18,11 @@ const giorni = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
 const giorniLabel = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 
 const colori: Record<string, string> = {
-  iyengar: '#9c9a66',
-  ashtanga: '#7a6b5f',
-  flow: '#b8a68e',
-  teen: '#d4b5a0',
-  workshop: '#bf9d70',
+  iyengar: 'var(--color-primary)',
+  ashtanga: 'var(--color-ashtanga)',
+  flow: 'var(--color-flow)',
+  teen: 'var(--color-teen)',
+  workshop: 'var(--color-secondary)',
 };
 
 const orari = [...new Set(lezioni.map(l => l.ora))].sort((a, b) => {
@@ -56,7 +56,7 @@ const orari = [...new Set(lezioni.map(l => l.ora))].sort((a, b) => {
               <td class="px-2 py-2 align-top">
                 {lezione ? (
                   <button
-                    class="schedule-cell w-full text-left rounded-[10px] transition-colors duration-200 hover:brightness-95 border border-[#e8e4df]"
+                    class="schedule-cell w-full text-left rounded-[10px] transition-colors duration-200 hover:brightness-95 border border-border"
                     data-lezione={JSON.stringify(lezione)}
                     style={`background: white; padding: 10px;`}
                   >

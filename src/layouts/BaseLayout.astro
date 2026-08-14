@@ -27,7 +27,7 @@ const canonical = canonicalUrl ?? `${siteUrl}${Astro.url.pathname}`;
 
 const localBusiness = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "HealthClub"],
+  "@type": ["LocalBusiness", "HealthClub", "YogaStudio"],
   "name": "Yoga Tribù",
   "url": "https://yogatribu.it",
   "telephone": "+393287675966",
@@ -131,8 +131,11 @@ if (schemaJsonLd) {
     ))}
   </head>
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-white focus:text-text-main focus:rounded-md focus:shadow-md focus:text-sm focus:font-medium">
+      Vai al contenuto
+    </a>
     <Header />
-    <main class="pt-[89px]">
+    <main id="main-content" class="pt-[89px]">
       <slot />
     </main>
     <Footer />

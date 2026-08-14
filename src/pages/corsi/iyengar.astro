@@ -68,7 +68,7 @@ const courseSchema = {
   <!-- A chi è dedicato -->
   <Section background="default" id="a-chi-e-dedicato">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">A chi è dedicato</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">A chi è dedicato</p>
       <Heading level={2} class="mb-16">Iyengar è per te se...</Heading>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
         <FeatureCard
@@ -92,20 +92,20 @@ const courseSchema = {
 
   <section class="bg-background-alt py-16 md:py-24">
     <div class="container-default">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">Cosa otterrai</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4 text-center">Cosa otterrai</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-0 text-center" style="font-family:'New York',serif;">Quello che cambia, nel tempo.</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 mese</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">I dolori più acuti iniziano a sparire.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 1 mese</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">I dolori più acuti iniziano a sparire.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 6 mesi</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Ti muovi diversamente. La gente se ne accorge.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 6 mesi</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">Ti muovi diversamente. La gente se ne accorge.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 anno</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Non sei più la stessa persona.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 1 anno</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">Non sei più la stessa persona.</p>
         </div>
       </div>
     </div>
@@ -114,7 +114,7 @@ const courseSchema = {
   <!-- Le pratiche (tabs) -->
   <Section background="default">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Le pratiche</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Le pratiche</p>
       <Heading level={2} class="mb-4">Tre pratiche, non tre livelli di difficoltà.</Heading>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed mb-12">
         Iyengar e Iyengar Avanzato alternano, giorno per giorno, un focus su forza e uno su flessibilità.
@@ -123,8 +123,8 @@ const courseSchema = {
 
       <!-- Segmented control tabs -->
       <div class="overflow-x-auto pb-2 mb-10">
-        <div class="iyengar-seg-container" style="position: relative; display: inline-flex; background: #e8e4df; border-radius: 9999px; padding: 4px; gap: 2px;" role="tablist">
-          <div id="iyengar-indicator" style="position: absolute; top: 4px; bottom: 4px; background: #9c9a66; border-radius: 9999px; transition: transform 300ms cubic-bezier(0.65,0,0.35,1), width 300ms cubic-bezier(0.65,0,0.35,1); pointer-events: none;"></div>
+        <div class="iyengar-seg-container" style="position: relative; display: inline-flex; background: var(--color-border); border-radius: 9999px; padding: 4px; gap: 2px;" role="tablist">
+          <div id="iyengar-indicator" style="position: absolute; top: 4px; bottom: 4px; background: var(--color-primary); border-radius: 9999px; transition: transform 300ms cubic-bezier(0.65,0,0.35,1), width 300ms cubic-bezier(0.65,0,0.35,1); pointer-events: none;"></div>
           {[
             { id: 'iyengar', label: 'Iyengar' },
             { id: 'avanzato', label: 'Iyengar Avanzato' },
@@ -134,8 +134,10 @@ const courseSchema = {
               class="tab-btn"
               role="tab"
               aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls={`panel-${id}`}
+              id={`tab-${id}`}
               data-tab={id}
-              style={`position: relative; z-index: 1; padding: 10px 20px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${i === 0 ? 'white' : '#6b6b6b'};`}
+              style={`position: relative; z-index: 1; padding: 10px 20px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${i === 0 ? 'white' : 'var(--color-text-secondary)'};`}
             >
               {label}
             </button>
@@ -182,18 +184,18 @@ const courseSchema = {
           wa: 'Ciao! Vorrei prenotare una lezione di SOS Dolori.',
         },
       ].map(({ id, nome, sub, intro, adatto, cosa, varianti, wa, warning }, i) => (
-        <div class="tab-panel" data-panel={id} style={i !== 0 ? 'display:none;' : ''}>
+        <div class="tab-panel" role="tabpanel" id={`panel-${id}`} aria-labelledby={`tab-${id}`} data-panel={id} style={i !== 0 ? 'display:none;' : ''}>
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-12 lg:gap-16 items-start">
             <!-- Testo descrittivo: order-2 su mobile, order-1 su desktop -->
             <div class="order-2 lg:order-1">
               <h3 class="font-serif text-[36px] text-text-main leading-tight mb-1">{nome}</h3>
               <p class="text-text-secondary text-sm uppercase tracking-[0.1em] mb-5">{sub}</p>
               <p class="text-base text-text-secondary leading-relaxed mb-6">{intro}</p>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Adatto a:</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Adatto a:</p>
               <ul class="flex flex-col gap-1.5 mb-6">
                 {adatto.map(a => <li class="text-sm text-text-secondary">· {a}</li>)}
               </ul>
-              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Cosa succede a lezione:</p>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Cosa succede a lezione:</p>
               <p class="text-sm text-text-secondary leading-relaxed mb-4">{cosa}</p>
               {warning && (
                 <p class="text-sm text-error bg-error/5 border border-error/20 rounded-lg px-4 py-3">
@@ -202,21 +204,21 @@ const courseSchema = {
               )}
             </div>
             <!-- Box info: order-1 su mobile (priorità), order-2 su desktop -->
-            <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid #e8e4df; border-radius: 18px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-              <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #9c9a66; margin-bottom: 16px;">{sub}</p>
+            <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card);">
+              <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); margin-bottom: 16px;">{sub}</p>
               {varianti.map((v) => (
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-                  <span style="font-size: 14px; color: #6b6b6b;">{v.label}</span>
-                  <span style="font-size: 14px; color: #2a2a2a; text-align: right; max-width: 60%;">{v.quando}</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+                  <span style="font-size: 14px; color: var(--color-text-secondary);">{v.label}</span>
+                  <span style="font-size: 14px; color: var(--color-text-main); text-align: right; max-width: 60%;">{v.quando}</span>
                 </div>
               ))}
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-                <span style="font-size: 14px; color: #6b6b6b;">Durata</span>
-                <span style="font-size: 14px; color: #2a2a2a;">~75 min</span>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+                <span style="font-size: 14px; color: var(--color-text-secondary);">Durata</span>
+                <span style="font-size: 14px; color: var(--color-text-main);">~75 min</span>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0;">
-                <span style="font-size: 14px; color: #6b6b6b;">Insegnante</span>
-                <span style="font-size: 14px; color: #2a2a2a;">Glenda</span>
+                <span style="font-size: 14px; color: var(--color-text-secondary);">Insegnante</span>
+                <span style="font-size: 14px; color: var(--color-text-main);">Glenda</span>
               </div>
               <div style="display: flex; justify-content: center; margin-top: 24px;">
                 <Button
@@ -238,7 +240,7 @@ const courseSchema = {
   <Section background="alt">
     <Container>
       <div style="max-width: 760px; margin: 0 auto;">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Perché scegliere Iyengar</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Perché scegliere Iyengar</p>
         <Heading level={2} class="mb-8">Una pratica che lavora sulla causa.</Heading>
         <div class="space-y-4 text-base text-text-secondary leading-relaxed mb-10">
           <p>L'Iyengar Yoga è noto per l'uso di supporti come mattoncini, cinture e coperte, che non sono facilitazioni ma strumenti di precisione. Permettono a ogni corpo di accedere alla postura corretta, indipendentemente dalla flessibilità di partenza.</p>
@@ -254,10 +256,10 @@ const courseSchema = {
   <!-- Insegnanti -->
   <Section background="default">
     <Container class="text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Gli insegnanti</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Gli insegnanti</p>
       <Heading level={2} class="mb-4">Le persone che ti guideranno.</Heading>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed mb-12 mx-auto">
-        Insegnanti qualificati e con esperienza.
+        Glenda insegna Iyengar dal 2008, con formazione diretta al metodo.
       </p>
       <div class="flex justify-center mb-8">
         <TeacherCard nome="Glenda" stili="Iyengar Yoga" link="/insegnanti/glenda" foto="/images/insegnanti/glenda.webp" />
@@ -269,41 +271,41 @@ const courseSchema = {
   <!-- Come si svolge -->
   <section class="bg-background-alt py-16 md:py-24">
     <div class="container-default">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua prima volta</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">La tua prima volta</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Cosa aspettarti in studio.</h2>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed">Perché iniziare a praticare non deve essere fonte di stress.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Ti diamo il tempo di cambiarti e ambientarti prima che la lezione inizi.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">01</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Ti diamo il tempo di cambiarti e ambientarti prima che la lezione inizi.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">02</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Ti accogliamo</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Parliamo del tuo livello, di eventuali dolori o limitazioni. Adattiamo la pratica a te.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">02</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Ti accogliamo</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Parliamo del tuo livello, di eventuali dolori o limitazioni. Adattiamo la pratica a te.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">03</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Pratica guidata</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">L'insegnante guida ogni passaggio. Non sei mai solo: se non sai una posizione, te la mostriamo.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">03</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Pratica guidata</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">L'insegnante guida ogni passaggio. Non sei mai solo: se non sai una posizione, te la mostriamo.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">04</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Rilassamento finale</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Ogni lezione finisce con Savasana, il rilassamento profondo sul tappetino. Esci sereno e ricaricato.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">04</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Rilassamento finale</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Ogni lezione finisce con Savasana, il rilassamento profondo sul tappetino. Esci sereno e ricaricato.</p>
         </div>
       </div>
     </div>
@@ -314,28 +316,28 @@ const courseSchema = {
     <Container size="narrow">
       <Heading level={2} class="text-center mb-12">Vieni leggero.</Heading>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-10">
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-7 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-7 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]" data-reveal>
-          <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa lasciare a casa</h3>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:var(--color-text-main);">Cosa lasciare a casa</h3>
           <ul class="space-y-3">
             {['Tappetino', 'Mattoncini, cinture', 'Coperte', 'Ansie'].map(item => (
-              <li class="flex items-center gap-3 text-sm text-[#2a2a2a]">
-                <span class="text-[#c89797] flex-shrink-0">✕</span>{item}
+              <li class="flex items-center gap-3 text-sm text-text-main">
+                <span class="text-donna-gravidanza flex-shrink-0">✕</span>{item}
               </li>
             ))}
           </ul>
         </div>
-        <div class="bg-white border border-[#9c9a66]/30 rounded-[18px] px-7 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-primary/30 rounded-card px-7 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]" data-reveal data-reveal-delay="100">
-          <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa trovi qui</h3>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:var(--color-text-main);">Cosa trovi qui</h3>
           <ul class="space-y-3">
             {['Tappetini di qualità', 'Mattoncini, cinture', 'Coperte, sedie', 'Spogliatoio'].map(item => (
-              <li class="flex items-center gap-3 text-sm text-[#2a2a2a]">
-                <span class="text-[#9c9a66] flex-shrink-0">✓</span>{item}
+              <li class="flex items-center gap-3 text-sm text-text-main">
+                <span class="text-primary flex-shrink-0">✓</span>{item}
               </li>
             ))}
           </ul>
@@ -367,7 +369,7 @@ const courseSchema = {
   <!-- Orari -->
   <Section background="alt">
     <Container class="text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Orari</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Orari</p>
       <Heading level={2} class="mb-16">Quando praticare Iyengar.</Heading>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[1040px] mx-auto text-left">
         {[
@@ -383,8 +385,8 @@ const courseSchema = {
           { tag: 'CORPO & DOLORI', orario: 'Giovedì 8:45' },
           { tag: 'AVANZATO · FORZA', orario: 'Giovedì 13:00' },
         ].map(({ tag, orario }) => (
-          <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
-            <p class="text-tiny uppercase tracking-widest" style="color: #9c9a66;">{tag}</p>
+          <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+            <p class="text-tiny uppercase tracking-widest" style="color: var(--color-primary);">{tag}</p>
             <p class="font-serif text-xl text-text-main">{orario}</p>
           </div>
         ))}
@@ -431,7 +433,7 @@ const courseSchema = {
       tabs.forEach(t => {
         const active = t.dataset.tab === id;
         t.setAttribute('aria-selected', active ? 'true' : 'false');
-        t.style.color = active ? 'white' : '#6b6b6b';
+        t.style.color = active ? 'white' : 'var(--color-text-secondary)';
         if (active) positionIndicator(t);
       });
       panels.forEach(p => {

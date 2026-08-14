@@ -25,7 +25,7 @@ const giorniShort: Record<string, string> = {
 };
 
 const colori: Record<string, string> = {
-  iyengar: '#9c9a66', ashtanga: '#7a6b5f', flow: '#b8a68e', teen: '#d4b5a0', workshop: '#bf9d70',
+  iyengar: 'var(--color-primary)', ashtanga: 'var(--color-ashtanga)', flow: 'var(--color-flow)', teen: 'var(--color-teen)', workshop: 'var(--color-secondary)',
 };
 
 const today = new Date().getDay();
@@ -63,7 +63,7 @@ const defaultDay = giorni[dayMap[today]] ?? 'lun';
             <div class="flex flex-col gap-3">
               {mattina.map(l => (
                 <button
-                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-[#e8e4df]"
+                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-border"
                   data-lezione={JSON.stringify(l)}
                 >
                   <p class="text-tiny uppercase tracking-widest font-semibold" style={`color: ${colori[l.stile]};`}>{l.tipo.startsWith('Avanzato · ') ? `${l.stile} avanzato` : l.stile}</p>
@@ -82,7 +82,7 @@ const defaultDay = giorni[dayMap[today]] ?? 'lun';
             <div class="flex flex-col gap-3">
               {pomeriggio.map(l => (
                 <button
-                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-[#e8e4df]"
+                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-border"
                   data-lezione={JSON.stringify(l)}
                 >
                   <p class="text-tiny uppercase tracking-widest font-semibold" style={`color: ${colori[l.stile]};`}>{l.tipo.startsWith('Avanzato · ') ? `${l.stile} avanzato` : l.stile}</p>
@@ -101,7 +101,7 @@ const defaultDay = giorni[dayMap[today]] ?? 'lun';
             <div class="flex flex-col gap-3">
               {sera.map(l => (
                 <button
-                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-[#e8e4df]"
+                  class="schedule-cell w-full text-left rounded-[10px] p-4 bg-white border border-border"
                   data-lezione={JSON.stringify(l)}
                 >
                   <p class="text-tiny uppercase tracking-widest font-semibold" style={`color: ${colori[l.stile]};`}>{l.tipo.startsWith('Avanzato · ') ? `${l.stile} avanzato` : l.stile}</p>

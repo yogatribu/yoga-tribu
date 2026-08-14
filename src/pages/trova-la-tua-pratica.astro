@@ -93,7 +93,7 @@ const risultati = {
           <button
             id="quiz-back"
             class="group inline-flex items-center gap-1 mt-3"
-            style="display:none; color:#9c9a66; font-size:14px; font-family:Inter,sans-serif; font-weight:400; background:none; border:none; cursor:pointer; padding:0;"
+            style="display:none; color:var(--color-primary); font-size:14px; font-family:Inter,sans-serif; font-weight:400; background:none; border:none; cursor:pointer; padding:0;"
           >
             <span style="text-decoration:none;">‹</span>
             <span class="group-hover:underline">Domanda precedente</span>
@@ -130,10 +130,10 @@ const risultati = {
       <!-- Stato: risultato -->
       <div id="quiz-risultato" style="display:none">
         <div class="text-center py-4">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua pratica</p>
-          <h2 id="res-headline" class="font-serif text-[44px] md:text-[56px] text-[#2a2a2a] leading-tight mb-5"
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">La tua pratica</p>
+          <h2 id="res-headline" class="font-serif text-[44px] md:text-[56px] text-text-main leading-tight mb-5"
               style="font-family:'New York',serif;"></h2>
-          <p id="res-descrizione" class="text-base text-[#6b6b6b] leading-relaxed max-w-md mx-auto mb-8"></p>
+          <p id="res-descrizione" class="text-base text-text-secondary leading-relaxed max-w-md mx-auto mb-8"></p>
           <div class="flex flex-col sm:flex-row items-center gap-4 justify-center mb-8">
             <Button id="res-link-corso" variant="primary" size="lg" href="#">
               Scopri
@@ -144,7 +144,7 @@ const risultati = {
           </div>
           <button id="quiz-reset"
             class="group inline-flex items-center gap-1"
-            style="color:#9c9a66; font-size:14px; font-family:Inter,sans-serif; font-weight:400; background:none; border:none; cursor:pointer; padding:0;">
+            style="color:var(--color-primary); font-size:14px; font-family:Inter,sans-serif; font-weight:400; background:none; border:none; cursor:pointer; padding:0;">
             <span class="group-hover:underline">Rifai il test</span><span style="text-decoration:none;">‹</span>
           </button>
         </div>

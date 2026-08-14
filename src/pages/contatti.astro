@@ -14,22 +14,6 @@ import Divider from '../components/ui/Divider.astro';
 <BaseLayout
   title="Contatti · Yoga Tribù"
   description="Contatta Yoga Tribù a Bassano del Grappa. Scrivici su WhatsApp per informazioni su lezioni, abbonamenti o per venire a trovarci."
-  schemaJsonLd={{
-    "@context": "https://schema.org",
-    "@type": "YogaStudio",
-    "name": "Yoga Tribù",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Giuseppe Mazzini 1",
-      "addressLocality": "San Giuseppe",
-      "addressRegion": "VI",
-      "postalCode": "36022",
-      "addressCountry": "IT"
-    },
-    "telephone": "+393287675966",
-    "url": "https://yogatribu.it",
-    "openingHours": ["Mo 07:00-21:00", "Tu 08:45-20:30", "We 07:30-21:00", "Th 13:00-20:30", "Fr 07:00-08:30", "Sa 08:30-12:00", "Su 17:30-19:00"]
-  }}
 >
   <!-- Hero -->
   <Section background="default" size="compact" class="!pt-16 !pb-12 md:!pt-24 md:!pb-16">
@@ -54,7 +38,7 @@ import Divider from '../components/ui/Divider.astro';
 
           <!-- WhatsApp · principale -->
           <div class="mb-10">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">WhatsApp (preferito)</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">WhatsApp (preferito)</p>
             <a
               href="https://wa.me/393287675966"
               target="_blank"
@@ -76,13 +60,13 @@ import Divider from '../components/ui/Divider.astro';
 
           <!-- Email -->
           <div class="mb-10">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Email</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Email</p>
             <a
               href="mailto:info@yogatribu.it"
               class="inline-flex items-center gap-3 group"
             >
               <div class="w-10 h-10 rounded-full border border-border flex items-center justify-center flex-shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9c9a66" stroke-width="1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-primary" stroke-width="1.5">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
@@ -98,10 +82,10 @@ import Divider from '../components/ui/Divider.astro';
 
           <!-- Indirizzo -->
           <div class="mb-10">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Dove siamo</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Dove siamo</p>
             <div class="flex items-start gap-3">
               <div class="w-10 h-10 rounded-full border border-border flex items-center justify-center flex-shrink-0 mt-0.5">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9c9a66" stroke-width="1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-primary" stroke-width="1.5">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
@@ -122,8 +106,8 @@ import Divider from '../components/ui/Divider.astro';
         <div class="space-y-10">
           <!-- Placeholder mappa -->
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Come arrivare</p>
-            <div class="aspect-[4/3] rounded-[18px] overflow-hidden">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Come arrivare</p>
+            <div class="aspect-[4/3] rounded-card overflow-hidden">
               <iframe
                 src="https://maps.google.com/maps?q=Yoga%20Trib%C3%B9%2C%20Via%20Giuseppe%20Mazzini%201%2C%2036022%20San%20Giuseppe%20(VI)&z=16&output=embed"
                 width="100%"
@@ -144,9 +128,9 @@ import Divider from '../components/ui/Divider.astro';
           </div>
 
           <!-- Box WhatsApp -->
-          <div class="bg-white border border-[#e8e4df] rounded-[18px] p-7">
-            <p class="text-[11px] uppercase tracking-[0.1em] text-[#9c9a66] mb-4">SCRIVI SU WHATSAPP</p>
-            <p class="text-base text-[#6b6b6b] leading-[1.6] mb-6">Il modo più veloce per parlare con noi. Ti rispondiamo entro poche ore.</p>
+          <div class="bg-white border border-border rounded-card p-7">
+            <p class="text-[11px] uppercase tracking-[0.1em] text-primary mb-4">SCRIVI SU WHATSAPP</p>
+            <p class="text-base text-text-secondary leading-[1.6] mb-6">Il modo più veloce per parlare con noi. Ti rispondiamo entro poche ore.</p>
             <div class="flex justify-center">
               <Button variant="primary" size="md" href="https://wa.me/393287675966?text=Ciao%2C%20vorrei%20sapere%20di%20più%20su%20Yoga%20Tribù" external={true}>
                 Apri WhatsApp
@@ -163,7 +147,7 @@ import Divider from '../components/ui/Divider.astro';
     <Container>
       <div class="flex flex-col md:flex-row items-center justify-between gap-8">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">SEGUICI</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">SEGUICI</p>
           <div class="flex gap-6 flex-wrap">
             <a
               href="https://instagram.com/yoga__tribu"

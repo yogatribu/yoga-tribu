@@ -18,14 +18,14 @@ const {
   bullets,
   link,
   image = 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=600&q=80',
-  accentColor = '#9c9a66',
+  accentColor = 'var(--color-primary)',
 } = Astro.props;
 ---
 
 <a
   href={link}
   class="group block bg-white border border-border overflow-hidden transition-all duration-250 hover:-translate-y-1 hover:shadow-hover"
-  style={`--accent: ${accentColor}; border-radius: 22px;`}
+  style={`--accent: ${accentColor}; border-radius: var(--radius-card-lg);`}
 >
   <div class="aspect-[4/5] overflow-hidden">
     <img

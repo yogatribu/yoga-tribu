@@ -90,7 +90,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
   <!-- Hero -->
   <div
     data-hero
-    class="relative flex items-center overflow-hidden bg-[#2a2a2a]"
+    class="relative flex items-center overflow-hidden bg-text-main"
     style="min-height: 80vh;"
   >
     <img
@@ -116,7 +116,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
     <Container>
       <a href="/eventi/estate-in-villa" class="block group cursor-pointer transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div class="aspect-[4/3] rounded-[22px] overflow-hidden">
+          <div class="aspect-[4/3] rounded-card-lg overflow-hidden">
             <img
               src="/images/estate_in_villa.webp"
               alt="Estate in Villa · Yoga Tribù"
@@ -132,15 +132,15 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
             </p>
             <div class="flex flex-wrap gap-6 text-sm">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Periodo</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Periodo</p>
                 <p class="text-text-main font-medium">Giugno - Settembre 2026</p>
               </div>
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Durata</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Durata</p>
                 <p class="text-text-main font-medium">Lun - Gio · 4 lezioni a settimana</p>
               </div>
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Prezzi</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Prezzi</p>
                 <p class="text-text-main font-medium">75€ / 5 lezioni · 20€ a lezione</p>
               </div>
             </div>
@@ -165,7 +165,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
               href={`/eventi/ritiri/${slug}`}
               class="block group h-full"
             >
-              <div class="h-full bg-background rounded-[22px] overflow-hidden border border-border hover:border-primary/30 hover:shadow-md transition-all duration-200">
+              <div class="h-full bg-background rounded-card-lg overflow-hidden border border-border hover:border-primary/30 hover:shadow-md transition-all duration-200">
                 <div class="h-full grid grid-cols-1 md:grid-cols-[280px_1fr] gap-0">
                   {/* Su desktop l'immagine è fuori flusso: così è il contenuto a
                       determinare l'altezza della card, anche con foto verticali. */}
@@ -182,29 +182,29 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
                       <div class="flex items-start justify-between gap-4 mb-3">
                         <h3 class="font-serif text-[26px] text-text-main leading-tight md:min-h-[2.5em]">{ritiro.data.title}</h3>
                         {esaurito && (
-                          <span class="bg-[#2a2a2a] text-white text-[11px] font-semibold uppercase tracking-[0.1em] px-3 py-1 rounded-full whitespace-nowrap">Sold out</span>
+                          <span class="bg-text-main text-white text-[11px] font-semibold uppercase tracking-[0.1em] px-3 py-1 rounded-full whitespace-nowrap">Sold out</span>
                         )}
                         {scarsita && (
-                          <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-[#c95a4a] px-3 py-1 rounded-full whitespace-nowrap">Ultimi {postiRimasti} posti</span>
+                          <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-error px-3 py-1 rounded-full whitespace-nowrap">Ultimi {postiRimasti} posti</span>
                         )}
                       </div>
                       <p class="text-text-secondary text-sm leading-relaxed mb-6">{ritiro.data.descrizione_breve}</p>
                     </div>
                     <div class="flex flex-wrap gap-6 text-sm">
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Date</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Date</p>
                         <p class="text-text-main">{formatDataBreve(ritiro.data.date_inizio)} - {formatData(ritiro.data.date_fine)}</p>
                       </div>
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Luogo</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Luogo</p>
                         <p class="text-text-main">{ritiro.data.location}</p>
                       </div>
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Quota</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Quota</p>
                         <p class="text-text-main font-medium">€{ritiro.data.prezzo}</p>
                       </div>
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Insegnanti</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Insegnanti</p>
                         <p class="text-text-main">{ritiro.data.insegnanti.join(' · ')}</p>
                       </div>
                     </div>
@@ -231,9 +231,9 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
           {seminariOrdinati.map((s) => (
             <a
               href={`/eventi/seminari/${s.slug}`}
-              class="group h-full flex flex-col bg-background-alt border border-border rounded-[22px] p-8 hover:border-primary/30 hover:shadow-md transition-all duration-200"
+              class="group h-full flex flex-col bg-background-alt border border-border rounded-card-lg p-8 hover:border-primary/30 hover:shadow-md transition-all duration-200"
             >
-              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">
                 Con {s.data.ospite}
               </p>
               <h3 class="font-serif text-[26px] text-text-main leading-tight mb-3">{s.data.title}</h3>
@@ -241,18 +241,18 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
               <Divider class="mb-5" />
               <div class="flex flex-wrap gap-6 text-sm mb-5">
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Date</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Date</p>
                   <p class="text-text-main">{formatIntervallo(s.data.data_inizio, s.data.data_fine)}</p>
                 </div>
                 {s.data.luogo && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Luogo</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Luogo</p>
                     <p class="text-text-main">{s.data.luogo}</p>
                   </div>
                 )}
                 {s.data.prezzo != null && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Quota</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Quota</p>
                     <p class="text-text-main font-medium">€{s.data.prezzo}</p>
                   </div>
                 )}
@@ -290,11 +290,11 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {incontriOrdinati.map((i) => (
-            <div class="bg-background border border-border rounded-[22px] p-6">
+            <div class="bg-background border border-border rounded-card-lg p-6">
               <div class="flex items-start justify-between gap-3 mb-3">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66]">{i.data.tipo}</span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{i.data.tipo}</span>
                 {i.data.prenotazione_obbligatoria && (
-                  <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-[#9c9a66] px-3 py-1 rounded-full whitespace-nowrap">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-primary px-3 py-1 rounded-full whitespace-nowrap">
                     Su prenotazione
                   </span>
                 )}
@@ -304,24 +304,24 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
               <Divider class="mb-5" />
               <div class="grid grid-cols-2 gap-3 text-sm">
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Data</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Data</p>
                   <p class="text-text-main">{formatData(i.data.data)}</p>
                 </div>
                 {i.data.con && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Con</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Con</p>
                     <p class="text-text-main">{i.data.con}</p>
                   </div>
                 )}
                 {i.data.luogo && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Luogo</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Luogo</p>
                     <p class="text-text-main">{i.data.luogo}</p>
                   </div>
                 )}
                 {i.data.prezzo != null && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Quota</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Quota</p>
                     <p class="text-text-main font-medium">€{i.data.prezzo}</p>
                   </div>
                 )}
@@ -359,44 +359,44 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
           {workshopsConStato.map(({ entry: ws, slug, postiRimasti, esaurito, scarsita }) => (
             <a
               href={`/eventi/workshop/${slug}`}
-              class="group block bg-background-alt border border-border rounded-[22px] overflow-hidden hover:border-primary/30 hover:shadow-md transition-all duration-200"
+              class="group block bg-background-alt border border-border rounded-card-lg overflow-hidden hover:border-primary/30 hover:shadow-md transition-all duration-200"
             >
               <div class="p-6">
                 <div class="flex items-start justify-between gap-3 mb-3">
                   <h3 class="font-serif text-[22px] text-text-main leading-tight">{ws.data.title}</h3>
                   {esaurito && (
-                    <span class="text-tiny uppercase text-[#9c9a66] border border-border px-2 py-0.5 rounded-full whitespace-nowrap">Esaurito</span>
+                    <span class="text-tiny uppercase text-primary border border-border px-2 py-0.5 rounded-full whitespace-nowrap">Esaurito</span>
                   )}
                   {scarsita && (
-                    <span class="text-tiny uppercase text-[#c95a4a] border border-[#c95a4a]/30 px-2 py-0.5 rounded-full whitespace-nowrap">{postiRimasti} posti</span>
+                    <span class="text-tiny uppercase text-error border border-error/30 px-2 py-0.5 rounded-full whitespace-nowrap">{postiRimasti} posti</span>
                   )}
                 </div>
                   <p class="text-text-secondary text-sm leading-relaxed mb-6">{ws.data.descrizione_breve}</p>
                   <Divider class="mb-5" />
                   <div class="grid grid-cols-2 gap-3 text-sm">
                     <div>
-                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Data</p>
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Data</p>
                       <p class="text-text-main">{formatData(ws.data.data)}</p>
                     </div>
                     <div>
-                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Orario</p>
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Orario</p>
                       <p class="text-text-main">{ws.data.orario}</p>
                     </div>
                     {ws.data.luogo && (
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Luogo</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Luogo</p>
                         <p class="text-text-main">{ws.data.luogo}</p>
                       </div>
                     )}
                     {ws.data.insegnante && (
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Insegnante</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Insegnante</p>
                         <p class="text-text-main">{ws.data.insegnante}</p>
                       </div>
                     )}
                     {(ws.data.prezzo_iscritti ?? ws.data.prezzo) != null && (
                       <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Quota</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1">Quota</p>
                         <p class="text-text-main font-medium">€{ws.data.prezzo_iscritti ?? ws.data.prezzo}</p>
                       </div>
                     )}

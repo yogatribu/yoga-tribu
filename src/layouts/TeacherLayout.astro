@@ -101,7 +101,7 @@ const hasFilosofia = filosofiaSinistra.length > 0 && filosofiaDestra.length > 0;
 <BaseLayout title={title} description={description} schemaJsonLd={schema} noindex={noindex}>
 
   <!-- 1. Hero -->
-  <div data-hero class="relative overflow-hidden bg-[#2a2a2a]" style="min-height: 60vh;">
+  <div data-hero class="relative overflow-hidden bg-text-main" style="min-height: 60vh;">
     <div class="relative container-default flex items-end" style="min-height: 60vh; padding-bottom: 4rem;">
       <div class="max-w-xl">
         <p class="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/70 mb-4">{ruolo}</p>
@@ -127,7 +127,7 @@ const hasFilosofia = filosofiaSinistra.length > 0 && filosofiaDestra.length > 0;
               loading="lazy"
             />
           </div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">{labelFormazione}</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">{labelFormazione}</p>
           <ul class="space-y-2 mb-8">
             {formazione.map(c => (
               <li class="text-sm text-text-secondary flex gap-2">
@@ -191,7 +191,7 @@ const hasFilosofia = filosofiaSinistra.length > 0 && filosofiaDestra.length > 0;
       ) : (
         <div class={lezioniContainerClass}>
           {lezioni.map(l => (
-            <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default">
+            <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover cursor-default">
               <p class="text-tiny uppercase tracking-widest" style={`color: ${coloreAccento};`}>{l.tipo}</p>
               <p class="font-serif text-xl text-text-main">{l.giorno} {l.ora}</p>
             </div>

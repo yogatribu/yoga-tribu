@@ -22,7 +22,7 @@ import Button from '../ui/Button.astro';
   >
     <button
       id="schedule-modal-close"
-      class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center text-[#6b6b6b] hover:bg-[#f9f5f0] rounded-full transition-colors"
+      class="absolute top-4 right-4 w-9 h-9 flex items-center justify-center text-text-secondary hover:bg-background rounded-full transition-colors"
       aria-label="Chiudi"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -32,28 +32,28 @@ import Button from '../ui/Button.astro';
     </button>
 
     <p id="modal-stile" class="text-xs font-semibold uppercase tracking-[0.1em] mb-2"></p>
-    <h3 id="modal-tipo" class="font-serif text-2xl font-medium text-[#2a2a2a]" style="font-family:'New York',serif;"></h3>
+    <h3 id="modal-tipo" class="font-serif text-2xl font-medium text-text-main" style="font-family:'New York',serif;"></h3>
 
     <div class="space-y-0 mt-4">
-      <div class="flex justify-between py-3 border-b border-[#e8e4df]">
-        <span class="text-sm text-[#6b6b6b]">Quando</span>
-        <span id="modal-giorno-ora" class="text-sm text-[#2a2a2a]"></span>
+      <div class="flex justify-between py-3 border-b border-border">
+        <span class="text-sm text-text-secondary">Quando</span>
+        <span id="modal-giorno-ora" class="text-sm text-text-main"></span>
       </div>
-      <div class="flex justify-between py-3 border-b border-[#e8e4df]">
-        <span class="text-sm text-[#6b6b6b]">Insegnante</span>
-        <span id="modal-insegnante" class="text-sm text-[#2a2a2a]"></span>
+      <div class="flex justify-between py-3 border-b border-border">
+        <span class="text-sm text-text-secondary">Insegnante</span>
+        <span id="modal-insegnante" class="text-sm text-text-main"></span>
       </div>
-      <div class="flex justify-between py-3 border-b border-[#e8e4df]">
-        <span class="text-sm text-[#6b6b6b]">Durata</span>
-        <span id="modal-durata" class="text-sm text-[#2a2a2a]"></span>
+      <div class="flex justify-between py-3 border-b border-border">
+        <span class="text-sm text-text-secondary">Durata</span>
+        <span id="modal-durata" class="text-sm text-text-main"></span>
       </div>
       <div class="flex justify-between py-3">
-        <span class="text-sm text-[#6b6b6b]">Capienza</span>
-        <span class="text-sm text-[#2a2a2a]">15 persone</span>
+        <span class="text-sm text-text-secondary">Capienza</span>
+        <span class="text-sm text-text-main">15 persone</span>
       </div>
     </div>
 
-    <p id="modal-descrizione" class="text-sm text-[#6b6b6b] leading-relaxed mt-5 mb-5"></p>
+    <p id="modal-descrizione" class="text-sm text-text-secondary leading-relaxed mt-5 mb-5"></p>
 
     <div class="mt-6 flex justify-center">
       <Button id="modal-link-corso" variant="primary" size="md" href="#"></Button>
@@ -81,7 +81,7 @@ import Button from '../ui/Button.astro';
   };
 
   const stileColors: Record<string, string> = {
-    iyengar: '#9c9a66', ashtanga: '#7a6b5f', flow: '#b8a68e', teen: '#d4b5a0', workshop: '#bf9d70',
+    iyengar: 'var(--color-primary)', ashtanga: 'var(--color-ashtanga)', flow: 'var(--color-flow)', teen: 'var(--color-teen)', workshop: 'var(--color-secondary)',
   };
 
   const descrizioni: Record<string, string> = {
@@ -103,7 +103,7 @@ import Button from '../ui/Button.astro';
     const isAvanzato = lezione.tipo.startsWith('Avanzato · ');
     const stileEl = document.getElementById('modal-stile')!;
     stileEl.textContent = (isAvanzato ? `${lezione.stile} avanzato` : lezione.stile).toUpperCase();
-    stileEl.style.color = stileColors[lezione.stile] ?? '#9c9a66';
+    stileEl.style.color = stileColors[lezione.stile] ?? 'var(--color-primary)';
 
     (document.getElementById('modal-tipo')!).textContent = isAvanzato ? lezione.tipo.replace('Avanzato · ', '') : lezione.tipo;
     (document.getElementById('modal-giorno-ora')!).textContent = `${giorniLabel[lezione.giorno] ?? lezione.giorno} · ${lezione.ora}`;

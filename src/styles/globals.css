@@ -2,6 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Token colore/raggio/ombra: unica fonte di verità, rispecchia tailwind.config.cjs.
+   Usati sia dalle utility Tailwind (via config) sia da style="" e <style> scoped,
+   dove le classi non arrivano: qui il valore si aggiorna in un solo posto. */
+:root {
+  --color-primary: #7a7850;
+  --color-secondary: #bf9d70;
+  --color-background: #f9f5f0;
+  --color-background-alt: #faf8f5;
+  --color-ashtanga: #7a6b5f;
+  --color-flow: #b8a68e;
+  --color-teen: #d4b5a0;
+  --color-donna-gravidanza: #c89797;
+  --color-text-main: #2a2a2a;
+  --color-text-secondary: #6b6b6b;
+  --color-border: #e8e4df;
+  --color-error: #c95a4a;
+  --color-success: #7a9d6e;
+
+  --radius-card: 18px;
+  --radius-card-lg: 22px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+
 @layer base {
   @font-face {
     font-family: 'New York';
@@ -56,16 +80,19 @@
   h1, h2, h3, h4 {
     @apply font-serif text-text-main;
     line-height: 1.2;
-    letter-spacing: -0.01em;
   }
+  h1 { letter-spacing: -0.025em; }
+  h2 { letter-spacing: -0.02em; }
+  h3 { letter-spacing: -0.015em; }
+  h4 { letter-spacing: -0.01em; }
 
   ::selection {
-    background-color: #9c9a66;
+    background-color: var(--color-primary);
     color: white;
   }
 
   :focus-visible {
-    outline: 2px solid #9c9a66;
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
@@ -84,8 +111,8 @@
   /* Task 9: Custom scrollbar */
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: #9c9a66; border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #bf9d70; }
+  ::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-secondary); }
 
   /* Task 6: Link underline animation (apply class .text-link) */
   .text-link {
@@ -117,7 +144,7 @@
 
   /* Task 4: Button shimmer on primary CTAs */
   .btn-shimmer {
-    background-image: linear-gradient(90deg, #9c9a66 0%, #b8b69a 40%, #9c9a66 80%);
+    background-image: linear-gradient(90deg, var(--color-primary) 0%, #b8b69a 40%, var(--color-primary) 80%);
     background-size: 200% 100%;
     transition: background-position 400ms ease, transform 100ms ease;
   }
@@ -126,7 +153,7 @@
 }
 
 /* Firefox scrollbar */
-* { scrollbar-width: thin; scrollbar-color: #9c9a66 transparent; }
+* { scrollbar-width: thin; scrollbar-color: var(--color-primary) transparent; }
 
 @layer utilities {
   .container-narrow {

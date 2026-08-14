@@ -38,11 +38,11 @@ const {
     display: flex;
     flex-direction: column;
     background: white;
-    border: 1px solid #e8e4df;
-    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-card);
     transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
     max-width: 240px;
     width: 100%;
@@ -54,7 +54,7 @@ const {
   }
 
   .teacher-card:focus-visible {
-    outline: 2px solid #9c9a66;
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 
@@ -62,7 +62,7 @@ const {
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: #e8e4df;
+    background: var(--color-border);
     position: relative;
   }
 
@@ -81,7 +81,7 @@ const {
     top: 12px;
     left: 12px;
     z-index: 2;
-    background: #9c9a66;
+    background: var(--color-primary);
     color: white;
     font-family: Inter, sans-serif;
     font-size: 10px;
@@ -107,7 +107,7 @@ const {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     text-transform: uppercase;
     margin-bottom: 10px;
     display: block;
@@ -117,7 +117,7 @@ const {
     font-family: 'New York', Georgia, serif;
     font-size: 28px;
     font-weight: 500;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin: 0;
     line-height: 1.1;
   }

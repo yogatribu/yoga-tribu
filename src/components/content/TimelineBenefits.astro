@@ -18,7 +18,7 @@ const {
   title,
   subtitle,
   steps,
-  accentColor = '#9c9a66',
+  accentColor = 'var(--color-primary)',
 } = Astro.props;
 ---
 
@@ -46,7 +46,7 @@ const {
               class="timeline-dot absolute -top-[17px] left-0 w-3.5 h-3.5 rounded-full bg-border transition-colors duration-500"
               data-accent={accentColor}
             ></div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">{label}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">{label}</p>
             <h3 class="font-serif text-xl text-text-main mb-3">{headline}</h3>
             <p class="text-sm text-text-secondary leading-relaxed">{body}</p>
           </div>
@@ -70,7 +70,7 @@ const {
               class="timeline-dot-v absolute -left-[22px] top-1 w-3.5 h-3.5 rounded-full bg-border transition-colors duration-500"
               data-accent={accentColor}
             ></div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">{label}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">{label}</p>
             <h3 class="font-serif text-xl text-text-main mb-2">{headline}</h3>
             <p class="text-sm text-text-secondary leading-relaxed">{body}</p>
           </div>
@@ -120,7 +120,7 @@ const {
           // Animate each dot with stagger
           dots.forEach((dot, i) => {
             setTimeout(() => {
-              const accent = dot.dataset.accent ?? '#9c9a66';
+              const accent = dot.dataset.accent ?? 'var(--color-primary)';
               dot.style.backgroundColor = accent;
               dot.classList.add('tl-dot-active');
             }, i * 350);

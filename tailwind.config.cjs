@@ -4,12 +4,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#9c9a66',
+        primary: '#7a7850',
         secondary: '#bf9d70',
         background: '#f9f5f0',
         'background-alt': '#faf8f5',
 
-        iyengar: '#9c9a66',
+        iyengar: '#7a7850',
         ashtanga: '#7a6b5f',
         flow: '#b8a68e',
         teen: '#d4b5a0',
@@ -45,16 +45,23 @@ module.exports = {
         '6xl': '160px',
       },
       borderRadius: {
-        'sm':   '4px',
-        'md':   '8px',
-        'lg':   '16px',
-        'full': '9999px',
+        'sm':      '4px',
+        'md':      '8px',
+        'lg':      '16px',
+        'full':    '9999px',
+        // Raggio de facto delle card di contenuto (feature, prezzo, orario, insegnante):
+        // usato ovunque nel sito prima come valore arbitrario rounded-[18px]/[22px].
+        'card':    '18px',
+        'card-lg': '22px',
       },
       boxShadow: {
         'sm':    '0 1px 2px rgba(0, 0, 0, 0.05)',
         'md':    '0 4px 12px rgba(0, 0, 0, 0.08)',
         'lg':    '0 12px 24px rgba(0, 0, 0, 0.10)',
         'hover': '0 8px 24px rgba(0, 0, 0, 0.12)',
+        // Ombra de facto delle card di contenuto, riposo/hover: prima valori arbitrari ripetuti.
+        'card':       '0 4px 20px rgba(0, 0, 0, 0.04)',
+        'card-hover': '0 8px 28px rgba(0, 0, 0, 0.06)',
       },
       transitionTimingFunction: {
         'default': 'cubic-bezier(0.4, 0, 0.2, 1)',

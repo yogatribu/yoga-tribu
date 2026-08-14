@@ -38,7 +38,7 @@ const tutteLeLezioni = [
   { giorno: 'mar', ora: '17:30', stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
   { giorno: 'mar', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '~75 min' },
   // MERCOLEDÌ
-  { giorno: 'mer', ora: '7:00',  stile: 'ashtanga', tipo: 'Respiro & Movimento', insegnante: 'Victor', durata: '~75 min' },
+  { giorno: 'mer', ora: '7:00',  stile: 'ashtanga', tipo: 'Respiro & Movimento', insegnante: 'Daniela', durata: '~75 min' },
   { giorno: 'mer', ora: '7:30',  stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '~60 min' },
   { giorno: 'mer', ora: '8:45',  stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '~75 min' },
   { giorno: 'mer', ora: '17:30', stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '~75 min' },
@@ -63,11 +63,11 @@ const lezioni = tutteLeLezioni.filter(l => PRATICHE_ATTIVE.includes(STILE_TO_SLU
 
 // Legenda colori: mostra solo stili con lezioni attive
 const tuttiStiliLegenda = [
-  { stile: 'iyengar', label: 'Iyengar',   color: '#9c9a66' },
-  { stile: 'ashtanga', label: 'Ashtanga', color: '#7a6b5f' },
-  { stile: 'flow',     label: 'Vinyasa',  color: '#b8a68e' },
-  { stile: 'teen',     label: 'Teen Yoga', color: '#d4b5a0' },
-  { stile: 'workshop', label: 'Approfondimenti', color: '#bf9d70' },
+  { stile: 'iyengar', label: 'Iyengar',   color: 'var(--color-primary)' },
+  { stile: 'ashtanga', label: 'Ashtanga', color: 'var(--color-ashtanga)' },
+  { stile: 'flow',     label: 'Vinyasa',  color: 'var(--color-flow)' },
+  { stile: 'teen',     label: 'Teen Yoga', color: 'var(--color-teen)' },
+  { stile: 'workshop', label: 'Approfondimenti', color: 'var(--color-secondary)' },
 ];
 const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STILE_TO_SLUG[s.stile] ?? s.stile));
 ---
@@ -141,10 +141,10 @@ const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STI
   <div class="container mx-auto px-6 max-w-[1280px]">
 
     <!-- Header sezione -->
-    <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4 text-center">
       LA TUA PRIMA VOLTA
     </p>
-    <h2 class="font-serif text-h2-mobile md:text-h2 font-medium text-[#2a2a2a] text-center mb-12 md:mb-16"
+    <h2 class="font-serif text-h2-mobile md:text-h2 font-medium text-text-main text-center mb-12 md:mb-16"
         style="font-family: 'New York', serif;">
       Vuoi provare?
     </h2>
@@ -152,46 +152,46 @@ const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STI
     <!-- Tre card -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[960px] mx-auto">
 
-      <div class="bg-white border border-[#e8e4df] rounded-[22px] p-8
-                  shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+      <div class="bg-white border border-border rounded-card-lg p-8
+                  shadow-card
                   transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                  hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
-        <h3 class="font-serif text-xl font-medium text-[#2a2a2a] mb-3"
+                  hover:-translate-y-0.5 hover:shadow-card-hover">
+        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">01</p>
+        <h3 class="font-serif text-xl font-medium text-text-main mb-3"
             style="font-family: 'New York', serif;">
           Scegli la lezione
         </h3>
-        <p class="text-sm text-[#6b6b6b] leading-relaxed">
+        <p class="text-sm text-text-secondary leading-relaxed">
           Guarda gli orari qui sopra e trova la pratica e la fascia oraria che ti interessa.
           Se non sai da dove cominciare, scrivici, ti aiutiamo noi.
         </p>
       </div>
 
-      <div class="bg-white border border-[#e8e4df] rounded-[22px] p-8
-                  shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+      <div class="bg-white border border-border rounded-card-lg p-8
+                  shadow-card
                   transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                  hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">02</p>
-        <h3 class="font-serif text-xl font-medium text-[#2a2a2a] mb-3"
+                  hover:-translate-y-0.5 hover:shadow-card-hover">
+        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">02</p>
+        <h3 class="font-serif text-xl font-medium text-text-main mb-3"
             style="font-family: 'New York', serif;">
           Scrivici su WhatsApp
         </h3>
-        <p class="text-sm text-[#6b6b6b] leading-relaxed">
+        <p class="text-sm text-text-secondary leading-relaxed">
           Mandaci un messaggio con la lezione che vuoi provare. Ti confermiamo disponibilità
           e ti diamo tutte le info pratiche. Costa 10€, senza impegno.
         </p>
       </div>
 
-      <div class="bg-white border border-[#e8e4df] rounded-[22px] p-8
-                  shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+      <div class="bg-white border border-border rounded-card-lg p-8
+                  shadow-card
                   transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                  hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">03</p>
-        <h3 class="font-serif text-xl font-medium text-[#2a2a2a] mb-3"
+                  hover:-translate-y-0.5 hover:shadow-card-hover">
+        <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">03</p>
+        <h3 class="font-serif text-xl font-medium text-text-main mb-3"
             style="font-family: 'New York', serif;">
           Vieni in studio
         </h3>
-        <p class="text-sm text-[#6b6b6b] leading-relaxed">
+        <p class="text-sm text-text-secondary leading-relaxed">
           Tappetino e attrezzi forniti. Vieni con abiti comodi, 15 minuti prima della lezione.
         </p>
       </div>

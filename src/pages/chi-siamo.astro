@@ -77,7 +77,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
   <!-- Hero -->
   <div
     data-hero
-    class="relative flex items-center overflow-hidden bg-[#2a2a2a]"
+    class="relative flex items-center overflow-hidden bg-text-main"
     style="min-height: 80vh;"
   >
     <div class="relative container-default py-24">
@@ -123,7 +123,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
         </div>
       </div>
       <!-- Foto pratica · nascosta, pronta per essere riattivata (rimuovi display:none) -->
-      <div class="aspect-[3/4] rounded-[22px] overflow-hidden mt-12" style="display: none;">
+      <div class="aspect-[3/4] rounded-card-lg overflow-hidden mt-12" style="display: none;">
         <img
           src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=600&q=80"
           alt="Lo studio Yoga Tribù"
@@ -164,7 +164,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     <Container>
       <Tag class="mb-5">Lo studio</Tag>
       <Heading level={2} class="mb-12">Un luogo costruito per la pratica.</Heading>
-      <div class="aspect-video rounded-[22px] overflow-hidden mb-12">
+      <div class="aspect-video rounded-card-lg overflow-hidden mb-12">
         <img
           src="/images/studio.webp"
           alt="Sala di pratica con corde Iyengar · Yoga Tribù"
@@ -182,7 +182,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
           { src: '/images/cactus.webp', alt: 'Dettaglio dello studio · segnalibri illustrati, cactus e candela su mensola di legno' },
           { src: '/images/tappetino.webp', alt: 'Tappetini Yoga Tribù nello studio' },
         ].map(({ src, alt }) => (
-          <div class="aspect-square rounded-[18px] overflow-hidden">
+          <div class="aspect-square rounded-card overflow-hidden">
             <img src={src} alt={alt} class="w-full h-full object-cover" loading="lazy" />
           </div>
         ))}
@@ -205,7 +205,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
   /* ─── Teachers Section ─────────────────────────────── */
   .teachers-section {
     padding: 96px 0;
-    background: #faf8f5;
+    background: var(--color-background-alt);
   }
 
   .teachers-container {
@@ -223,7 +223,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     text-transform: uppercase;
     display: block;
     margin-bottom: 16px;
@@ -233,7 +233,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     font-family: 'New York', Georgia, serif;
     font-size: 36px;
     font-weight: 400;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     line-height: 1.2;
     margin: 0;
   }
@@ -250,11 +250,11 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     display: flex;
     flex-direction: column;
     background: white;
-    border: 1px solid #e8e4df;
-    border-radius: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
     overflow: hidden;
     text-decoration: none;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-card);
     transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
@@ -264,7 +264,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
   }
 
   .teacher-card:focus-visible {
-    outline: 2px solid #9c9a66;
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
   }
 
@@ -273,7 +273,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: #e8e4df;
+    background: var(--color-border);
     position: relative;
   }
 
@@ -293,7 +293,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     top: 12px;
     left: 12px;
     z-index: 2;
-    background: #9c9a66;
+    background: var(--color-primary);
     color: white;
     font-family: Inter, sans-serif;
     font-size: 10px;
@@ -320,7 +320,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     text-transform: uppercase;
     margin-bottom: 10px;
     display: block;
@@ -330,7 +330,7 @@ const gridColsClass = nI === 1 ? 'md:grid-cols-1' : nI === 2 ? 'md:grid-cols-2' 
     font-family: 'New York', Georgia, serif;
     font-size: 28px;
     font-weight: 500;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin: 0;
     line-height: 1.1;
   }

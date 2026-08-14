@@ -21,7 +21,7 @@ const googleMapsUrl = "https://www.google.com/maps/place/Yoga+Tribu/@45.7659897,
     href={googleMapsUrl}
     target="_blank"
     rel="noopener noreferrer"
-    class={`text-sm text-[#f9f5f0]/70 hover:text-[#f9f5f0] transition-colors underline-offset-2 hover:underline ${className}`}
+    class={`text-sm text-background/70 hover:text-background transition-colors underline-offset-2 hover:underline ${className}`}
     data-lat={lat}
     data-lng={lng}
     data-address={addressEncoded}
@@ -48,7 +48,7 @@ const googleMapsUrl = "https://www.google.com/maps/place/Yoga+Tribu/@45.7659897,
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: #9c9a66;
+    color: var(--color-primary);
     font-family: Inter, sans-serif;
     font-size: 14px;
     text-decoration: none;

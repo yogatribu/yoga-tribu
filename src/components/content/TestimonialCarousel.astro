@@ -18,7 +18,7 @@ const {
   testimonials,
   tag = 'COSA DICONO DI NOI',
   title = 'Quello che gli allievi raccontano.',
-  backgroundColor = '#f9f5f0',
+  backgroundColor = 'var(--color-background)',
   speed = 60,
 } = Astro.props;
 ---
@@ -28,6 +28,8 @@ const {
     <p class="tc-tag">{tag}</p>
     <h2 class="tc-title">{title}</h2>
   </div>
+
+  <p class="tc-drag-hint" aria-hidden="true">← trascina per leggere →</p>
 
   <div
     class="testimonial-marquee-container"
@@ -69,7 +71,7 @@ const {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     margin-bottom: 12px;
   }
 
@@ -77,9 +79,27 @@ const {
     font-family: 'New York', Georgia, serif;
     font-size: 36px;
     font-weight: 400;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     line-height: 1.2;
     margin: 0;
+  }
+
+  /* ── Drag hint ── */
+  .tc-drag-hint {
+    text-align: center;
+    font-size: 11px;
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+    opacity: 0.5;
+    margin: 0 0 20px;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+  }
+  .tc-section:hover .tc-drag-hint,
+  .tc-section:focus-within .tc-drag-hint {
+    opacity: 0;
   }
 
   /* ── Marquee container ── */
@@ -95,7 +115,7 @@ const {
   }
 
   .testimonial-marquee-container:focus-visible {
-    outline: 2px solid #9c9a66;
+    outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
 
@@ -124,11 +144,11 @@ const {
   }
   .testimonial-marquee-container::before {
     left: 0;
-    background: linear-gradient(to right, var(--tc-bg, #f9f5f0) 0%, transparent 100%);
+    background: linear-gradient(to right, var(--tc-bg, var(--color-background)) 0%, transparent 100%);
   }
   .testimonial-marquee-container::after {
     right: 0;
-    background: linear-gradient(to left, var(--tc-bg, #f9f5f0) 0%, transparent 100%);
+    background: linear-gradient(to left, var(--tc-bg, var(--color-background)) 0%, transparent 100%);
   }
 
   /* ── Track ── */
@@ -145,7 +165,7 @@ const {
     width: 380px;
     min-height: 240px;
     background: white;
-    border-radius: 22px;
+    border-radius: var(--radius-card-lg);
     padding: 32px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     display: flex;
@@ -157,7 +177,7 @@ const {
     font-family: 'New York', Georgia, serif;
     font-size: 17px;
     line-height: 1.5;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin: 0 0 24px;
     flex: 1;
   }
@@ -173,7 +193,7 @@ const {
     font-family: Inter, sans-serif;
     font-size: 14px;
     font-weight: 600;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin: 0;
   }
 
@@ -183,7 +203,7 @@ const {
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -235,7 +255,7 @@ const {
       this.animFrameId = null;
 
       // Set CSS variable for gradient color
-      const bg = container.dataset.bg ?? '#f9f5f0';
+      const bg = container.dataset.bg ?? 'var(--color-background)';
       container.style.setProperty('--tc-bg', bg);
 
       this.init();
@@ -318,26 +338,48 @@ const {
       let isDown = false;
       let startX = 0;
       let startPosition = 0;
+      // velocity tracking
+      let lastX = 0;
+      let lastTime = 0;
+      let velocity = 0;
+      let momentumRaf: number | null = null;
+
+      const applyMomentum = () => {
+        if (Math.abs(velocity) < 0.5) return;
+        velocity *= 0.92; // decadimento
+        this.position += velocity;
+        while (this.position > 0) this.position -= this.totalWidth;
+        while (this.position <= -this.totalWidth) this.position += this.totalWidth;
+        this.track.style.transform = `translateX(${this.position}px)`;
+        momentumRaf = requestAnimationFrame(applyMomentum);
+      };
 
       this.container.addEventListener('mousedown', (e: MouseEvent) => {
+        if (momentumRaf !== null) { cancelAnimationFrame(momentumRaf); momentumRaf = null; }
         isDown = true;
         this.isDragging = true;
-        // Imposta pausa esplicitamente (mouseenter potrebbe non essere scattato)
         this.isPaused = true;
         clearTimeout(this.resumeTimeout!);
         startX = e.pageX;
+        lastX = e.pageX;
+        lastTime = performance.now();
+        velocity = 0;
         startPosition = this.position;
         this.container.style.cursor = 'grabbing';
-        e.preventDefault(); // previene drag nativo browser e selezione testo
+        e.preventDefault();
       });
 
       // mousemove su window: cattura anche se il cursore esce dal container durante il drag
       const onMouseMove = (e: MouseEvent) => {
         if (!isDown) return;
         e.preventDefault();
+        const now = performance.now();
+        const dt = Math.max(now - lastTime, 1);
+        velocity = ((e.pageX - lastX) * 1.5) / dt * 16; // normalizzato a ~60fps
+        lastX = e.pageX;
+        lastTime = now;
         const walk = (e.pageX - startX) * 1.5;
         this.position = startPosition + walk;
-        // while per gestire salti grandi durante drag veloce
         while (this.position > 0) this.position -= this.totalWidth;
         while (this.position <= -this.totalWidth) this.position += this.totalWidth;
         this.track.style.transform = `translateX(${this.position}px)`;
@@ -349,12 +391,14 @@ const {
         isDown = false;
         this.isDragging = false;
         this.container.style.cursor = 'grab';
-        // Riprendi solo se il mouse è fuori dal container; se è dentro, l'hover resta attivo
+        // Proietta il momentum al rilascio
+        if (Math.abs(velocity) > 1) {
+          momentumRaf = requestAnimationFrame(applyMomentum);
+        }
         const isMouseInside = this.container.matches(':hover');
         if (!isMouseInside) {
           this.resumeImmediate();
         }
-        // Se è inside, isPaused resta true (hover attivo)
       };
 
       window.addEventListener('mousemove', onMouseMove);
@@ -363,17 +407,29 @@ const {
       // ── Touch ──
       let touchStartX = 0;
       let touchStartPosition = 0;
+      let touchLastX = 0;
+      let touchLastTime = 0;
+      let touchVelocity = 0;
 
       this.container.addEventListener('touchstart', (e: TouchEvent) => {
+        if (momentumRaf !== null) { cancelAnimationFrame(momentumRaf); momentumRaf = null; }
         this.isDragging = true;
         this.isPaused = true;
         clearTimeout(this.resumeTimeout!);
         touchStartX = e.touches[0].pageX;
+        touchLastX = e.touches[0].pageX;
+        touchLastTime = performance.now();
+        touchVelocity = 0;
         touchStartPosition = this.position;
       }, { passive: true });
 
       this.container.addEventListener('touchmove', (e: TouchEvent) => {
         if (!this.isDragging) return;
+        const now = performance.now();
+        const dt = Math.max(now - touchLastTime, 1);
+        touchVelocity = ((e.touches[0].pageX - touchLastX) * 1.5) / dt * 16;
+        touchLastX = e.touches[0].pageX;
+        touchLastTime = now;
         const walk = (e.touches[0].pageX - touchStartX) * 1.5;
         this.position = touchStartPosition + walk;
         while (this.position > 0) this.position -= this.totalWidth;
@@ -383,7 +439,12 @@ const {
 
       this.container.addEventListener('touchend', () => {
         this.isDragging = false;
-        this.resumeImmediate();
+        if (Math.abs(touchVelocity) > 1) {
+          velocity = touchVelocity;
+          momentumRaf = requestAnimationFrame(applyMomentum);
+        } else {
+          this.resumeImmediate();
+        }
       });
 
       // ── Trackpad horizontal scroll ──

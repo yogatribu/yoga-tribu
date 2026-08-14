@@ -68,8 +68,8 @@ const schema = {
       { tag: 'LIVELLO 2', orario: 'Mercoledì 19:30' },
       { tag: 'LIVELLO 3', orario: 'Giovedì 13:00' },
     ].map(({ tag, orario }) => (
-      <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
-        <p class="text-tiny uppercase tracking-widest" style="color: #9c9a66;">{tag}</p>
+      <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+        <p class="text-tiny uppercase tracking-widest" style="color: var(--color-primary);">{tag}</p>
         <p class="font-serif text-xl text-text-main">{orario}</p>
       </div>
     ))}

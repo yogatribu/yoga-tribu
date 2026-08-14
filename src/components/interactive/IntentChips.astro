@@ -40,7 +40,7 @@
         c.setAttribute('aria-pressed', 'false');
         c.style.background = 'transparent';
         c.style.color = '';
-        c.style.borderColor = '#e8e4df';
+        c.style.borderColor = 'var(--color-border)';
       });
 
       const cards = document.querySelectorAll<HTMLElement>('.course-card-wrapper');
@@ -51,9 +51,9 @@
 
       if (!isActive) {
         chip.setAttribute('aria-pressed', 'true');
-        chip.style.background = '#9c9a66';
+        chip.style.background = 'var(--color-primary)';
         chip.style.color = 'white';
-        chip.style.borderColor = '#9c9a66';
+        chip.style.borderColor = 'var(--color-primary)';
 
         cards.forEach(card => {
           if (card.dataset.stile !== target) {

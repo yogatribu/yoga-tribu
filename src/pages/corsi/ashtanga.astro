@@ -20,7 +20,7 @@ import StickyCTA from '../../components/layout/StickyCTA.astro';
 import FeatureCard from '../../components/content/FeatureCard.astro';
 
 const WA_BASE = 'https://wa.me/393287675966?text=';
-const COLOR = '#7a6b5f';
+const COLOR = 'var(--color-ashtanga)';
 
 const courseSchema = {
   "@context": "https://schema.org",
@@ -65,7 +65,7 @@ const courseSchema = {
   <!-- A chi è dedicato -->
   <Section background="alt">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">A chi è dedicato</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">A chi è dedicato</p>
       <Heading level={2} class="mb-16">Ashtanga è per te se...</Heading>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
         <FeatureCard
@@ -89,20 +89,20 @@ const courseSchema = {
 
   <section class="bg-background py-16 md:py-24">
     <div class="container-default">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">Cosa otterrai</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4 text-center">Cosa otterrai</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-0 text-center" style="font-family:'New York',serif;">Quello che cambia, nel tempo.</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 mese</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Cominci a vedere i primi risultati.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 1 mese</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">Cominci a vedere i primi risultati.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 6 mesi</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Disciplina, forza, silenzio interiore. Senza sforzo.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 6 mesi</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">Disciplina, forza, silenzio interiore. Senza sforzo.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 anno</p>
-          <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Una pratica. Una vita diversa.</p>
+        <div class="bg-white border border-border rounded-card-lg px-7 py-8 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Dopo 1 anno</p>
+          <p class="font-serif text-xl text-text-main leading-snug" style="font-family:'New York',serif;">Una pratica. Una vita diversa.</p>
         </div>
       </div>
     </div>
@@ -111,15 +111,15 @@ const courseSchema = {
   <!-- I 2 stili tab -->
   <Section background="default">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">I tre stili</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">I tre stili</p>
       <Heading level={2} class="mb-4">Tre modi di praticare Ashtanga.</Heading>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed mb-12">
         L'Ashtanga si insegna in tre forme diverse: ognuna ha il suo valore, e si possono alternare.
       </p>
 
       <div class="mb-10">
-        <div class="ash-seg-container" style="position: relative; display: inline-flex; background: #e8e4df; border-radius: 9999px; padding: 4px; gap: 2px;" role="tablist">
-          <div id="ash-indicator" style="position: absolute; top: 4px; bottom: 4px; background: #7a6b5f; border-radius: 9999px; transition: transform 300ms cubic-bezier(0.65,0,0.35,1), width 300ms cubic-bezier(0.65,0,0.35,1); pointer-events: none;"></div>
+        <div class="ash-seg-container" style="position: relative; display: inline-flex; background: var(--color-border); border-radius: 9999px; padding: 4px; gap: 2px;" role="tablist">
+          <div id="ash-indicator" style="position: absolute; top: 4px; bottom: 4px; background: var(--color-ashtanga); border-radius: 9999px; transition: transform 300ms cubic-bezier(0.65,0,0.35,1), width 300ms cubic-bezier(0.65,0,0.35,1); pointer-events: none;"></div>
           {[
             { id: 'guidata', label: 'Guidata' },
             { id: 'mysore', label: 'Mysore' },
@@ -130,7 +130,7 @@ const courseSchema = {
               role="tab"
               aria-selected={i === 0 ? 'true' : 'false'}
               data-tab={id}
-              style={`position: relative; z-index: 1; padding: 10px 24px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${i === 0 ? 'white' : '#6b6b6b'};`}
+              style={`position: relative; z-index: 1; padding: 10px 24px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${i === 0 ? 'white' : 'var(--color-text-secondary)'};`}
             >
               {label}
             </button>
@@ -143,30 +143,30 @@ const courseSchema = {
           <div class="order-2 lg:order-1">
             <h3 class="font-serif text-3xl text-text-main mb-5">Ashtanga Guidata</h3>
             <p class="text-base text-text-secondary leading-relaxed mb-6">L'insegnante chiama le posizioni e i passaggi con la voce. Tutto il gruppo pratica insieme, allo stesso ritmo.</p>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Adatto a:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Adatto a:</p>
             <ul class="flex flex-col gap-1.5 mb-6">
               {['Chi inizia con l\'Ashtanga', 'Chi vuole imparare la sequenza', 'Chi cerca una pratica condotta'].map(a => <li class="text-sm text-text-secondary">· {a}</li>)}
             </ul>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Cosa succede a lezione:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Cosa succede a lezione:</p>
             <p class="text-sm text-text-secondary leading-relaxed">Si segue la prima serie (Yoga Chikitsa) o parti di essa, sotto la guida dell'insegnante. Il ritmo è dato dal respiro contato in sanscrito (vinyasa).</p>
           </div>
-          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid #e8e4df; border-radius: 18px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #7a6b5f; margin-bottom: 16px;">Guidata</p>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Orario</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right;">Martedì 19:00 · Giovedì 19:00</span>
+          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card);">
+            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ashtanga); margin-bottom: 16px;">Guidata</p>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Orario</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right;">Martedì 19:00 · Giovedì 19:00</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Durata</span>
-              <span style="font-size: 14px; color: #2a2a2a;">~90 min</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Durata</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">~90 min</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Per chi</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right; max-width: 55%;">Chi inizia o vuole imparare la sequenza</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Per chi</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right; max-width: 55%;">Chi inizia o vuole imparare la sequenza</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0;">
-              <span style="font-size: 14px; color: #6b6b6b;">Insegnante</span>
-              <span style="font-size: 14px; color: #2a2a2a;">Victor</span>
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Insegnante</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">Victor</span>
             </div>
             <div style="display: flex; justify-content: center; margin-top: 24px;">
               <Button
@@ -187,33 +187,33 @@ const courseSchema = {
           <div class="order-2 lg:order-1">
             <h3 class="font-serif text-3xl text-text-main mb-5">Ashtanga Mysore</h3>
             <p class="text-base text-text-secondary leading-relaxed mb-6">Tu conosci la sequenza a memoria e la pratichi da solo, al tuo ritmo. L'insegnante passa tra gli allievi e ti aggiusta singolarmente.</p>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Adatto a:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Adatto a:</p>
             <ul class="flex flex-col gap-1.5 mb-6">
               {['Chi conosce già la pratica e vuole approfondire', 'Chi cerca un\'esperienza più meditativa', 'Chi vuole sviluppare autonomia nella pratica', 'Chi vuole iniziare da un livello personalizzato'].map(a => <li class="text-sm text-text-secondary">· {a}</li>)}
             </ul>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Cosa succede a lezione:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Cosa succede a lezione:</p>
             <p class="text-sm text-text-secondary leading-relaxed mb-4">Arrivi quando vuoi nell'arco dell'orario stabilito, inizi la tua pratica. Niente istruzione collettiva.</p>
             <p class="text-sm text-error bg-error/5 border border-error/20 rounded-lg px-4 py-3">
               ⚠ Per chi è alla prima esperienza, consigliamo di iniziare con la Guidata per imparare la sequenza.
             </p>
           </div>
-          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid #e8e4df; border-radius: 18px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #7a6b5f; margin-bottom: 16px;">Mysore</p>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Orario</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right; max-width: 55%;">Mar 17:30 · Gio 17:30 · Ven 7:00 · Sab 8:30</span>
+          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card);">
+            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ashtanga); margin-bottom: 16px;">Mysore</p>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Orario</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right; max-width: 55%;">Mar 17:30 · Gio 17:30 · Ven 7:00 · Sab 8:30</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Durata</span>
-              <span style="font-size: 14px; color: #2a2a2a;">~90 min</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Durata</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">~90 min</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Per chi</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right; max-width: 55%;">Praticanti regolari con sequenza memorizzata</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Per chi</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right; max-width: 55%;">Praticanti regolari con sequenza memorizzata</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0;">
-              <span style="font-size: 14px; color: #6b6b6b;">Insegnante</span>
-              <span style="font-size: 14px; color: #2a2a2a;">Victor</span>
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Insegnante</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">Victor</span>
             </div>
             <div style="display: flex; justify-content: center; margin-top: 24px;">
               <Button
@@ -234,30 +234,30 @@ const courseSchema = {
           <div class="order-2 lg:order-1">
             <h3 class="font-serif text-3xl text-text-main mb-5">Ashtanga Respiro & Movimento</h3>
             <p class="text-base text-text-secondary leading-relaxed mb-6">La porta d'ingresso all'Ashtanga: si impara a collegare un movimento a un respiro, senza la pressione di seguire subito la sequenza a memoria. L'insegnante guida passo passo.</p>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Adatto a:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Adatto a:</p>
             <ul class="flex flex-col gap-1.5 mb-6">
               {['Chi non ha mai fatto Ashtanga', 'Chi non ha mai fatto yoga', 'Chi vuole partire dalle basi prima di passare a Guidata o Mysore', 'Chi cerca un ritmo dolce, senza fretta di imparare la sequenza'].map(a => <li class="text-sm text-text-secondary">· {a}</li>)}
             </ul>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">Cosa succede a lezione:</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">Cosa succede a lezione:</p>
             <p class="text-sm text-text-secondary leading-relaxed">L'insegnante spiega e guida ogni passaggio con calma, costruendo pian piano il collegamento tra respiro e movimento. Nessuna posizione data per scontata, nessuna sequenza da ricordare a memoria: è il punto di partenza più semplice per avvicinarsi all'Ashtanga.</p>
           </div>
-          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid #e8e4df; border-radius: 18px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
-            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #7a6b5f; margin-bottom: 16px;">Respiro & Movimento</p>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Orario</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right;">Mercoledì 7:00</span>
+          <aside class="order-1 lg:order-2 lg:sticky" style="top: 100px; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 28px; box-shadow: var(--shadow-card);">
+            <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-ashtanga); margin-bottom: 16px;">Respiro & Movimento</p>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Orario</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right;">Mercoledì 7:00</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Durata</span>
-              <span style="font-size: 14px; color: #2a2a2a;">~75 min</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Durata</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">~75 min</span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
-              <span style="font-size: 14px; color: #6b6b6b;">Per chi</span>
-              <span style="font-size: 14px; color: #2a2a2a; text-align: right; max-width: 55%;">Chi parte da zero con l'Ashtanga</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Per chi</span>
+              <span style="font-size: 14px; color: var(--color-text-main); text-align: right; max-width: 55%;">Chi parte da zero con l'Ashtanga</span>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0;">
-              <span style="font-size: 14px; color: #6b6b6b;">Insegnante</span>
-              <span style="font-size: 14px; color: #2a2a2a;">Daniela</span>
+              <span style="font-size: 14px; color: var(--color-text-secondary);">Insegnante</span>
+              <span style="font-size: 14px; color: var(--color-text-main);">Daniela</span>
             </div>
             <div style="display: flex; justify-content: center; margin-top: 24px;">
               <Button
@@ -278,7 +278,7 @@ const courseSchema = {
   <!-- Insegnanti -->
   <Section background="alt">
     <Container class="text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Gli insegnanti</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Gli insegnanti</p>
       <Heading level={2} class="mb-4">Le persone che ti guideranno.</Heading>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed mb-12 mx-auto">
         Insegnanti qualificati e con esperienza.
@@ -292,40 +292,40 @@ const courseSchema = {
 
   <section class="bg-background py-16 md:py-24">
     <div class="container-default">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua prima volta</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">La tua prima volta</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Cosa aspettarti in studio.</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Ti diamo il tempo di cambiarti e ambientarti prima che la lezione inizi.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">01</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Ti diamo il tempo di cambiarti e ambientarti prima che la lezione inizi.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">02</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Ti accogliamo</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Parliamo del tuo livello, della tua familiarità con la sequenza. Ti diciamo cosa aspettarti.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">02</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Ti accogliamo</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Parliamo del tuo livello, della tua familiarità con la sequenza. Ti diciamo cosa aspettarti.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">03</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Pratica intensa</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Sequenza completa guidata dal respiro. Ritmo costante, movimenti che si concatenano.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">03</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Pratica intensa</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Sequenza completa guidata dal respiro. Ritmo costante, movimenti che si concatenano.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
+        <div class="bg-white border border-border rounded-card px-6 py-7
+                    shadow-card
                     transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
-          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">04</p>
-          <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Rilassamento finale</h3>
-          <p class="text-sm text-[#6b6b6b] leading-relaxed">Savasana, rilassamento profondo, chiusura della pratica.</p>
+                    hover:-translate-y-0.5 hover:shadow-card-hover">
+          <p class="text-xs font-semibold uppercase tracking-[0.1em] text-primary mb-4">04</p>
+          <h3 class="font-serif text-lg font-medium text-text-main mb-3" style="font-family:'New York',serif;">Rilassamento finale</h3>
+          <p class="text-sm text-text-secondary leading-relaxed">Savasana, rilassamento profondo, chiusura della pratica.</p>
         </div>
       </div>
     </div>
@@ -349,7 +349,7 @@ const courseSchema = {
   <!-- Orari -->
   <Section background="alt">
     <Container class="text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Orari</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">Orari</p>
       <Heading level={2} class="mb-16">Quando praticare Ashtanga.</Heading>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-[800px] mx-auto text-left">
         {[
@@ -361,7 +361,7 @@ const courseSchema = {
           { tag: 'MYSORE', orario: 'Venerdì 7:00' },
           { tag: 'MYSORE', orario: 'Sabato 8:30' },
         ].map(({ tag, orario }) => (
-          <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+          <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
             <p class="text-tiny uppercase tracking-widest" style={`color: ${COLOR};`}>{tag}</p>
             <p class="font-serif text-xl text-text-main">{orario}</p>
           </div>
@@ -405,7 +405,7 @@ const courseSchema = {
       tabs.forEach(t => {
         const active = t.dataset.tab === id;
         t.setAttribute('aria-selected', active ? 'true' : 'false');
-        t.style.color = active ? 'white' : '#6b6b6b';
+        t.style.color = active ? 'white' : 'var(--color-text-secondary)';
         if (active) positionIndicator(t);
       });
       panels.forEach(p => { p.style.display = p.dataset.panel === id ? '' : 'none'; });

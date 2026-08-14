@@ -86,7 +86,7 @@ const eventSchema = {
        e non abbiamo una fotografia dedicata) -->
   <div class="bg-background pt-28 pb-12 md:pt-32 md:pb-14">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Approfondimento</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Approfondimento</p>
       <h1 class="font-serif text-h1-mobile md:text-display text-text-main leading-tight max-w-3xl mb-4">
         {ws.title}
       </h1>
@@ -116,40 +116,40 @@ const eventSchema = {
     <Container>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Data</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Data</p>
           <p class="text-text-main text-sm font-medium">{formatDataBreve(ws.data)}</p>
         </div>
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Orario</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Orario</p>
           <p class="text-text-main text-sm font-medium">{ws.orario}</p>
         </div>
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Durata</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Durata</p>
           <p class="text-text-main text-sm font-medium">{durataLabel(ws.durata)}</p>
         </div>
         {ws.insegnante && (
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Insegnanti</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Insegnanti</p>
             <p class="text-text-main text-sm font-medium">{ws.insegnante}</p>
           </div>
         )}
         {haPosti && (
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Posti totali</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Posti totali</p>
             <p class="text-text-main text-sm font-medium">{ws.posti_totali} persone</p>
           </div>
         )}
         {haPosti && (
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Posti disponibili</p>
-            <p class={`text-sm font-medium ${esaurito ? 'text-text-secondary' : scarsita ? 'text-[#c95a4a]' : 'text-text-main'}`}>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Posti disponibili</p>
+            <p class={`text-sm font-medium ${esaurito ? 'text-text-secondary' : scarsita ? 'text-error' : 'text-text-main'}`}>
               {esaurito ? 'Esauriti' : `${postiRimasti} / ${ws.posti_totali}`}
             </p>
           </div>
         )}
         {ws.prezzo != null && (
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Quota</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Quota</p>
             <p class="text-text-main text-sm font-medium">
               {ws.prezzo_iscritti != null
                 ? `${ws.prezzo_iscritti}€ iscritti · ${ws.prezzo}€ non iscritti`
@@ -179,16 +179,16 @@ const eventSchema = {
           <!-- Programma: fuori dal prose-workshop per non perdere gli stili card -->
           {ws.programma && ws.programma.length > 0 && (
           <div class="mt-12">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Come si svolge</p>
-            <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Programma</h2>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Come si svolge</p>
+            <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-3" style="font-family:'New York',serif;">Programma</h2>
             {ws.programma_intro && (
-              <p class="text-base text-[#2a2a2a] leading-[1.7] mb-6">{ws.programma_intro}</p>
+              <p class="text-base text-text-main leading-[1.7] mb-6">{ws.programma_intro}</p>
             )}
             <div class="space-y-3">
               {ws.programma.map((p) => (
-                <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">{p.durata}</p>
-                  <p class="text-sm text-[#2a2a2a]">{p.cosa}</p>
+                <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">{p.durata}</p>
+                  <p class="text-sm text-text-main">{p.cosa}</p>
                 </div>
               ))}
             </div>
@@ -200,17 +200,17 @@ const eventSchema = {
         <!-- Sidebar prenotazione -->
         <div class="sticky top-24 space-y-4">
           <!-- Card quota -->
-          <div class="bg-background-alt border border-border rounded-[18px] p-6">
+          <div class="bg-background-alt border border-border rounded-card p-6">
             {ws.prezzo != null && (
               <div class="grid grid-cols-2 gap-4 mb-4">
                 {ws.prezzo_iscritti != null && (
                   <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Iscritti</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">Iscritti</p>
                     <p class="font-serif text-[32px] text-text-main leading-none">{ws.prezzo_iscritti}€</p>
                   </div>
                 )}
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-2">
                     {ws.prezzo_iscritti != null ? 'Non iscritti' : 'Quota'}
                   </p>
                   <p class="font-serif text-[32px] text-text-main leading-none">{ws.prezzo}€</p>
@@ -218,12 +218,12 @@ const eventSchema = {
               </div>
             )}
             {scarsita && (
-              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-[#c95a4a] px-3 py-1 rounded-full mb-3">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-error px-3 py-1 rounded-full mb-3">
                 Ultimi {postiRimasti}!
               </span>
             )}
             {esaurito && (
-              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] border border-border px-3 py-1 rounded-full mb-3">
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.1em] text-primary border border-border px-3 py-1 rounded-full mb-3">
                 Esaurito
               </span>
             )}
@@ -254,7 +254,7 @@ const eventSchema = {
               {haPosti && (
                 <div class="flex justify-between gap-4">
                   <span class="text-text-secondary">Posti rimasti</span>
-                  <span class={`font-medium ${esaurito ? 'text-text-secondary' : scarsita ? 'text-[#c95a4a]' : 'text-text-main'}`}>
+                  <span class={`font-medium ${esaurito ? 'text-text-secondary' : scarsita ? 'text-error' : 'text-text-main'}`}>
                     {esaurito ? '·' : `${postiRimasti} / ${ws.posti_totali}`}
                   </span>
                 </div>
@@ -304,7 +304,7 @@ const eventSchema = {
   .prose-workshop h2 {
     font-family: 'New York', serif;
     font-size: 36px;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin-top: 3rem;
     margin-bottom: 1.5rem;
     line-height: 1.3;
@@ -316,7 +316,7 @@ const eventSchema = {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #9c9a66;
+    color: var(--color-primary);
     margin-bottom: 8px;
   }
   .prose-workshop h2:nth-of-type(1)::before { content: 'Il workshop'; }
@@ -324,12 +324,12 @@ const eventSchema = {
   .prose-workshop h3 {
     font-family: var(--font-serif, Georgia, serif);
     font-size: 20px;
-    color: #2a2a2a;
+    color: var(--color-text-main);
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
   .prose-workshop p {
-    color: #2a2a2a;
+    color: var(--color-text-main);
     font-size: 1rem;
     line-height: 1.7;
     margin-bottom: 1.5rem;
@@ -341,20 +341,20 @@ const eventSchema = {
     margin-bottom: 1.25rem;
   }
   .prose-workshop ul li {
-    color: #6b6b6b;
+    color: var(--color-text-secondary);
     font-size: 0.9rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid #e8e4df;
+    border-bottom: 1px solid var(--color-border);
     display: flex;
     gap: 0.5rem;
   }
   .prose-workshop ul li::before {
     content: '·';
-    color: #9c9a66;
+    color: var(--color-primary);
     flex-shrink: 0;
   }
   .prose-workshop strong {
-    color: #2a2a2a;
+    color: var(--color-text-main);
     font-weight: 500;
   }
 </style>

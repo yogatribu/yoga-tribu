@@ -38,11 +38,11 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #f9f5f0;
+      background: var(--color-background);
       min-height: 100vh;
       font-family: Inter, system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
-      color: #2a2a2a;
+      color: var(--color-text-main);
     }
 
     .page {
@@ -64,7 +64,7 @@
       width: 80px;
       height: 80px;
       border-radius: 9999px;
-      background: #9c9a66;
+      background: var(--color-primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,7 +84,7 @@
       font-size: 30px;
       font-weight: 400;
       letter-spacing: normal;
-      color: #2a2a2a;
+      color: var(--color-text-main);
       text-decoration: none;
       display: block;
       margin-bottom: 12px;
@@ -95,7 +95,7 @@
       font-family: Inter, system-ui, sans-serif;
       font-size: 14px;
       font-weight: 400;
-      color: #6b6b6b;
+      color: var(--color-text-secondary);
       margin-bottom: 4px;
     }
 
@@ -103,7 +103,7 @@
       font-family: Inter, system-ui, sans-serif;
       font-size: 14px;
       font-weight: 400;
-      color: #6b6b6b;
+      color: var(--color-text-secondary);
     }
 
     /* ─────────────────────────────────────
@@ -113,7 +113,7 @@
        La card può ospitare anche promozioni ritiri, workshop speciali, eventi una tantum. */
     .card-evidenza {
       background: white;
-      border-radius: 22px;
+      border-radius: var(--radius-card-lg);
       padding: 24px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
       margin-bottom: 16px;
@@ -135,7 +135,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #9c9a66;
+      color: var(--color-primary);
       margin-bottom: 12px;
     }
 
@@ -143,7 +143,7 @@
       font-family: 'New York', Georgia, serif;
       font-style: italic;
       font-size: 22px;
-      color: #2a2a2a;
+      color: var(--color-text-main);
       line-height: 1.2;
       margin-bottom: 8px;
     }
@@ -151,7 +151,7 @@
     .card-desc {
       font-family: Inter, system-ui, sans-serif;
       font-size: 14px;
-      color: #6b6b6b;
+      color: var(--color-text-secondary);
       line-height: 1.5;
       margin-bottom: 16px;
     }
@@ -160,7 +160,7 @@
       font-family: Inter, system-ui, sans-serif;
       font-size: 14px;
       font-weight: 500;
-      color: #9c9a66;
+      color: var(--color-primary);
       text-decoration: none;
       transition: opacity 150ms ease;
     }
@@ -185,7 +185,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-radius: 18px;
+      border-radius: var(--radius-card);
       padding: 20px 22px;
       text-decoration: none;
       cursor: pointer;
@@ -197,8 +197,8 @@
 
     /* ── Link 1: PILLOLA OCRA PIENA (peso visivo massimo) ── */
     .link-primary {
-      background: #9c9a66;
-      border: 1.5px solid #9c9a66;
+      background: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
       box-shadow: 0 4px 16px rgba(156, 154, 102, 0.2);
     }
     .link-primary:hover {
@@ -237,11 +237,11 @@
       font-family: Inter, system-ui, sans-serif;
       font-size: 15px;
       font-weight: 500;
-      color: #2a2a2a;
+      color: var(--color-text-main);
     }
     .link-secondary .link-arrow {
       font-size: 18px;
-      color: #9c9a66;
+      color: var(--color-primary);
       flex-shrink: 0;
       margin-left: 12px;
       line-height: 1;
@@ -253,7 +253,7 @@
     .social-footer {
       margin-top: 48px;
       padding-top: 32px;
-      border-top: 1px solid #e8e4df;
+      border-top: 1px solid var(--color-border);
       display: flex;
       justify-content: center;
       gap: 28px;
@@ -261,7 +261,7 @@
     }
 
     .social-link {
-      color: #9c9a66;
+      color: var(--color-primary);
       transition: opacity 200ms ease;
       line-height: 0;
       display: block;
@@ -422,12 +422,25 @@
 
     initScrollReveal();
 
+    // UTM della pagina di arrivo (es. ?utm_source=facebook&utm_campaign=tensione),
+    // così il click su WhatsApp resta collegato alla campagna che l'ha portato qui.
+    function getUtmParams(): Record<string, string> {
+      const params = new URLSearchParams(location.search);
+      const out: Record<string, string> = {};
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach((key) => {
+        const value = params.get(key);
+        if (value) out[key] = value;
+      });
+      return out;
+    }
+    const utmParams = getUtmParams();
+
     // Tracciamento clic WhatsApp · invia evento a Vercel Analytics (cookieless)
     document.addEventListener('click', (e) => {
       const link = (e.target as HTMLElement).closest('a[href*="wa.me"], a[href*="api.whatsapp"]');
       if (!link) return;
       const label = (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 80);
-      if (typeof (window as any).va === 'function') (window as any).va('event', { name: 'whatsapp_click', link_label: label, page_path: '/links' });
+      if (typeof (window as any).va === 'function') (window as any).va('event', { name: 'whatsapp_click', link_label: label, page_path: '/links', ...utmParams });
     });
   </script>
 </body>

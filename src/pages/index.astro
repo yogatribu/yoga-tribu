@@ -65,9 +65,9 @@ const tilesCorsi: TileCorso[] = [
 const tilesAttivi = tilesCorsi.filter(t => PRATICHE_ATTIVE.includes(t.slug));
 
 const siamoCards = [
-  'Insegnanti qualificati e con esperienza',
-  'Pratica tradizionale che dà risultati reali',
-  'Una tribù che resta negli anni',
+  'Glenda insegna Iyengar dal 2008 con certificazione diretta al metodo Iyengar',
+  'Tecniche tradizionali che risolvono dolori reali — schiena, spalle, ginocchia',
+  'Chi inizia resta: molti allievi praticano da più di cinque anni',
 ];
 
 ---
@@ -162,7 +162,7 @@ const siamoCards = [
   <div class="bg-background flex items-center justify-center text-center" style="min-height: 60vh;">
     <div class="container-default py-24 w-full">
       <div class="max-w-[720px] mx-auto">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">INDECISO?</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-5">INDECISO?</p>
         <h2 class="font-serif text-[36px] md:text-[52px] text-text-main leading-tight mb-5">
           Trova la tua pratica.
         </h2>
@@ -181,15 +181,15 @@ const siamoCards = [
   <!-- TILE 6 · Perché sceglierci -->
   <div class="bg-background-alt flex items-center justify-center" style="min-height: 80vh;">
     <div class="container-default py-24 w-full text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-6">PERCHÉ SCEGLIERCI</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-6">PERCHÉ SCEGLIERCI</p>
       <h2 class="font-serif text-[36px] md:text-[56px] text-text-main leading-tight mb-16">
         Tre ragioni concrete.
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto mb-16">
         {siamoCards.map(voce => (
-          <div class="bg-white text-center border border-[#e8e4df] shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="padding: 40px 32px; border-radius: 18px;">
-            <p class="font-serif text-[22px] text-[#2a2a2a] leading-[1.3]" style="font-weight: 500;">{voce}</p>
+          <div class="bg-white text-center border border-border shadow-card transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-card-hover cursor-default" style="padding: 40px 32px; border-radius: var(--radius-card);">
+            <p class="font-serif text-[22px] text-text-main leading-[1.3]" style="font-weight: 500;">{voce}</p>
           </div>
         ))}
       </div>

@@ -70,7 +70,7 @@ const eventSchema = {
   }),
 };
 
-const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66]';
+const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-primary';
 
 // Formule parziali = tutte tranne quella che vale il seminario intero.
 const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
@@ -85,11 +85,11 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
        una fotografia dell'ospite) -->
   <div class="bg-background pt-28 pb-12 md:pt-32 md:pb-14">
     <Container>
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Seminario</p>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-4">Seminario</p>
       <h1 class="font-serif text-h1-mobile md:text-display text-text-main leading-tight max-w-3xl mb-4">
         {s.title}
       </h1>
-      <p class="font-serif text-[26px] md:text-[32px] text-[#9c9a66] mb-6">con {s.ospite}</p>
+      <p class="font-serif text-[26px] md:text-[32px] text-primary mb-6">con {s.ospite}</p>
       <p class="text-text-secondary text-lg max-w-xl leading-relaxed">{s.descrizione_breve}</p>
     </Container>
   </div>
@@ -132,28 +132,28 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
           {s.descrizione && s.descrizione[0] && (
             <Fragment>
               <p class={`${EYEBROW} mb-2`}>{s.occhiello ?? 'Il seminario'}</p>
-              <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">
+              <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-6" style="font-family:'New York',serif;">
                 {s.titolo_sezione ?? 'Di cosa si tratta.'}
               </h2>
-              <p class="text-base text-[#2a2a2a] leading-[1.7] mb-6 max-w-[620px]">{s.descrizione[0]}</p>
+              <p class="text-base text-text-main leading-[1.7] mb-6 max-w-[620px]">{s.descrizione[0]}</p>
             </Fragment>
           )}
 
           {s.descrizione && s.descrizione.slice(1).map((p: string) => (
-            <p class="text-base text-[#2a2a2a] leading-[1.7] mb-6 max-w-[620px]">{p}</p>
+            <p class="text-base text-text-main leading-[1.7] mb-6 max-w-[620px]">{p}</p>
           ))}
 
           {/* Programma */}
           {s.giorni && s.giorni.length > 0 && (
             <div class="mt-12">
               <p class={`${EYEBROW} mb-2`}>Programma</p>
-              <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">
+              <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-6" style="font-family:'New York',serif;">
                 Sessione per sessione.
               </h2>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {s.giorni.map((g) => (
-                  <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">{g.giorno}</p>
+                  <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">{g.giorno}</p>
                     <p class="font-serif text-[24px] text-text-main leading-tight" style="font-family:'New York',serif;">{g.orario}</p>
                   </div>
                 ))}
@@ -169,13 +169,13 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
           {s.prezzi && s.prezzi.length > 0 && (
             <div class="mt-12">
               <p class={`${EYEBROW} mb-2`}>Quote</p>
-              <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">
+              <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-6" style="font-family:'New York',serif;">
                 Puoi venire anche a una giornata sola.
               </h2>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {s.prezzi.map((p) => (
-                  <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">{p.label}</p>
+                  <div class="bg-white border border-border rounded-card px-6 py-5 shadow-card">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-3">{p.label}</p>
                     <p class="font-serif text-[40px] text-text-main leading-none mb-1" style="font-family:'New York',serif;">{p.prezzo}€</p>
                   </div>
                 ))}
@@ -187,11 +187,11 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
           {s.bio_ospite && s.bio_ospite.length > 0 && (
             <div class="mt-12">
               <p class={`${EYEBROW} mb-2`}>L'insegnante</p>
-              <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">
+              <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-6" style="font-family:'New York',serif;">
                 Chi è {s.ospite}.
               </h2>
               {s.bio_ospite.map((p: string) => (
-                <p class="text-base text-[#2a2a2a] leading-[1.7] mb-6 max-w-[620px]">{p}</p>
+                <p class="text-base text-text-main leading-[1.7] mb-6 max-w-[620px]">{p}</p>
               ))}
             </div>
           )}
@@ -202,13 +202,13 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
               {s.per_chi && s.per_chi.length > 0 && (
                 <div class="mb-8">
                   <p class={`${EYEBROW} mb-2`}>A chi si rivolge</p>
-                  <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">
+                  <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-6" style="font-family:'New York',serif;">
                     Per chi è pensato.
                   </h2>
                   <ul class="space-y-2">
                     {s.per_chi.map((item: string) => (
-                      <li class="flex gap-3 text-sm text-[#2a2a2a]">
-                        <span class="text-[#9c9a66] flex-shrink-0">·</span>{item}
+                      <li class="flex gap-3 text-sm text-text-main">
+                        <span class="text-primary flex-shrink-0">·</span>{item}
                       </li>
                     ))}
                   </ul>
@@ -219,8 +219,8 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
                   <p class={`${EYEBROW} mb-4`}>Cosa portare</p>
                   <ul class="space-y-2">
                     {s.portare.map((item: string) => (
-                      <li class="flex gap-3 text-sm text-[#2a2a2a]">
-                        <span class="text-[#9c9a66] flex-shrink-0">·</span>{item}
+                      <li class="flex gap-3 text-sm text-text-main">
+                        <span class="text-primary flex-shrink-0">·</span>{item}
                       </li>
                     ))}
                   </ul>
@@ -232,7 +232,7 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
 
         <!-- Sidebar -->
         <div class="sticky top-24">
-          <div class="bg-background-alt border border-border rounded-[22px] p-6">
+          <div class="bg-background-alt border border-border rounded-card-lg p-6">
             {s.prezzo != null && (
               <div class="mb-5">
                 <p class={`${EYEBROW} mb-2`}>{parziali.length > 0 ? 'Seminario intero' : 'Quota'}</p>

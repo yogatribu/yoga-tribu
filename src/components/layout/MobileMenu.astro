@@ -29,11 +29,11 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
 >
 
   <!-- Top bar: back (L2 only) + X (sempre) -->
-  <div class="flex items-center justify-between px-6 flex-shrink-0" style="height: 64px; border-bottom: 1px solid #e8e4df;">
+  <div class="flex items-center justify-between px-6 flex-shrink-0" style="height: 64px; border-bottom: 1px solid var(--color-border);">
     <button
       id="mm-back"
       aria-label="Torna indietro"
-      class="flex items-center justify-center text-[#2a2a2a]"
+      class="flex items-center justify-center text-text-main"
       style="min-width: 44px; min-height: 44px; visibility: hidden; background: none; border: none; cursor: pointer; padding: 8px;"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -43,7 +43,7 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
     <button
       id="mobile-menu-close"
       aria-label="Chiudi menu"
-      class="flex items-center justify-center text-[#2a2a2a] hover:text-text-secondary transition-colors"
+      class="flex items-center justify-center text-text-main hover:text-text-secondary transition-colors"
       style="width: 44px; height: 44px; background: none; border: none; cursor: pointer;"
     >
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -62,22 +62,22 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
       class="absolute inset-0 overflow-y-auto px-6 pt-2"
       style="transition: transform 250ms ease;"
     >
-      <button class="mm-has-sub w-full text-left text-[#2a2a2a]" data-target="corsi" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
+      <button class="mm-has-sub w-full text-left text-text-main" data-target="corsi" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
         Pratiche
       </button>
-      <button class="mm-has-sub w-full text-left text-[#2a2a2a]" data-target="chi-siamo" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
+      <button class="mm-has-sub w-full text-left text-text-main" data-target="chi-siamo" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
         Chi Siamo
       </button>
-      <button class="mm-has-sub w-full text-left text-[#2a2a2a]" data-target="abbonamenti" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
+      <button class="mm-has-sub w-full text-left text-text-main" data-target="abbonamenti" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
         Abbonamenti
       </button>
-      <button class="mm-has-sub w-full text-left text-[#2a2a2a]" data-target="eventi" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
+      <button class="mm-has-sub w-full text-left text-text-main" data-target="eventi" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; background: none; border: none; cursor: pointer; display: block; width: 100%;">
         Eventi
       </button>
-      <a href="/orari" class="block text-[#2a2a2a]" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
+      <a href="/orari" class="block text-text-main" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
         Orari
       </a>
-      <a href="/contatti" class="block text-[#2a2a2a]" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
+      <a href="/contatti" class="block text-text-main" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
         Contatti
       </a>
     </nav>
@@ -91,42 +91,42 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
 
       <!-- Sub-menu: Corsi -->
       <nav id="mm-sub-corsi" class="mm-submenu px-6 pt-4" style="display: none;">
-        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #9c9a66; margin-bottom: 16px;">SCOPRI LE PRATICHE</p>
-        <a href="/corsi" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti i corsi</a>
+        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); margin-bottom: 16px;">SCOPRI LE PRATICHE</p>
+        <a href="/corsi" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti i corsi</a>
         {pratiche.map(p => (
-          <a href={p.href} class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">{p.label}</a>
+          <a href={p.href} class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">{p.label}</a>
         ))}
-        <a href="/trova-la-tua-pratica" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Trova la tua pratica</a>
+        <a href="/trova-la-tua-pratica" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Trova la tua pratica</a>
       </nav>
 
       <!-- Sub-menu: Chi Siamo -->
       <nav id="mm-sub-chi-siamo" class="mm-submenu px-6 pt-4" style="display: none;">
-        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #9c9a66; margin-bottom: 16px;">LA NOSTRA STORIA</p>
-        <a href="/chi-siamo" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Chi siamo</a>
-        <a href="/chi-siamo#filosofia" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Filosofia e metodo</a>
-        <a href="/chi-siamo#studio" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lo studio</a>
-        <a href="/chi-siamo#insegnanti" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli insegnanti</a>
+        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); margin-bottom: 16px;">LA NOSTRA STORIA</p>
+        <a href="/chi-siamo" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Chi siamo</a>
+        <a href="/chi-siamo#filosofia" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Filosofia e metodo</a>
+        <a href="/chi-siamo#studio" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lo studio</a>
+        <a href="/chi-siamo#insegnanti" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli insegnanti</a>
         {insegnanti.map(i => (
-          <a href={i.href} class="block" style="padding: 14px 0 14px 16px; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none; color: #6b6b6b;">{i.label}</a>
+          <a href={i.href} class="block" style="padding: 14px 0 14px 16px; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none; color: var(--color-text-secondary);">{i.label}</a>
         ))}
       </nav>
 
       <!-- Sub-menu: Abbonamenti -->
       <nav id="mm-sub-abbonamenti" class="mm-submenu px-6 pt-4" style="display: none;">
-        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #9c9a66; margin-bottom: 16px;">SCOPRI I PIANI</p>
-        <a href="/abbonamenti" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli abbonamenti</a>
-        <a href="/abbonamenti#studio" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lezioni in studio</a>
-        <a href="/abbonamenti#private" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lezioni private</a>
-        <a href="https://wa.me/393287675966" target="_blank" rel="noopener noreferrer" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Prima lezione di prova · 10€</a>
+        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); margin-bottom: 16px;">SCOPRI I PIANI</p>
+        <a href="/abbonamenti" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli abbonamenti</a>
+        <a href="/abbonamenti#studio" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lezioni in studio</a>
+        <a href="/abbonamenti#private" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Lezioni private</a>
+        <a href="https://wa.me/393287675966" target="_blank" rel="noopener noreferrer" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Prima lezione di prova · 10€</a>
       </nav>
 
       <!-- Sub-menu: Eventi -->
       <nav id="mm-sub-eventi" class="mm-submenu px-6 pt-4" style="display: none;">
-        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #9c9a66; margin-bottom: 16px;">ESPLORA GLI EVENTI</p>
-        <a href="/eventi" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli eventi</a>
-        <a href="/eventi/estate-in-villa" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Estate in Villa</a>
-        <a href="/eventi#ritiri" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Ritiri</a>
-        <a href="/eventi#workshop" class="block text-[#2a2a2a]" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Workshop mensili</a>
+        <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary); margin-bottom: 16px;">ESPLORA GLI EVENTI</p>
+        <a href="/eventi" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Tutti gli eventi</a>
+        <a href="/eventi/estate-in-villa" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Estate in Villa</a>
+        <a href="/eventi#ritiri" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Ritiri</a>
+        <a href="/eventi#workshop" class="block text-text-main" style="padding: 14px 0; font-family: 'New York', Georgia, serif; font-size: 20px; font-weight: 400; text-decoration: none;">Workshop mensili</a>
       </nav>
 
     </div>
@@ -134,7 +134,7 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
   </div>
 
   <!-- CTA sempre visibile in fondo -->
-  <div class="px-6 py-4 flex-shrink-0" style="border-top: 1px solid #e8e4df;">
+  <div class="px-6 py-4 flex-shrink-0" style="border-top: 1px solid var(--color-border);">
     <a
       href="https://wa.me/393287675966?text=Ciao!%20Vorrei%20prenotare%20la%20prima%20lezione%20di%20prova%20a%2010%E2%82%AC."
       target="_blank"

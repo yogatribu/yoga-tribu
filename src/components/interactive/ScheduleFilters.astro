@@ -76,7 +76,7 @@ const defaultDay = giorni[dayMap[today]] ?? 'lun';
   .mobile-days-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    background: #e8e4df;
+    background: var(--color-border);
     border-radius: 9999px;
     padding: 4px;
     gap: 2px;
@@ -91,11 +91,11 @@ const defaultDay = giorni[dayMap[today]] ?? 'lun';
     cursor: pointer;
     text-align: center;
     background: transparent;
-    color: #6b6b6b;
+    color: var(--color-text-secondary);
     transition: background 200ms ease, color 200ms ease;
   }
   .mobile-day-btn[aria-pressed="true"] {
-    background: #9c9a66;
+    background: var(--color-primary);
     color: white;
   }
 </style>

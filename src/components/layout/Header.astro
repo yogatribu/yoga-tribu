@@ -192,7 +192,7 @@ const navItems = [
         header.style.background = 'rgba(249,245,240,0.95)';
         header.style.backdropFilter = 'blur(20px) saturate(180%)';
         (header.style as any).webkitBackdropFilter = 'blur(20px) saturate(180%)';
-        header.style.borderBottomColor = '#e8e4df';
+        header.style.borderBottomColor = 'var(--color-border)';
         header.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)';
         headerInner.style.height = '64px';
       } else {
@@ -220,21 +220,17 @@ const navItems = [
 
 <style>
   .mega-section {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s 200ms;
   }
   .mega-section.is-open {
-    display: block;
-    animation: megaFadeIn 250ms ease-out both;
-  }
-
-  @keyframes megaFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 200ms ease, transform 200ms ease;
   }
 </style>

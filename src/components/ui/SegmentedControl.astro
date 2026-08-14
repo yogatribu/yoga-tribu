@@ -14,8 +14,8 @@ const {
   options,
   defaultValue = options[0]?.value ?? '',
   scId,
-  background = '#e8e4df',
-  indicatorColor = '#9c9a66',
+  background = 'var(--color-border)',
+  indicatorColor = 'var(--color-primary)',
 } = Astro.props;
 ---
 
@@ -37,7 +37,7 @@ const {
       data-sc-id={scId}
       data-sc-value={value}
       aria-pressed={value === defaultValue ? 'true' : 'false'}
-      style={`position: relative; z-index: 2; padding: 10px 24px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${value === defaultValue ? 'white' : '#6b6b6b'};`}
+      style={`position: relative; z-index: 2; padding: 10px 24px; border-radius: 9999px; font-size: 14px; font-family: Inter, sans-serif; font-weight: 500; border: none; background: transparent; cursor: pointer; white-space: nowrap; transition: color 300ms ease; color: ${value === defaultValue ? 'white' : 'var(--color-text-secondary)'};`}
     >
       {label}
     </button>
@@ -65,7 +65,7 @@ const {
         buttons.forEach(b => {
           const active = b.dataset.scValue === value;
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
-          b.style.color = active ? 'white' : '#6b6b6b';
+          b.style.color = active ? 'white' : 'var(--color-text-secondary)';
           if (active) positionIndicator(b);
         });
         wrapper.dispatchEvent(new CustomEvent('sc-change', {
