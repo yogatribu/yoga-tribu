@@ -9,10 +9,17 @@ import { getCollection } from 'astro:content';
 const articoli = (await getCollection('blog', ({ data }) => data.draft !== true))
   .sort((a, b) => new Date(b.data.data).getTime() - new Date(a.data.data).getTime());
 
+// Il tema del mese in evidenza è quello dell'articolo più recente che ne ha uno assegnato.
+const articoloTema = articoli.find((a) => a.data.tema);
+
 function formatData(dataStr: string) {
   return new Date(dataStr).toLocaleDateString('it-IT', {
     day: 'numeric', month: 'long', year: 'numeric',
   });
+}
+
+function formatMese(dataStr: string) {
+  return new Date(dataStr).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
 }
 ---
 
@@ -32,6 +39,31 @@ function formatData(dataStr: string) {
     </Container>
   </div>
 
+  {articoloTema && (
+    <div class="bg-background pb-16 md:pb-20">
+      <Container size="narrow">
+        <a
+          href={`/blog/${articoloTema.slug}`}
+          class="group block rounded-[22px] p-8 md:p-10 transition-all duration-200 hover:shadow-md"
+          style="background: #f3f0e4; border: 1px solid rgba(156,154,102,0.35);"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">
+            Tema di {formatMese(articoloTema.data.data)}
+          </p>
+          <h2 class="font-serif text-[28px] md:text-[32px] text-text-main leading-tight mb-3 group-hover:opacity-80 transition-opacity">
+            {articoloTema.data.tema}
+          </h2>
+          <p class="text-text-secondary text-sm leading-relaxed mb-6 max-w-[520px]">
+            {articoloTema.data.descrizione_breve}
+          </p>
+          <span class="inline-flex items-center text-sm font-medium text-[#9c9a66] group-hover:underline">
+            Leggi l'articolo ›
+          </span>
+        </a>
+      </Container>
+    </div>
+  )}
+
   <Section background="alt">
     <Container size="narrow">
       {articoli.length === 0 ? (
@@ -43,9 +75,16 @@ function formatData(dataStr: string) {
               href={`/blog/${articolo.slug}`}
               class="group block bg-background border border-border rounded-[22px] p-8 hover:border-primary/30 hover:shadow-md transition-all duration-200"
             >
-              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">
-                {formatData(articolo.data.data)}
-              </p>
+              <div class="flex items-center gap-3 mb-3">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66]">
+                  {formatData(articolo.data.data)}
+                </p>
+                {articolo.data.tema && (
+                  <span class="text-[11px] font-medium text-text-secondary border border-border rounded-full px-3 py-0.5">
+                    {articolo.data.tema}
+                  </span>
+                )}
+              </div>
               <h2 class="font-serif text-[26px] text-text-main leading-tight mb-3 group-hover:opacity-80 transition-opacity">
                 {articolo.data.title}
               </h2>

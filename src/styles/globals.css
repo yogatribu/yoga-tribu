@@ -149,3 +149,39 @@
     @apply py-24 md:py-40;
   }
 }
+
+
+/* ---------------------------------------------------------------
+   Banner cookie Iubenda
+   Il testo e i bottoni li genera Iubenda fuori dai nostri componenti,
+   quindi lo stile va qui (non scoped). La copy del banner non e'
+   personalizzabile sul piano attuale: riduciamo l'ingombro, non il
+   contenuto, che resta integralmente leggibile nell'area scrollabile.
+   --------------------------------------------------------------- */
+/* Bottone flottante delle preferenze: lo nascondiamo perche' su mobile finisce
+   sopra lo sticky CTA. Il `floatingPreferencesButtonDisplay: false` in BaseLayout
+   viene ignorato dal widget, quindi serve il CSS. La revoca del consenso resta
+   raggiungibile dal link "Preferenze cookie" nel footer (stessa classe Iubenda,
+   per questo il selettore richiede anche [data-tp-float], che ha solo il bottone
+   flottante). Il selettore e' volutamente lungo: le regole di Iubenda sono tutte
+   !important, quindi serve piu' specificita' della loro. */
+body .iubenda-tp-btn.iubenda-cs-preferences-link[data-tp-float] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  /* !important necessario: il foglio di stile di Iubenda viene iniettato dopo il nostro. */
+  #iubenda-cs-banner .iubenda-cs-content {
+    padding: 14px 16px 16px !important;
+  }
+  #iubenda-cs-banner #iubenda-cs-paragraph {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    max-height: 8.5em !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #iubenda-cs-banner .iubenda-cs-opt-group button {
+    font-size: 13px !important;
+  }
+}

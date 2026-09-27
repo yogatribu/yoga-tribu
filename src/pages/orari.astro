@@ -12,6 +12,7 @@ import Container from '../components/ui/Container.astro';
 import Tag from '../components/ui/Tag.astro';
 import Heading from '../components/ui/Heading.astro';
 import { PRATICHE_ATTIVE } from '../config/visibilita.js';
+import StickyCTA from '../components/layout/StickyCTA.astro';
 
 // Mappa stile interno → slug in visibilita.js
 const STILE_TO_SLUG: Record<string, string> = {
@@ -216,4 +217,6 @@ const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STI
     linkLabel="Scrivici su WhatsApp"
     linkHref="https://wa.me/393287675966?text=Ciao!%20Ho%20qualche%20domanda%20sugli%20orari%20di%20Yoga%20Trib%C3%B9."
   />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei prenotare la prima lezione di prova a 10€." label="Prenota la prova · 10€" />
 </BaseLayout>

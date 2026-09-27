@@ -3,6 +3,8 @@ title: 'Il primo sutra di Patanjali: perché tutto comincia con "ora"'
 data: "2026-09-22"
 descrizione_breve: "Il primo sutra degli Yoga Sutra di Patanjali è due parole. Eppure dice già quasi tutto su cosa significa cominciare a praticare."
 autore: "Yoga Tribù"
+foto_hero: "/images/blog/studio-ingresso.webp"
+foto_hero_alt: "L'ingresso dello studio Yoga Tribù"
 draft: false
 ---
 

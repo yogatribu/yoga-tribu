@@ -10,6 +10,7 @@ import Container from '../components/ui/Container.astro';
 import Tag from '../components/ui/Tag.astro';
 import Heading from '../components/ui/Heading.astro';
 import { PRATICHE_ATTIVE } from '../config/visibilita.js';
+import StickyCTA from '../components/layout/StickyCTA.astro';
 
 const teenAttivo = PRATICHE_ATTIVE.includes('teen-yoga');
 // Alternanza sfondi derivata: Teen occupa una posizione (alt) tra "Come funziona" e FAQ.
@@ -61,7 +62,7 @@ const faqSchema = {
             prezzo="20€"
             descrizione="Per chi pratica saltuariamente."
             bullets={['Tutti gli stili', 'Nessuna scadenza', 'Prenotazione libera']}
-            ctaLabel="Acquista"
+            ctaLabel="Richiedi su WhatsApp"
             messaggioWa="Ciao! Vorrei acquistare una lezione singola a 20€."
           />
           <PricingCard
@@ -72,7 +73,7 @@ const faqSchema = {
             validita="Validità 3 mesi"
             descrizione="Per chi pratica con regolarità."
             bullets={['Tutti gli stili', 'Validità 3 mesi', 'Workshop scontati']}
-            ctaLabel="Acquista"
+            ctaLabel="Richiedi su WhatsApp"
             messaggioWa="Ciao! Vorrei acquistare il pacchetto da 10 lezioni."
           />
           <PricingCard
@@ -84,7 +85,7 @@ const faqSchema = {
             descrizione="Per chi pratica con continuità."
             bullets={['Tutti gli stili', 'Validità 4 mesi', 'Workshop scontati', 'Più scelto']}
             featured={true}
-            ctaLabel="Acquista"
+            ctaLabel="Richiedi su WhatsApp"
             messaggioWa="Ciao! Vorrei acquistare il pacchetto da 20 lezioni."
           />
           <PricingCard
@@ -95,7 +96,7 @@ const faqSchema = {
             validita="Validità 2 mesi"
             descrizione="Per chi pratica intensamente."
             bullets={['Tutti gli stili', 'Validità 2 mesi', 'Workshop scontati']}
-            ctaLabel="Acquista"
+            ctaLabel="Richiedi su WhatsApp"
             messaggioWa="Ciao! Vorrei acquistare il pacchetto da 25 lezioni."
           />
         </div>
@@ -276,4 +277,6 @@ const faqSchema = {
   </Section>
 
   <CTAFinal headline="Inizia quando vuoi." />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei capire quale abbonamento fa per me." label="Chiedi quale piano fa per te" />
 </BaseLayout>

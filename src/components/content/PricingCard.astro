@@ -80,6 +80,11 @@ const waUrl = `https://wa.me/393287675966?text=${encodeURIComponent(messaggioWa)
       <Button variant="primary" size="md" href={waUrl} external={true}>
         {ctaLabel}
       </Button>
+      {/* Il bottone apre WhatsApp, non un checkout: dirlo evita l'aspettativa
+          sbagliata di finire in un carrello. */}
+      <p class="text-xs text-text-secondary mt-3 leading-relaxed">
+        Si apre WhatsApp. Ti rispondiamo entro poche ore.
+      </p>
     </div>
   </div>
 </div>

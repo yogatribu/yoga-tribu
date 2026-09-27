@@ -42,7 +42,7 @@ const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9
 >
   <div class="bg-background pt-28 pb-12 md:pt-32 md:pb-14">
     <Container size="narrow">
-      <p class={`${EYEBROW} mb-4`}>Blog · {formatData(a.data)}</p>
+      <p class={`${EYEBROW} mb-4`}>Blog · {formatData(a.data)}{a.tema && ` · ${a.tema}`}</p>
       <h1 class="font-serif text-h1-mobile md:text-h1 text-text-main leading-tight max-w-3xl mb-4">
         {a.title}
       </h1>
@@ -52,12 +52,19 @@ const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9
 
   <div class="bg-background">
     <Container size="narrow">
-      <div class="prose prose-neutral max-w-none pb-20
-        prose-p:text-base prose-p:text-[#2a2a2a] prose-p:leading-[1.7] prose-p:mb-6
-        prose-headings:font-serif prose-headings:font-normal prose-headings:text-text-main
-        prose-h2:text-[26px] prose-h2:mb-4 prose-h2:mt-10
-        prose-em:italic
-        prose-a:text-[#9c9a66] prose-a:underline">
+      <!-- Foto hero: posizione fissa, sempre qui se presente, mai altrove nell'articolo -->
+      {a.foto_hero && (
+        <div class="aspect-[16/9] rounded-[22px] overflow-hidden mb-12">
+          <img
+            src={a.foto_hero}
+            alt={a.foto_hero_alt ?? a.title}
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+      )}
+
+      <div class="article-body pb-20">
         <Content />
       </div>
       <a href="/blog" class="inline-block text-sm text-[#9c9a66] hover:underline mb-16">‹ Tutti gli articoli</a>
@@ -69,3 +76,62 @@ const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9
     subtitle="Prima lezione di prova a 10€. In studio."
   />
 </BaseLayout>
+
+<style>
+  /* Struttura fissa del corpo articolo: markdown convertito in HTML dal componente
+     Content, quindi questi selettori devono restare :global per raggiungerlo. */
+  .article-body :global(p) {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    color: #2a2a2a;
+    line-height: 1.7;
+    margin: 0 0 24px;
+  }
+
+  .article-body :global(h2) {
+    font-family: 'New York', Georgia, serif;
+    font-weight: 400;
+    font-size: 26px;
+    color: #2a2a2a;
+    line-height: 1.3;
+    margin: 48px 0 16px;
+  }
+
+  .article-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .article-body :global(strong) {
+    font-weight: 600;
+  }
+
+  .article-body :global(em) {
+    font-style: italic;
+  }
+
+  .article-body :global(a) {
+    color: #9c9a66;
+    text-decoration: underline;
+  }
+
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    margin: 0 0 24px;
+    padding-left: 22px;
+  }
+
+  .article-body :global(li) {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    color: #2a2a2a;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 767px) {
+    .article-body :global(h2) {
+      font-size: 22px;
+      margin: 36px 0 14px;
+    }
+  }
+</style>

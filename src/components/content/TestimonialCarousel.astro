@@ -202,8 +202,19 @@ const {
     .tc-header { margin-bottom: 32px; }
   }
 
+  /* Con reduced-motion l'animazione non parte (vedi script): il marquee diventa
+     una striscia che si scorre a mano. Senza questo, bloccare il transform
+     lasciava visibili solo le prime card, senza modo di raggiungere le altre. */
   @media (prefers-reduced-motion: reduce) {
     .tc-track { transform: none !important; }
+    .testimonial-marquee-container {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      cursor: default;
+    }
+    .testimonial-marquee-container .tc-card {
+      scroll-snap-align: center;
+    }
   }
 </style>
 
@@ -242,6 +253,12 @@ const {
     }
 
     init() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // Niente cloni, niente animazione e nessun handler nostro: lo scorrimento
+        // lo fa il browser (overflow-x nel CSS). Se legassimo gli eventi, il
+        // gestore wheel farebbe preventDefault e bloccherebbe proprio quello.
+        return;
+      }
       this.cloneCards();
       // setTimeout 150ms garantisce che font e CSS siano applicati prima di misurare
       // Un singolo RAF non è sufficiente · le card potrebbero avere offsetWidth = 0
@@ -312,6 +329,13 @@ const {
       });
       this.container.addEventListener('mouseleave', () => {
         if (!this.isDragging) this.resumeImmediate();
+      });
+
+      // ── Focus da tastiera ──
+      // Stesso trattamento dell'hover: chi sta leggendo non deve inseguire il testo.
+      this.container.addEventListener('focusin', () => this.pauseTemporary());
+      this.container.addEventListener('focusout', () => {
+        if (!this.isDragging && !this.container.matches(':hover')) this.resumeImmediate();
       });
 
       // ── Mouse drag ──
@@ -432,11 +456,10 @@ const {
   }
 
   initMarquees();
-  document.addEventListener('astro:page-load', () => {
-    // Remove init flag so reinit works after navigation
-    document.querySelectorAll('.testimonial-marquee-container[data-initialized]').forEach(el => {
-      delete (el as HTMLElement).dataset.initialized;
-    });
-    initMarquees();
-  });
+  // Dopo una navigazione client-side il container e' un nodo nuovo, quindi senza
+  // il flag: basta rilanciare l'init. Azzerare il flag sui container gia' attivi,
+  // come si faceva prima, li inizializzava una seconda volta al primo caricamento:
+  // due istanze sullo stesso nodo, due loop di animazione e le card clonate due
+  // volte (9 testimonianze che diventavano 36 card).
+  document.addEventListener('astro:page-load', initMarquees);
 </script>

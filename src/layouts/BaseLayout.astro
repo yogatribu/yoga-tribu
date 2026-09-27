@@ -83,6 +83,32 @@ if (schemaJsonLd) {
 <!doctype html>
 <html lang="it">
   <head>
+    <!--
+      Override della configurazione Iubenda · deve stare PRIMA del widget.
+      Il widget fa `if (!_iub.csConfiguration) _iub.csConfiguration = {}` e poi
+      fonde csConfiguration sopra csSiteConf (la config del pannello), quindi
+      questi valori vincono su quelli remoti.
+      Obiettivo: banner compatto in basso invece del box float-top che copriva
+      metà del primo schermo su mobile.
+    -->
+    <script is:inline>
+      window._iub = window._iub || [];
+      window._iub.csConfiguration = {
+        lang: 'it',
+        floatingPreferencesButtonDisplay: false,
+        banner: {
+          position: 'bottom',
+          listPurposes: false,
+          showTitle: false,
+          backgroundOverlay: false,
+          acceptButtonDisplay: true,
+          rejectButtonDisplay: true,
+          customizeButtonDisplay: true,
+          closeButtonDisplay: false,
+          explicitWithdrawal: true,
+        },
+      };
+    </script>
     <script type="text/javascript" src="https://embeds.iubenda.com/widgets/b08dcb14-11d1-4566-b1a6-16621b119ceb.js" defer></script>
 
     <!-- Google Analytics 4 · attivato solo dopo consenso Iubenda -->

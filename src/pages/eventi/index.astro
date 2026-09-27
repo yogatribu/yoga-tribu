@@ -8,6 +8,7 @@ import Tag from '../../components/ui/Tag.astro';
 import Heading from '../../components/ui/Heading.astro';
 import Divider from '../../components/ui/Divider.astro';
 import { getCollection } from 'astro:content';
+import StickyCTA from '../../components/layout/StickyCTA.astro';
 
 const ritiri = await getCollection('ritiri');
 const workshops = await getCollection('workshops', ({ data }) => data.draft !== true);
@@ -416,4 +417,6 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
     linkLabel="Scrivici su WhatsApp"
     linkHref="https://wa.me/393287675966?text=Ciao!%20Sono%20interessato%20ai%20prossimi%20eventi%20di%20Yoga%20Trib%C3%B9."
   />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei informazioni sui prossimi eventi." label="Chiedi info sugli eventi" />
 </BaseLayout>

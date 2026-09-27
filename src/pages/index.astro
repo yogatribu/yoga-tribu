@@ -4,9 +4,11 @@ import Button from '../components/ui/Button.astro';
 import ArrowLink from '../components/ui/ArrowLink.astro';
 import TestimonialCarousel from '../components/content/TestimonialCarousel.astro';
 import CTAFinal from '../components/content/CTAFinal.astro';
+import MapLink from '../components/ui/MapLink.astro';
 import { testimonials } from '../data/testimonials';
 import { PRATICHE_ATTIVE } from '../config/visibilita.js';
 import { altFor } from '../config/imageAlt.js';
+import StickyCTA from '../components/layout/StickyCTA.astro';
 
 interface TileCorso {
   slug: string;
@@ -236,6 +238,36 @@ const siamoCards = [
     </div>
   </div>
 
+  {/* Dove e quando · prima le due domande che ogni visitatore si fa su uno studio
+      ("mi e' comodo?" e "ci sono orari che mi vanno bene?"), finora rimandate
+      al footer e alla pagina Contatti. */}
+  <section class="bg-background-alt py-16 md:py-24">
+    <div class="container-default">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 max-w-[1000px] mx-auto">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dove siamo</p>
+          <h2 class="font-serif text-[28px] md:text-[36px] text-text-main leading-tight mb-4">
+            A pochi minuti da Bassano.
+          </h2>
+          <p class="text-text-secondary text-base leading-relaxed mb-2">
+            Via Giuseppe Mazzini 1<br />36022 San Giuseppe di Cassola (VI)
+          </p>
+          <MapLink class="text-sm">Apri in mappe</MapLink>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Quando si pratica</p>
+          <h2 class="font-serif text-[28px] md:text-[36px] text-text-main leading-tight mb-4">
+            Sette giorni su sette.
+          </h2>
+          <p class="text-text-secondary text-base leading-relaxed mb-5">
+            Mattina presto, pausa pranzo o sera. Tappetino e attrezzi forniti dallo studio.
+          </p>
+          <Button variant="secondary" href="/orari">Vedi gli orari</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   {/* Testimonianze */}
   <TestimonialCarousel testimonials={testimonials} />
 
@@ -244,6 +276,8 @@ const siamoCards = [
     subtitle="Prima lezione di prova a 10€. In studio."
   />
 
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei prenotare la prima lezione di prova a 10€." label="Prenota la prova · 10€" />
 </BaseLayout>
 
 <style>

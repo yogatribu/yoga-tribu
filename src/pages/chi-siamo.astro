@@ -11,6 +11,7 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
 import { testimonials } from '../data/testimonials';
 import { INSEGNANTI_ATTIVI } from '../config/visibilita.js';
 import { altFor } from '../config/imageAlt.js';
+import StickyCTA from '../components/layout/StickyCTA.astro';
 
 const tuttiInsegnanti = [
   {
@@ -220,6 +221,8 @@ const schema = {
   <CTAFinal
     headline="Vuoi conoscerci di persona?"
   />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei prenotare la prima lezione di prova a 10€." label="Prenota la prova · 10€" />
 </BaseLayout>
 
 <style>

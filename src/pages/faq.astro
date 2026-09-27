@@ -6,6 +6,7 @@ import Tag from '../components/ui/Tag.astro';
 import Heading from '../components/ui/Heading.astro';
 import FAQAccordion from '../components/content/FAQAccordion.astro';
 import CTAFinal from '../components/content/CTAFinal.astro';
+import StickyCTA from '../components/layout/StickyCTA.astro';
 
 const faq = [
   { question: 'Dove si trova Yoga Tribù?', answer: 'A San Giuseppe, frazione di Cassola (VI), in Via Giuseppe Mazzini 1, a pochi minuti da Bassano del Grappa.' },
@@ -58,4 +59,6 @@ const faqSchema = {
     ctaLabel="Scrivici su WhatsApp"
     ctaHref="https://wa.me/393287675966?text=Ciao!%20Ho%20una%20domanda%20su%20Yoga%20Trib%C3%B9."
   />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Ho una domanda su Yoga Tribù." label="Scrivici su WhatsApp" />
 </BaseLayout>

@@ -2,14 +2,19 @@
 interface Props {
   messaggioWhatsapp: string;
   numero?: string;
+  label?: string;
 }
-const { messaggioWhatsapp, numero = '393287675966' } = Astro.props;
+const {
+  messaggioWhatsapp,
+  numero = '393287675966',
+  label = 'Prenota la prima lezione',
+} = Astro.props;
 const waUrl = `https://wa.me/${numero}?text=${encodeURIComponent(messaggioWhatsapp)}`;
 ---
 
 <div
   id="sticky-cta"
-  class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-border backdrop-blur-lg px-4 py-3 translate-y-full transition-transform duration-250 ease-out md:hidden"
+  class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-border backdrop-blur-lg px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] translate-y-full transition-transform duration-250 ease-out md:hidden"
   aria-hidden="true"
 >
   <a
@@ -18,36 +23,70 @@ const waUrl = `https://wa.me/${numero}?text=${encodeURIComponent(messaggioWhatsa
     rel="noopener noreferrer"
     class="block w-full bg-primary text-white text-[15px] font-medium text-center py-3.5 rounded-full transition-colors hover:bg-[#8a885a]"
   >
-    Prenota la prima lezione
+    {label}
   </a>
 </div>
 
+<style>
+  /* Fuori schermo il link resta raggiungibile da tastiera: lo togliamo dal flusso
+     anche a livello di visibilita', con la transizione allineata a quella del transform. */
+  #sticky-cta[aria-hidden='true'] {
+    visibility: hidden;
+    transition: transform 250ms ease-out, visibility 0s linear 250ms;
+  }
+  #sticky-cta[aria-hidden='false'] {
+    visibility: visible;
+    transition: transform 250ms ease-out, visibility 0s;
+  }
+</style>
+
 <script>
-  const cta = document.getElementById('sticky-cta');
-  let lastScrollY = window.scrollY;
+  let cta: HTMLElement | null = null;
   let shown = false;
 
   function update() {
-    const scrolled = window.scrollY > document.documentElement.scrollHeight * 0.3;
-    const scrollingDown = window.scrollY > lastScrollY;
-    lastScrollY = window.scrollY;
+    if (!cta) return;
 
-    if (scrolled && scrollingDown && !shown) {
-      cta?.classList.remove('translate-y-full');
-      cta?.setAttribute('aria-hidden', 'false');
-      shown = true;
-    } else if (!scrollingDown && shown) {
-      cta?.classList.add('translate-y-full');
-      cta?.setAttribute('aria-hidden', 'true');
-      shown = false;
-    }
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    const scrollato = window.scrollY > window.innerHeight * 0.6 && progress > 0.15;
+
+    // La barra e' fissa sopra il contenuto: se resta su mentre il footer e' in
+    // vista ne copre l'ultima fascia e non si arriva mai in fondo alla pagina.
+    const footer = document.querySelector('footer');
+    const footerInVista = !!footer && footer.getBoundingClientRect().top < window.innerHeight;
+
+    const shouldShow = scrollato && !footerInVista;
+    if (shouldShow === shown) return;
+    shown = shouldShow;
+    cta.classList.toggle('translate-y-full', !shown);
+    cta.setAttribute('aria-hidden', String(!shown));
   }
 
   let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { update(); ticking = false; });
-      ticking = true;
-    }
-  }, { passive: true });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }
+
+  function init() {
+    // Dopo una navigazione client-side (ViewTransitions) il nodo e' nuovo:
+    // senza rileggerlo, questo modulo continuerebbe a pilotare quello vecchio.
+    cta = document.getElementById('sticky-cta');
+    shown = cta?.getAttribute('aria-hidden') === 'false';
+    update();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  // Con la scheda in secondo piano il browser sospende requestAnimationFrame:
+  // il frame in coda non arriva mai e senza questo reset `ticking` resterebbe
+  // true per sempre, lasciando la barra congelata al ritorno sulla scheda.
+  document.addEventListener('visibilitychange', () => {
+    ticking = false;
+    update();
+  });
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>

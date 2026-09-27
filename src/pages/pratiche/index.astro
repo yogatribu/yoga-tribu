@@ -9,6 +9,7 @@ import Heading from '../../components/ui/Heading.astro';
 import CTAFinal from '../../components/content/CTAFinal.astro';
 import { PRATICHE_ATTIVE } from '../../config/visibilita.js';
 import { altFor } from '../../config/imageAlt.js';
+import StickyCTA from '../../components/layout/StickyCTA.astro';
 
 const tuttePratiche = [
   {
@@ -178,6 +179,8 @@ const secondRowClass = n === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
     linkLabel="Vedi gli orari"
     linkHref="/orari"
   />
+
+  <StickyCTA messaggioWhatsapp="Ciao! Vorrei prenotare la prima lezione di prova a 10€." label="Prenota la prova · 10€" />
 </BaseLayout>
 
 <style>

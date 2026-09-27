@@ -129,6 +129,9 @@ const blogCollection = defineCollection({
     autore: z.string().optional(),
     foto_hero: z.string().optional(),
     foto_hero_alt: z.string().optional(),
+    // Tema del mese a cui appartiene l'articolo (es. "Atha: comincia ora").
+    // Facoltativo: un articolo può anche non essere legato a nessun tema mensile.
+    tema: z.string().optional(),
     draft: z.boolean().optional(),
   }),
 });
