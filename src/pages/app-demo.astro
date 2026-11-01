@@ -99,6 +99,7 @@ const eventi = [
       <a class="chip demo-clean" href="#login" target="_blank" rel="noopener">Login senza demo</a>
       <div class="demo-app" role="group" aria-label="Notifiche del telefono"><span class="role-t">Notifiche</span><button class="chip on" data-demopush="default">Da chiedere</button><button class="chip" data-demopush="granted">Attive</button><button class="chip" data-demopush="denied">Bloccate</button></div>
       <div class="demo-app" role="group" aria-label="Orario della lezione"><span class="role-t">Disdetta</span><button class="chip on" data-demotardi="0">Più di 2 ore</button><button class="chip" data-demotardi="1">Meno di 2 ore</button></div>
+      <div class="demo-app" role="group" aria-label="Lista d'attesa"><span class="role-t">Lista d'attesa</span><button class="chip" data-demolibera="1">Si libera un posto</button></div>
       <div class="demo-app" role="group" aria-label="Stato della rete"><span class="role-t">Rete</span><button class="chip on" data-demorete="ok">Normale</button><button class="chip" data-demorete="off">Senza rete</button><button class="chip" data-demorete="err">Errore</button><button class="chip" data-demorete="load">Caricamento</button></div>
       <div class="demo-app" role="group" aria-label="Tipo di app"><span class="role-t">Vedi l'app</span><button class="chip on" data-demoapp="normale">Normale</button><button class="chip" data-demoapp="assistita">Assistita</button></div>
       <label class="role demo-role"><span class="role-t">Demo: entra come</span><select id="ruolo"></select><button class="chip" data-logout2="1">Esci</button></label>
@@ -156,6 +157,30 @@ const eventi = [
   </main>
 
   <script is:inline define:vars={{ STUDI: studi, EVENTI: eventi, STAG: STAGIONI, CT_TPL: contenutiTpl, FOTO: fotoElenco, ART: articoli }}>
+    /* ---- Sicurezza dei testi ----
+       1) Chi scrive in un campo non può formare un tag: < e > diventano ‹ e ›.
+       2) Rete di sicurezza: ogni HTML assegnato a una pagina perde script, attributi on*, javascript: e iframe con srcdoc.
+       Nell'app vera non basta: ogni testo di una persona si mostra sempre come testo (il framework lo fa da solo) e il server manda una CSP. */
+    (() => {
+      const nat = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'), tpl = document.createElement('template');
+      const PERICOLOSI = 'script,object,embed,base,meta,link,applet,iframe[srcdoc]';
+      const ripulisci = (h) => {
+        if (typeof h !== 'string' || h.indexOf('<') < 0) return h;
+        nat.set.call(tpl, h);
+        tpl.content.querySelectorAll(PERICOLOSI).forEach((n) => n.remove());
+        tpl.content.querySelectorAll('*').forEach((n) => [...n.attributes].forEach((at) => {
+          const v = at.value.replace(/[\u0000-\u0020\u00a0]+/g, '').toLowerCase();
+          if (/^on/i.test(at.name) || (/^(href|src|action|formaction|xlink:href|data)$/i.test(at.name) && /^(javascript|vbscript|data:text\/html)/.test(v))) n.removeAttribute(at.name);
+        }));
+        return nat.get.call(tpl);
+      };
+      Object.defineProperty(Element.prototype, 'innerHTML', { configurable: true, get: nat.get, set(v) { nat.set.call(this, ripulisci(v)); } });
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el || !(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') || ['password', 'file', 'range', 'checkbox', 'radio', 'hidden'].includes(el.type) || !/[<>]/.test(el.value)) return;
+        const p = el.selectionStart; el.value = el.value.replace(/</g, '‹').replace(/>/g, '›'); try { el.setSelectionRange(p, p); } catch (_) {}
+      }, true);
+    })();
     // Studio attivo: ?studio=pozzo oppure #pozzo. Ogni studio ha tema, orari, pacchetti e allievi propri.
     const SID = document.documentElement.dataset.studio || 'tribu';
     const S = STUDI[SID];
@@ -179,7 +204,7 @@ const eventi = [
       ruolo: S.ruoloDefault, insExtra: {}, imp: { nuovo: null, sez: 'insegnanti', campo: null }, autoL: { prima: true, dopo: true, silenzio: true, assente: true }, nextCampo: 4, leadCampi: [{ id: 'c1', nome: 'Obiettivo', tipo: 'scelta', opzioni: ['Schiena e postura', 'Stress e respiro', 'Flessibilità', 'Forza', 'Curiosità'] }, { id: 'c2', nome: 'Esperienza di yoga', tipo: 'scelta', opzioni: ['Mai fatto', 'Qualche lezione', 'Pratica da anni'] }, { id: 'c3', nome: 'Orario preferito', tipo: 'scelta', opzioni: ['Mattina', 'Pranzo', 'Sera'] }], ctv: 'planner', pl: { ev: [], extra: {}, post: {}, f: { sett: 'm4', ev: '', stato: '', tipo: '' }, nextEv: 1 }, blocchi: [], avvisi: [], nextBlk: 1, pending: null, emLez: 0, emFatti: {}, bf: { scope: 'tutti', da: ymd(new Date()), a: ymd(new Date()), motivo: '' },
       cal: 'lez', pr: { n: 1, stile: 'iyengar', ins: S.ruoloDefault, g: 1, ora: null, note: '', pay: 'studio' }, nextPriv: 2,
       private: [{ id: 1, ix: 1, n: 2, stile: 'iyengar', ins: S.ruoloDefault, d: addDays(new Date(), 2), ora: '15:00', note: 'Veniamo in due, io ho male alla spalla.', pay: 'studio', prezzo: S.priv[2], stato: 'attesa' }],
-      consSalute: false, fotoOrig: null, fotoT: null, crop: null, np: null, assistita: false, mday: null, big: false, simple: false, aiutoFrom: null, hv: 'home', hm: 0, wi: 0, wrappedOn: false,
+      consSalute: false, noteBozza: null, postoLibero: {}, attesaAvvisata: {}, fotoOrig: null, fotoT: null, crop: null, np: null, assistita: false, mday: null, big: false, simple: false, aiutoFrom: null, hv: 'home', hm: 0, wi: 0, wrappedOn: false,
       pg: 'aggiungi', nextEv: 100, nf: null,
       shv: null, shoff: 0, shi: 0, sp: 30, avvOpen: null, avvK: null,
       sv: 'oggi', sel: null, q: '', seg: 'tutti', crm: {}, contattati: {}, comp: null,
@@ -214,7 +239,13 @@ const eventi = [
     function key(d, l) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '|' + l.ora; }
     function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
     function fmt(d) { return GIORNI[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()]; }
-    function when(d, l) { const [h, m] = l.ora.split(':').map(Number); const x = new Date(d); x.setHours(h, m, 0, 0); return x; }
+    // L'ora di una lezione è sempre quella di Roma, anche se il telefono è in un altro fuso: così la regola delle 2 ore vale per tutti allo stesso modo.
+    function offsetRoma(ms) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+    }
+    function istanteRoma(y, mo, da, h, mi) { const g = Date.UTC(y, mo, da, h, mi); let t = g - offsetRoma(g); t = g - offsetRoma(t); return new Date(t); }
+    function when(d, l) { const [h, m] = l.ora.split(':').map(Number); return istanteRoma(d.getFullYear(), d.getMonth(), d.getDate(), h, m); }
     function isWorkshopDay(d) { return EVENTI.some(e => e.tipo === 'workshop' && e.da === ymd(d)); }
     function evLesson(e) { if (!e._l) e._l = { g: evData(e.da).getDay(), ora: e.ora || '9:00', stile: 'workshop', tipo: e.titolo === 'Approfondimento' ? 'Approfondimenti' : e.titolo, ins: e.con || 'Glenda e Mattia', ev: e.id, cap: e.posti, durata: e.durata || '2h 30min' }; return e._l; }
     function applicaSposta(d, l) { const o = state.sposta[ymd(d) + '|' + l.ora]; return o ? { ...l, ...o, _o: l.ora, _b: l } : l; }
@@ -251,7 +282,8 @@ const eventi = [
     function booked(d, l) {
       const ev = evDi(l); if (ev) { const o = evIsc(ev); return o.tribu + o.pozzo + (state.prenotazioni.includes(key(d, l)) ? 1 : 0); }
       const cap = capOf(l), base = hash(key(d, l));
-      const n = (base % 10 < 2) ? cap : Math.min(cap - 1, 3 + (base % (cap - 3)));
+      let n = (base % 10 < 2) ? cap : Math.min(cap - 1, 3 + (base % (cap - 3)));
+      if (state.postoLibero[key(d, l)]) n = Math.min(n, cap - 1);
       return n + (state.prenotazioni.includes(key(d, l)) ? 1 : 0);
     }
     function persone(d, l) {
@@ -271,18 +303,26 @@ const eventi = [
         <button class="btn wide" data-close="1">Ho capito</button>`;
       document.getElementById('sheet').hidden = false;
     }
-    function book(i, det) {
-      const d = addDays(new Date(), state.giorno), l = slotsFor(d)[i], kk = key(d, l);
+    // Unico punto dove cambiano i crediti dell'allievo: ogni movimento lascia una riga nel registro, che non si riscrive, con il saldo dopo.
+    function muoviCrediti(delta, txt, sempre) {
+      if (sempre || !illim(0)) state.crediti = Math.max(0, state.crediti + delta);
+      state.mov.unshift(Object.freeze({ data: new Date(), txt, d: delta, saldo: state.crediti }));
+    }
+    function book(i, det, atteso) {
+      const d = addDays(new Date(), state.giorno), l = slotsFor(d)[i], kk = l ? key(d, l) : '';
+      // Si prenota la lezione che la persona ha davanti, non quella che ora sta in quella posizione dell'elenco
+      if (!l || (atteso && kk !== atteso)) { toast('L\'orario è cambiato: controlla di nuovo.'); render(); return; }
       if (blocco(d, l)) { toast('Lezione annullata: ' + blocco(d, l).motivo + '.'); return; }
       if (state.prenotazioni.includes(kk)) { chiediDisdetta(kk, i, det); return; }
+      if (when(d, l) < new Date()) { toast('Questa lezione è già iniziata.'); render(); return; }
+      if (!illim(0) && state.crediti <= 0 && !state.attesa.includes(kk)) { toast(booked(d, l) >= capOf(l) ? 'Per metterti in lista d\'attesa serve almeno un credito. Scegli un pacchetto.' : 'Non hai crediti. Scegli un pacchetto.'); state.tab = 'pacchetti'; document.getElementById('sheet').hidden = true; render(); return; }
       if (booked(d, l) >= (capOf(l))) {
         const nuova = !state.attesa.includes(kk);
         if (nuova) { state.attesa.push(kk); toast('Sei in lista d\'attesa. Ti avvisiamo se si libera un posto.'); }
         render(); if (nuova && state.push !== 'granted') { notificheSheet('attesa'); return; }
         if (det) dettaglio(i); return;
       }
-      if (!illim(0) && state.crediti <= 0) { toast('Non hai crediti. Scegli un pacchetto.'); state.tab = 'pacchetti'; document.getElementById('sheet').hidden = true; render(); return; }
-      state.prenotazioni.push(kk); (illim(0) || state.crediti--); state.mov.unshift({ data: new Date(), txt: 'Prenotata ' + l.tipo, d: -1 });
+      state.prenotazioni.push(kk); muoviCrediti(-1, 'Prenotata ' + l.tipo);
       render(); sheet(d, l);
     }
 
@@ -383,7 +423,7 @@ const eventi = [
           <div class="lc-time"><b>${l.ora}</b><small>${dur(l)}</small></div>
           <div class="lc-main"><b>${l.tipo}</b><span class="lc-sub">${l.ins}</span>
             <div class="occ2"><i style="width:${Math.min(100, n / cap * 100)}%"></i></div><small class="lc-free">${bl ? bl.motivo : past ? 'Conclusa' : full ? 'Completa' : (cap - n) + ' posti liberi'}</small></div>
-          ${mine && !past && !bl ? '<span class="lc-st">Prenotata</span>' : `<button class="btn sm ${full || wait || past || bl ? 'ghost' : 'cta'}" data-book="${i}" ${past || wait || bl ? 'disabled' : ''}>${bl ? 'Annullata' : past ? 'Passata' : label}</button>`}</div>`;
+          ${mine && !past && !bl ? '<span class="lc-st">Prenotata</span>' : `<button class="btn sm ${full || wait || past || bl ? 'ghost' : 'cta'}" data-book="${i}" data-bk="${kk}" ${past || wait || bl ? 'disabled' : ''}>${bl ? 'Annullata' : past ? 'Passata' : label}</button>`}</div>`;
       }).join('') || '<p class="muted pad">Nessuna lezione in questo giorno.</p>';
       return `<div class="days">${chips}</div>
         <div class="filt">${['tutte', ...stili].map(x => `<button class="chip ${state.filtro === x ? 'on' : ''}" data-filtro="${x}">${x === 'tutte' ? 'Tutte' : STILI[x]}</button>`).join('')}</div>
@@ -407,7 +447,7 @@ const eventi = [
         <p class="det-desc">${DESC[l.tipo] || (l.ev ? (EVENTI.find(e => e.id === l.ev) || {}).descr || '' : '')}</p>
         <div class="seats"><div class="occ2"><i style="width:${Math.min(100, n / cap * 100)}%"></i></div><small>${n} su ${cap} · ${full ? 'completa' + (an ? ', ' + an + ' in lista d\'attesa' : '') : (cap - n) + ' posti liberi'}</small></div>
         <p class="eyebrow" style="margin-top:18px">Cosa portare</p><p class="muted">Abiti comodi, a piedi nudi.</p>
-        <button class="btn wide ${mine ? '' : wait || full || past || bl ? 'ghost' : 'cta'}" data-bookd="${i}" ${past || wait || bl ? 'disabled' : ''}>${bl ? 'Lezione annullata' : past ? 'Lezione conclusa' : label}</button>
+        <button class="btn wide ${mine ? '' : wait || full || past || bl ? 'ghost' : 'cta'}" data-bookd="${i}" data-bk="${kk}" ${past || wait || bl ? 'disabled' : ''}>${bl ? 'Lezione annullata' : past ? 'Lezione conclusa' : label}</button>
         ${mine && !past && !bl ? `<p class="muted small" style="text-align:center">${tardi ? 'Mancano meno di 2 ore: da qui non si può più disdire.' : 'Puoi disdire fino a 2 ore prima della lezione.'}</p>` : ''}
 `;
       document.getElementById('sheet').hidden = false;
@@ -661,7 +701,7 @@ const eventi = [
           <p class="ct-lbl">Come ci hai conosciuto</p><div class="chips">${LEAD_FONTI.map(x => `<button class="chip ${u.fonte === x ? 'on' : ''}" data-ufonte="${x}">${x}</button>`).join('')}</div></section>
         <button class="btn wide" data-savedata="1">Salva</button>`;
       if (v === 'salute') return nav('Note per l\'insegnante') + `<p class="muted">Dolori, infortuni, gravidanza: quello che vuoi che l'insegnante sappia prima della lezione.</p>
-        <section class="card"><textarea id="u-note" rows="6" placeholder="Per esempio: ho un fastidio alla spalla destra">${u.note}</textarea></section>
+        <section class="card"><textarea id="u-note" rows="6" placeholder="Per esempio: ho un fastidio alla spalla destra">${state.noteBozza !== null ? state.noteBozza : u.note}</textarea></section>
         <p class="note">Sono informazioni sulla tua salute. Le vedono solo gli insegnanti e puoi cancellarle quando vuoi.</p>
         <label class="chk-l"><input type="checkbox" id="cons-salute" ${state.consSalute ? 'checked' : ''} /><span>Acconsento al trattamento di questi dati sulla mia salute da parte degli insegnanti. Posso ritirare il consenso quando voglio.</span></label>
         <button class="btn wide" data-savedata="salute">Salva</button>`;
@@ -777,7 +817,7 @@ const eventi = [
         crm(0).log.unshift({ data: new Date(), txt: 'Disdetta last minute: ' + l.tipo + ' ' + fmt(d) + ' ' + l.ora, tipo: 'msg' });
         toast(illim(0) ? 'Disdetta fatta. Lo studio è stato avvisato.' : 'Disdetta fatta. Il credito non torna. Lo studio è stato avvisato.');
       } else {
-        (illim(0) || state.crediti++); state.mov.unshift({ data: new Date(), txt: 'Disdetta ' + (l ? l.tipo : ''), d: 1 });
+        muoviCrediti(1, 'Disdetta ' + (l ? l.tipo : ''));
         toast(illim(0) ? 'Disdetta fatta.' : 'Disdetta fatta. Credito restituito.');
       }
       render(); if (p.det) dettaglio(p.i); else document.getElementById('sheet').hidden = true;
@@ -795,7 +835,7 @@ const eventi = [
     function paga() {
       const p = state.pagare, id = state.nextPay++, desc = p.desc;
       if (p.evento) { state.iscrizioni.push(p.evento); crm(0).log.unshift({ data: new Date(), txt: 'Iscrizione: ' + p.titolo, tipo: 'msg' }); }
-      else { state.crediti += p.crediti; state.mov.unshift({ data: new Date(), txt: 'Acquisto ' + p.titolo.toLowerCase(), d: p.crediti }); }
+      else { muoviCrediti(p.crediti, 'Acquisto ' + p.titolo.toLowerCase(), true); }
       state.acquisti.unshift({ id, data: new Date(), desc, imp: p.prezzo, metodo: 'Da pagare in studio', pending: true });
       state.daIncassare.unshift({ id, ix: 0, desc, imp: p.prezzo, data: new Date() });
       toast(p.evento ? 'Posto riservato. Ricordati di saldare ' + p.prezzo + '€ in studio.' : 'Crediti aggiunti. Ricordati di saldare ' + p.prezzo + '€ in studio.');
@@ -876,7 +916,9 @@ const eventi = [
       el.innerHTML = h;
       const first = el.querySelector('[data-otp="0"]') || el.querySelector('.au-in'); if (first && a.step !== 'email') setTimeout(() => first.focus(), 50);
     }
-    function telOk(t) { return (t || '').replace(/\D/g, '').length >= 9; }
+    // Telefono: solo cifre e i separatori soliti (+ spazi - . / parentesi), da 9 a 15 cifre. Nell'app vera si controlla anche sul server e si salva in formato internazionale.
+    function telOk(t) { t = (t || '').trim(); const c = t.replace(/\D/g, ''); return /^\+?[\d\s().\/-]+$/.test(t) && c.length >= 9 && c.length <= 15; }
+    function mailOk(e) { return /^[^\s@<>‹›]+@[^\s@<>‹›]+\.[^\s@<>‹›]{2,}$/.test((e || '').trim()); }
     function disdettaOk(d, l) { if (state.disdLibera[key(d, l)]) return true; return !state.simTardi && when(d, l).getTime() - new Date().getTime() >= 2 * 3600000; }
     function maiuscole(v) { return v.replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }
     function nuovoAccount(nome, cognome, email, crediti, tel, nascita, fonte) {
@@ -1101,7 +1143,22 @@ const eventi = [
     }
     // Il caricamento mostra la forma della pagina che sta arrivando: blocchi grigi che brillano piano
     function statoCaricamento() { return `<div class="sk-w" role="status" aria-busy="true" aria-label="Caricamento"><i class="sk sk-t"></i><i class="sk sk-c"></i><i class="sk sk-c"></i><i class="sk sk-r"></i><i class="sk sk-r"></i></div>`; }
+    // Lista d'attesa: quando si libera un posto, entra chi aspetta e solo se ha un credito (o crediti illimitati). Senza credito resta in lista e viene avvisato una volta.
+    function promuoviDallAttesa() {
+      [...state.attesa].forEach(k => {
+        const [ds, ora] = k.split('|'), d = new Date(ds + 'T00:00:00'), l = slotsFor(d).find(x => x.ora === ora);
+        if (!l || blocco(d, l) || when(d, l) < new Date()) { state.attesa = state.attesa.filter(x => x !== k); return; }
+        if (booked(d, l) >= capOf(l) || state.prenotazioni.includes(k)) return;
+        if (!illim(0) && state.crediti <= 0) {
+          if (!state.attesaAvvisata[k]) { state.attesaAvvisata[k] = true; state.avvisi.unshift({ titolo: 'Si è liberato un posto', txt: l.tipo + ' · ' + fmt(d) + ' ' + l.ora + ': hai un posto, ma non hai crediti. Scegli un pacchetto e riprenota.' }); }
+          return;
+        }
+        state.attesa = state.attesa.filter(x => x !== k); state.prenotazioni.push(k); muoviCrediti(-1, 'Prenotata ' + l.tipo + ' (dalla lista d\'attesa)');
+        state.avvisi.unshift({ titolo: 'Ora sei dentro', txt: l.tipo + ' · ' + fmt(d) + ' ' + l.ora + ': si è liberato un posto e ti abbiamo prenotato. Credito scalato.' });
+      });
+    }
     function render() {
+      promuoviDallAttesa();
       document.getElementById('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab && !(state.aiutoFrom && state.pv === 'aiuto')));
       const fab = document.getElementById('fab'); fab.hidden = (state.tab === 'profilo' && state.pv === 'aiuto') || state.eliminato; document.getElementById('fabdot').hidden = document.getElementById('dot').hidden;
       document.getElementById('screen').innerHTML = state.rete === 'err' ? statoErrore() : state.rete === 'load' ? statoCaricamento()
@@ -1352,7 +1409,7 @@ const eventi = [
     }
     function regala(ix, tipo) {
       state.regali[ix + '|' + tipo] = true;
-      if (ix === 0) { (illim(0) || state.crediti++); state.mov.unshift({ data: new Date(), txt: 'Lezione in omaggio · ' + (tipo === 'compleanno' ? 'compleanno' : 'anniversario'), d: 1 }); state.regalo = { tipo }; }
+      if (ix === 0) { muoviCrediti(1, 'Lezione in omaggio · ' + (tipo === 'compleanno' ? 'compleanno' : 'anniversario')); state.regalo = { tipo }; }
       else state.allievi[ix].crediti++;
       crm(ix).log.unshift({ data: new Date(), txt: 'Lezione in omaggio · ' + (tipo === 'compleanno' ? 'compleanno' : 'anniversario'), tipo: 'mov' });
     }
@@ -1424,7 +1481,8 @@ const eventi = [
     }
     function modDatiSalva() {
       mdSync(); const f = state.md, ix = f.ix;
-      if (!telOk(f.tel)) { toast('Il telefono sembra incompleto.'); return; }
+      if (!telOk(f.tel)) { toast('Il telefono sembra sbagliato: solo numeri, per esempio 347 555 1234.'); return; }
+      if (f.email.trim() && !mailOk(f.email)) { toast('L\'email non sembra giusta.'); return; }
       const n = f.nascita ? new Date(f.nascita + 'T00:00:00') : null; if (n && (n > new Date() || n.getFullYear() < 1900)) { toast('Controlla la data di nascita.'); return; }
       state.allievi[ix].tel = f.tel.trim(); state.allievi[ix].email = f.email.trim();
       if (ix === 0) Object.assign(state.utente, { tel: f.tel.trim(), email: f.email.trim(), nascita: n, fonte: f.fonte, privacy: f.privacy });
@@ -1491,6 +1549,7 @@ const eventi = [
       const l = leadDi(id); state.lcomp = { id, tpl };
       smodalHtml(`<button class="x" data-sclose="1" aria-label="Chiudi">×</button>
         <p class="eyebrow">Nuovo messaggio</p><h3 class="serif big wide">A ${l.nome}</h3>
+        ${l.importato && !(l.msgs || []).some(m => m.dir === 'in') ? '<div class="nf-b" style="margin:0 0 12px"><b>Contatto importato da un elenco.</b> Scrivigli solo se ti ha già contattato o ti ha dato il permesso: le promozioni richiedono il suo consenso.</div>' : ''}
         ${l.tel ? '' : '<label class="nl">Telefono<input id="lmsg-tel" type="tel" placeholder="Serve per scrivere" /></label>'}
         <textarea id="lmsg" rows="5">${LTPL[tpl](l)}</textarea><p class="muted small">${l.tel || 'Senza numero'} · WhatsApp · demo, il messaggio non parte davvero.</p>
         <div class="two-btn" style="grid-template-columns:auto auto;justify-content:start"><button class="btn" data-lsend="1">Invia</button><button class="btn ghost" data-sclose="1">Annulla</button></div>`);
@@ -1581,7 +1640,7 @@ const eventi = [
         ${R ? `<p class="muted small">Ho controllato <b>${R.length}</b> righe. Da aggiungere: <b>${n('nuovo')}</b>. Già presenti: <b>${n('doppio')}</b>. Da controllare: <b>${n('controlla')}</b>. Aggiungo solo quelle nuove.</p>
           <div class="lst" style="max-height:230px;overflow:auto">${R.slice(0, 40).map(x => `<div class="lst-r"><b>${ctEsc(x.nome || '(senza nome)')}</b><span>${ctEsc(x.tel || 'senza numero')}${x.stato === 'nuovo' ? '' : ' · <i class="pl-w">' + x.perche + '</i>'}</span></div>`).join('')}</div>
           <button class="btn wide" data-liok="1" style="margin-top:14px" ${n('nuovo') ? '' : 'disabled'}>Aggiungi ${n('nuovo')} ${n('nuovo') === 1 ? 'contatto' : 'contatti'}</button><button class="btn ghost wide" data-liback="1" style="margin-top:10px">Torna all'elenco</button>`
-        : `<p class="muted small">Incolla un elenco, una persona per riga: nome e cognome, poi il telefono. Va bene copiato da Excel o da Bookyway. Controllo io i doppioni.</p>
+        : `<p class="muted small">Incolla un elenco, una persona per riga: nome e cognome, poi il telefono. Va bene copiato da Excel o da Bookyway. Controllo io i doppioni. Importa solo persone che ti hanno già scritto o che sono già tue allieve: per mandare promozioni serve il loro consenso.</p>
           <textarea id="li-testo" rows="7" placeholder="Giada Moretto; 347 555 1234&#10;Stefano Brusadin; 349 555 8800">${ctEsc(I.testo)}</textarea>
           <label class="nl">Oppure scegli un file .csv<input id="li-file" type="file" accept=".csv,.txt" /></label>
           <p class="eyebrow" style="margin-top:14px">Come ci hanno trovato (se non è scritto nell'elenco)</p><div class="chips">${LEAD_FONTI.map(x => `<button class="chip ${I.fonte === x ? 'on' : ''}" data-lifonte="${x}">${x}</button>`).join('')}</div>
@@ -1589,7 +1648,7 @@ const eventi = [
     }
     function leadImportaOk() {
       const I = state.li, nuovi = I.righe.filter(x => x.stato === 'nuovo'); if (!nuovi.length) return;
-      nuovi.forEach(x => { const l = { id: state.nextLead++, nome: x.nome, tel: x.tel, fonte: x.fonte || I.fonte, stile: '', nota: '', creato: new Date(), fase: 'nuovo', prova: null, hadProva: false, venuta: null, assenze: 0, richiamare: null, motivo: '', chiuso: null, ix: null, log: [], msgs: [], campi: {} }; leadLog(l, 'Importato da un elenco'); state.leads.unshift(l); });
+      nuovi.forEach(x => { const l = { id: state.nextLead++, nome: x.nome, tel: x.tel, fonte: x.fonte || I.fonte, stile: '', nota: '', creato: new Date(), fase: 'nuovo', prova: null, hadProva: false, venuta: null, assenze: 0, richiamare: null, motivo: '', chiuso: null, ix: null, log: [], msgs: [], campi: {}, importato: true }; leadLog(l, 'Importato da un elenco'); state.leads.unshift(l); });
       state.li = null; state.lfase = 'nuovo'; document.getElementById('smodal').hidden = true; toast(nuovi.length + (nuovi.length === 1 ? ' contatto aggiunto.' : ' contatti aggiunti.')); renderStudio();
     }
     function liSync() { const t = document.getElementById('li-testo'); if (t && state.li) state.li.testo = t.value; }
@@ -1745,7 +1804,8 @@ const eventi = [
     function creaPersona() {
       const f = state.np, n = maiuscole(f.nome.trim()), c = maiuscole(f.cognome.trim());
       if (!n || !c) { toast('Servono nome e cognome.'); return; }
-      if (!telOk(f.tel)) { toast('Il telefono è obbligatorio.'); return; }
+      if (!telOk(f.tel)) { toast('Il telefono è obbligatorio e deve avere solo numeri: per esempio 347 555 1234.'); return; }
+      if (f.email.trim() && !mailOk(f.email)) { toast('L\'email non sembra giusta.'); return; }
       const ix = state.allievi.length, pk = NP_PACK[f.pack];
       state.allievi.push({ nome: n + ' ' + c, crediti: pk.cr, scad: 'tra ' + (pk.sc || 90) + ' giorni', tel: f.tel.trim(), email: f.email.trim() });
       SEED.last[ix] = 0; SEED.tot[ix] = pk.cr > 1 ? 2 : pk.cr === 1 ? 1 : 0; SEED.dal[ix] = 0; ISC[ix] = addDays(new Date(), 0);
@@ -1894,7 +1954,7 @@ const eventi = [
         futureLezioni(base, vecchioG, vecchiaOra).forEach(({ d }) => {
           if (m.g !== vecchioG) {
             const k = ymd(d) + '|' + vecchiaOra;
-            if (state.prenotazioni.includes(k)) { state.prenotazioni = state.prenotazioni.filter(x => x !== k); (illim(0) || state.crediti++); state.mov.unshift({ data: new Date(), txt: 'Lezione cambiata di giorno · ' + l.tipo, d: 1 }); state.avvisi.unshift({ titolo: 'Lezione cambiata di giorno', txt: l.tipo + ' del ' + fmt(d) + ' non c\'è più in quel giorno. Il credito è tornato: puoi prenotare la nuova data.' }); }
+            if (state.prenotazioni.includes(k)) { state.prenotazioni = state.prenotazioni.filter(x => x !== k); muoviCrediti(1, 'Lezione cambiata di giorno · ' + l.tipo); state.avvisi.unshift({ titolo: 'Lezione cambiata di giorno', txt: l.tipo + ' del ' + fmt(d) + ' non c\'è più in quel giorno. Il credito è tornato: puoi prenotare la nuova data.' }); }
             state.attesa = state.attesa.filter(x => x !== k);
           } else sposta(d, vecchiaOra, oraNew);
         });
@@ -1935,8 +1995,7 @@ const eventi = [
       lezioniBlocco(b).forEach(({ d, l }) => {
         const k = key(d, l);
         if (state.prenotazioni.includes(k)) {
-          state.prenotazioni = state.prenotazioni.filter(x => x !== k); (illim(0) || state.crediti++);
-          state.mov.unshift({ data: new Date(), txt: 'Lezione annullata · ' + l.tipo, d: 1 });
+          state.prenotazioni = state.prenotazioni.filter(x => x !== k); muoviCrediti(1, 'Lezione annullata · ' + l.tipo);
           state.avvisi.unshift({ txt: l.tipo + ' · ' + fmt(d) + ' ' + l.ora, motivo: b.motivo });
         }
         state.attesa = state.attesa.filter(x => x !== k);
@@ -2147,12 +2206,12 @@ const eventi = [
     function eseguiCreditiEmergenza() {
       const d = addDays(new Date(), 0), l = slotsFor(d)[state.emLez || 0]; if (!l) return; const kk = key(d, l), n = booked(d, l);
       state.emFatti[kk] = true;
-      if (state.prenotazioni.includes(kk)) { (illim(0) || state.crediti++); state.mov.unshift({ data: new Date(), txt: 'Credito restituito dallo studio · ' + l.tipo, d: 1 }); state.avvisi.unshift({ titolo: 'Credito restituito', txt: l.tipo + ' alle ' + l.ora + ': c\'è stato un problema con l\'app, ti abbiamo restituito il credito.' }); }
+      if (state.prenotazioni.includes(kk)) { muoviCrediti(1, 'Credito restituito dallo studio · ' + l.tipo); state.avvisi.unshift({ titolo: 'Credito restituito', txt: l.tipo + ' alle ' + l.ora + ': c\'è stato un problema con l\'app, ti abbiamo restituito il credito.' }); }
       document.getElementById('smodal').hidden = true; toast('Crediti restituiti a ' + n + ' persone. Le abbiamo avvisate.'); render(); renderStudio();
     }
     function restituisciCredito(id) {
       const x = state.disdTard.find(y => y.id === id); if (!x || x.stato !== 'persa') return; x.stato = 'restituito';
-      if (x.ix === 0) { state.crediti++; state.mov.unshift({ data: new Date(), txt: 'Credito restituito dallo studio · ' + x.tipo, d: 1 }); state.avvisi.unshift({ titolo: 'Credito restituito', txt: 'Lo studio ti ha restituito il credito della disdetta di ' + x.tipo + ' (' + fmt(x.giorno) + ' ' + x.ora + ').' }); }
+      if (x.ix === 0) { muoviCrediti(1, 'Credito restituito dallo studio · ' + x.tipo, true); state.avvisi.unshift({ titolo: 'Credito restituito', txt: 'Lo studio ti ha restituito il credito della disdetta di ' + x.tipo + ' (' + fmt(x.giorno) + ' ' + x.ora + ').' }); }
       else state.allievi[x.ix].crediti++;
       crm(x.ix).log.unshift({ data: new Date(), txt: 'Credito restituito (disdetta last minute)', tipo: 'mov' });
       toast(nomeDi(x.ix) + ': credito restituito.'); render();
@@ -2596,11 +2655,20 @@ const eventi = [
         '### Come stanno', '', esTab(['Stato', 'Persone', 'Percentuale'], Object.entries(stC).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v, esPct(v, tot)])),
         '### Gruppi da seguire', '', esTab(['Gruppo', 'Persone'], Object.keys(SD_SEG).filter(k => k !== 'tutti').map(k => [SD_SEG[k], (sg[k] || []).length])),
         '### Come ci hanno conosciuto', '', esTab(['Fonte', 'Persone'], Object.entries(fC).sort((a, b) => b[1] - a[1])));
-      const fascia = (e) => e === null ? 'n/d' : e < 30 ? 'sotto i 30' : e < 45 ? '30-44' : e < 60 ? '45-59' : '60 e più';
-      out.push('### Ogni persona, anonima', '', esTab(['Codice', 'Stato', 'Fascia di età', 'Mesi con noi', 'Lezioni totali', 'Giorni dall\'ultima lezione', 'Crediti', 'Giorni alla scadenza', 'Illimitato', 'Come ci ha conosciuto', 'Consenso foto'],
-        tutti.map(i => ['P' + (i + 1), stato(i), fascia(nascitaDato(i) ? etaDato(i) : null), esNum(mesiAl[i].toFixed(1)), SEED.tot[i], ultima(i), illim(i) ? 'illimitati' : credOf(i), illim(i) ? 'nessuna' : scadGiorni(i), illim(i) ? 'sì' : 'no', fonteDato(i) || 'Non indicata', senzaFoto(i) ? (consImm(i).v === 'no' ? 'no' : 'non valido o non chiesto') : 'sì'])));
-      out.push('### Ogni contatto (anche non ancora iscritto), anonimo', '', esTab(['Codice', 'Fonte', 'Cosa cerca', 'Fase', 'Motivo', 'Giorni dal primo messaggio', 'Prova fissata', 'Prova fatta', 'Assenze', 'Giorni fino alla chiusura', ...state.leadCampi.map(c => c.nome)],
-        L.slice().sort((a, b) => b.creato - a.creato).map((l, j) => ['C' + (j + 1), l.fonte || 'n/d', l.stile ? STILI[l.stile] : 'n/d', SD_FASE[l.fase], l.motivo || '', Math.round((oggi - l.creato) / 864e5), l.hadProva ? 'sì' : 'no', l.venuta === true || l.fase === 'fatta' ? 'sì' : 'no', l.assenze || 0, l.chiuso ? Math.round((l.chiuso - l.creato) / 864e5) : '', ...state.leadCampi.map(c => (l.campi || {})[c.id] || '')])));
+      // Pseudonimo non vuol dire anonimo: in uno studio piccolo basta un dato preciso per riconoscere una persona. Si danno fasce, mai numeri esatti, e sotto le 30 persone niente riga per persona.
+      const fascia = (e) => e === null ? 'n/d' : e < 30 ? 'sotto i 30' : e < 50 ? '30-49' : '50 e più';
+      const fx = (v, lim, et) => { const i = lim.findIndex(x => v <= x); return i < 0 ? et[et.length - 1] : et[i]; };
+      const fMesi = (m) => fx(m, [3, 6, 12, 24], ['meno di 3', '3-6', '6-12', '12-24', 'più di 24']), fLez = (n) => fx(n, [5, 15, 40], ['1-5', '6-15', '16-40', 'più di 40']), fUlt = (g) => fx(g, [7, 14, 30], ['0-7', '8-14', '15-30', 'più di 30']), fCred = (c) => fx(c, [0, 3, 9], ['0', '1-3', '4-9', '10 e più']), fScad = (g) => fx(g, [10, 30], ['entro 10', '11-30', 'più di 30']);
+      if (tot >= 30) {
+        out.push('### Le persone, per fasce (nessun nome, nessun dato esatto)', '', esTab(['Codice', 'Stato', 'Fascia di età', 'Mesi con noi', 'Lezioni totali', 'Giorni dall\'ultima lezione', 'Crediti', 'Giorni alla scadenza', 'Illimitato', 'Come ci ha conosciuto', 'Consenso foto'],
+          tutti.map(i => ['P' + (i + 1), stato(i), fascia(nascitaDato(i) ? etaDato(i) : null), fMesi(mesiAl[i]), fLez(SEED.tot[i]), fUlt(ultima(i)), illim(i) ? 'illimitati' : fCred(credOf(i)), illim(i) ? 'nessuna' : fScad(scadGiorni(i)), illim(i) ? 'sì' : 'no', fonteDato(i) || 'Non indicata', senzaFoto(i) ? (consImm(i).v === 'no' ? 'no' : 'non valido o non chiesto') : 'sì'])));
+      } else {
+        const gruppi = {}; tutti.forEach(i => { const k = stato(i) + '|' + fascia(nascitaDato(i) ? etaDato(i) : null); gruppi[k] = (gruppi[k] || 0) + 1; });
+        out.push('### Le persone, solo conteggi', '', 'Le persone sono meno di 30: una riga per persona le renderebbe riconoscibili, quindi qui ci sono solo conteggi per stato e fascia di età.', '', esTab(['Stato', 'Fascia di età', 'Persone'], Object.entries(gruppi).sort((a, b) => b[1] - a[1]).map(([k, n]) => [...k.split('|'), n])));
+      }
+      const fGg = (g) => g === '' ? '' : fx(g, [7, 14, 30], ['0-7', '8-14', '15-30', 'più di 30']);
+      out.push('### Ogni contatto (anche non ancora iscritto), senza nomi', '', esTab(['Codice', 'Fonte', 'Cosa cerca', 'Fase', 'Motivo', 'Giorni dal primo messaggio', 'Prova fissata', 'Prova fatta', 'Assenze', 'Giorni fino alla chiusura', ...state.leadCampi.map(c => c.nome)],
+        L.slice().sort((a, b) => b.creato - a.creato).map((l, j) => ['C' + (j + 1), l.fonte || 'n/d', l.stile ? STILI[l.stile] : 'n/d', SD_FASE[l.fase], l.motivo || '', fGg(Math.round((oggi - l.creato) / 864e5)), l.hadProva ? 'sì' : 'no', l.venuta === true || l.fase === 'fatta' ? 'sì' : 'no', l.assenze || 0, l.chiuso ? fGg(Math.round((l.chiuso - l.creato) / 864e5)) : '', ...state.leadCampi.map(c => (l.campi || {})[c.id] || '')])));
       // soldi
       const daInc = state.daIncassare, ixI = tutti.filter(i => !illim(i) && credOf(i) > 0), cr = ixI.reduce((a, i) => a + credOf(i), 0), sIn = daInc.reduce((a, x) => a + x.imp, 0);
       out.push('## 6. Soldi e crediti', '', esTab(['Voce', 'Valore'], [['Da incassare in studio', sIn + '€'], ['Pagamenti ancora da saldare', daInc.length], ['Persone che devono pagare', new Set(daInc.map(x => x.ix)).size], ['Lezioni rimaste nei pacchetti', cr], ['Persone con crediti', ixI.length], ['Valore stimato dei crediti (12€ a lezione)', cr * 12 + '€'], ['Persone con crediti illimitati', tutti.filter(i => illim(i)).length]]));
@@ -2613,7 +2681,7 @@ const eventi = [
     }
     function esApri() {
       smodalHtml(`<button class="x" data-confno="1" aria-label="Chiudi">×</button><p class="eyebrow">Esporta</p><h3 class="serif big wide">Rapporto del mese</h3>
-        <p class="muted">Un file con tutti i numeri delle statistiche, da dare a un'AI per chiederle dove migliorare. Dentro non ci sono nomi, telefoni, email né note di salute: ogni persona è un codice.</p>
+        <p class="muted">Un file con tutti i numeri delle statistiche, da dare a un'AI per chiederle dove migliorare. Dentro non ci sono nomi, telefoni, email né note di salute, e i dati sono a fasce. Non è però un file anonimo: contiene dati che riguardano le persone dello studio. Prima di darlo a un'AI fai approvare l'uso a chi segue la privacy.</p>
         <button class="btn wide" data-stexpgo="ai">Scarica il rapporto · ultimi ${state.sp} giorni</button>
         <button class="btn ghost wide" data-stexpgo="lez" style="margin-top:10px">Scarica tutte le lezioni (tabella)</button>
         <p class="muted small" style="margin-top:12px">Il rapporto è un file di testo: aprilo, copialo nella chat dell'AI e scrivi "Fammi l'analisi". Le lezioni una per una servono se vuoi andare più a fondo (si apre anche con Excel).</p>`);
@@ -3084,8 +3152,8 @@ document.fonts.ready.then(function () {
       if (t.dataset.send) inviaRichiesta();
       if (t.dataset.reply) { const r = state.richieste.find(x => x.id === +t.dataset.reply); r.reply = t.dataset.txt; if (r.da === 'Chiara') { r.letta = false; document.getElementById('dot').hidden = state.tab === 'profilo' && state.pv === 'aiuto'; } render(); }
       if (t.dataset.close) { document.getElementById('sheet').hidden = true; }
-      if (t.dataset.pv) { state.pv = t.dataset.pv; render(); document.getElementById('screen').scrollTop = 0; }
-      if (t.dataset.back) { if (state.pv === 'aiuto' && state.aiutoFrom) { state.tab = state.aiutoFrom; state.aiutoFrom = null; } state.pv = 'menu'; render(); }
+      if (t.dataset.pv) { state.noteBozza = null; state.pv = t.dataset.pv; render(); document.getElementById('screen').scrollTop = 0; }
+      if (t.dataset.back) { state.noteBozza = null; if (state.pv === 'aiuto' && state.aiutoFrom) { state.tab = state.aiutoFrom; state.aiutoFrom = null; } state.pv = 'menu'; render(); }
       if (t.dataset.fab) { state.aiutoFrom = state.tab; state.tab = 'profilo'; state.pv = 'aiuto'; state.hv = 'home'; render(); document.getElementById('screen').scrollTop = 0; }
       if (t.dataset.link) { location.href = t.dataset.link; }
       if (t.dataset.cancel) disdici(t.dataset.cancel);
@@ -3098,7 +3166,7 @@ document.fonts.ready.then(function () {
       if (t.dataset.crok) confermaCrop();
       if (t.dataset.recrop && state.fotoOrig) apriCrop();
       if (t.dataset.rmfoto) { state.foto = null; state.fotoOrig = null; state.fotoT = null; render(); }
-      if (t.dataset.savedata) { if (state.pv === 'modifica' && !telOk(state.utente.tel)) { toast('Il numero di telefono serve allo studio.'); } else if (t.dataset.savedata === 'salute' && state.utente.note.trim() && !state.consSalute) { toast('Per salvare serve il tuo consenso.'); } else { toast('Salvato.'); state.pv = 'menu'; render(); } }
+      if (t.dataset.savedata) { if (state.pv === 'modifica' && !telOk(state.utente.tel)) { toast('Il numero di telefono serve allo studio.'); } else if (t.dataset.savedata === 'salute' && (state.noteBozza || '').trim() && !state.consSalute) { toast('Per salvare serve il tuo consenso.'); } else { if (t.dataset.savedata === 'salute' && state.noteBozza !== null) { state.utente.note = state.noteBozza; state.utente.consSaluteData = state.noteBozza.trim() ? new Date() : null; crm(0).log.unshift({ data: new Date(), txt: state.noteBozza.trim() ? 'Nota di salute salvata, con il consenso dell\'allievo' : 'Nota di salute cancellata', tipo: 'nota' }); state.noteBozza = null; } toast('Salvato.'); state.pv = 'menu'; render(); } }
       if (t.dataset.avsel) { const id = t.dataset.avsel, A = state.av; A.sel = A.sel.includes(id) ? A.sel.filter(x => x !== id) : [...A.sel, id]; renderStudio(); return; }
       if (t.dataset.avtipo) { state.av.tipo = t.dataset.avtipo; renderStudio(); return; }
       if (t.dataset.avmod) { const m = AV_MOD[t.dataset.avmod]; Object.assign(state.av, { titolo: m[0], testo: m[1], tipo: m[2] }); renderStudio(); return; }
@@ -3115,11 +3183,12 @@ document.fonts.ready.then(function () {
       if (t.dataset.evsign) { const e = EVENTI.find(x => x.id === t.dataset.evsign); state.pagare = { titolo: e.titolo, prezzo: evPrezzo(e), desc: e.titolo + ' · ' + evRange(e), evento: e.id }; sceltaPagamento(); }
       if (t.dataset.ptab) { state.ptab = t.dataset.ptab; render(); }
       if (t.dataset.filtro) { state.filtro = t.dataset.filtro; render(); }
-      if (t.dataset.bookd) book(+t.dataset.bookd, true);
+      if (t.dataset.bookd) book(+t.dataset.bookd, true, t.dataset.bk);
       if (t.dataset.tab) { state.pk = ''; const same = state.tab === t.dataset.tab, dir = TAB_ORDINE.indexOf(t.dataset.tab) - TAB_ORDINE.indexOf(state.tab); state.aiutoFrom = null; if (t.dataset.tab === 'oggi' || same) state.hv = 'home'; if (same) { state.pv = 'menu'; state.cal = 'lez'; state.mday = null; document.getElementById('sheet').hidden = true; } state.tab = t.dataset.tab; render(); const sc = document.getElementById('screen'); sc.scrollTop = 0; if (!same) { sc.classList.remove('sl', 'sr'); void sc.offsetWidth; sc.classList.add(dir > 0 ? 'sr' : 'sl'); } }
       if (t.dataset.go) { state.tab = t.dataset.go; document.getElementById('sheet').hidden = true; render(); }
       if (t.dataset.day) { state.giorno = +t.dataset.day; render(); }
-      if (t.dataset.book) book(+t.dataset.book);
+      if (t.dataset.demolibera) { state.attesa.forEach(k => { state.postoLibero[k] = true; }); toast(state.attesa.length ? 'Si è liberato un posto nelle lezioni in cui aspetti.' : 'Non sei in lista d\'attesa da nessuna parte.'); render(); return; }
+      if (t.dataset.book) book(+t.dataset.book, undefined, t.dataset.bk);
       if (t.dataset.buy) { const p = PACCHETTI[+t.dataset.buy]; state.pagare = { titolo: p.nome, prezzo: p.prezzo, crediti: p.crediti, desc: p.nome === 'Lezione singola' ? p.nome : 'Pacchetto ' + p.nome }; sceltaPagamento(); }
       if (t.dataset.pay) { paga(t.dataset.pay); }
       if (t.dataset.disdrest) { const id = +t.dataset.disdrest; chiedi({ eb: 'Disdetta last minute', tit: 'Restituire il credito?', txt: 'La persona riavrà il credito nel pacchetto e riceverà un avviso. Fallo solo se l\'imprevisto è vero.', ok: 'Restituisci il credito', fn: () => restituisciCredito(id) }); return; }
@@ -3131,7 +3200,7 @@ document.fonts.ready.then(function () {
         return;
       }
       if (t.dataset.adj && illim(+t.dataset.adj)) { toast('Crediti illimitati: non serve modificarli.'); }
-      else if (t.dataset.adj) { const ix = +t.dataset.adj; if (ix === 0) state.crediti = Math.max(0, state.crediti + +t.dataset.d); else { const a = state.allievi[ix]; a.crediti = Math.max(0, a.crediti + +t.dataset.d); } crm(ix).log.unshift({ data: new Date(), txt: 'Crediti ' + (+t.dataset.d > 0 ? '+1' : '−1') + ' (studio)', tipo: 'mov' }); render(); }
+      else if (t.dataset.adj) { const ix = +t.dataset.adj; if (ix === 0) muoviCrediti(+t.dataset.d, 'Crediti ' + (+t.dataset.d > 0 ? '+1' : '−1') + ' dallo studio', true); else { const a = state.allievi[ix]; a.crediti = Math.max(0, a.crediti + +t.dataset.d); } crm(ix).log.unshift({ data: new Date(), txt: 'Crediti ' + (+t.dataset.d > 0 ? '+1' : '−1') + ' (studio)', tipo: 'mov' }); render(); }
       if (t.dataset.rm) { state.rm = Math.max(0, Math.min(11, state.rm + +t.dataset.rm)); state.rday = null; renderStudio(); }
       if (t.dataset.rday !== undefined) { state.rday = +t.dataset.rday ? new Date(+t.dataset.rday) : null; renderStudio(); }
       if (t.dataset.auto) { state.auto[t.dataset.auto] = !state.auto[t.dataset.auto]; toast(state.auto[t.dataset.auto] ? 'Regalo automatico attivo (demo).' : 'Regalo automatico spento.'); renderStudio(); }
@@ -3367,7 +3436,7 @@ document.fonts.ready.then(function () {
       if (e.target.id === 'u-cognome') state.utente.cognome = e.target.value;
       if (e.target.id === 'u-email') state.utente.email = e.target.value;
       if (e.target.id === 'u-tel') state.utente.tel = e.target.value;
-      if (e.target.id === 'u-note') state.utente.note = e.target.value;
+      if (e.target.id === 'u-note') state.noteBozza = e.target.value; // bozza: arriva allo studio solo dopo il salvataggio con il consenso
       if (e.target.id === 'conferma') document.getElementById('go-del').disabled = e.target.value.trim().toUpperCase() !== 'ELIMINA';
       if (e.target.id === 'ftext') state.form.text = e.target.value;
       if (e.target.id === 'flez') state.form.lez = e.target.value;

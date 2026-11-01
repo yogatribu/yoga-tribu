@@ -28,6 +28,12 @@ Regole implementate:
 - Il tracciamento dei clic su WhatsApp crea l'identificativo di sessione `yt_rif` **solo** con il consenso alle statistiche (prima lo creava sempre). Alla revoca viene cancellato.
 - **Registro delle scelte.** Ogni decisione (accetta, rifiuta, X, personalizza, singolo servizio) viene salvata nel browser (`yt_cookie_consent_log`, ultime 25) e inviata a `/api/consent` con: id casuale anonimo, data, versione dell'informativa, scelte, user agent, lingua, pagina. L'IP non viene salvato. Se l'invio fallisce, la scelta resta in coda (`yt_cookie_consent_pending`) e viene reinviata alla pagina successiva. Il server convalida rigidamente ogni campo, scarta quelli non previsti, accetta solo richieste dal dominio del sito e conserva ogni voce per 730 giorni.
 
+### Limite di richieste (novembre 2026)
+
+L'`Origin` lo può scrivere chiunque, quindi non è una protezione. `api/consent.js` conta le richieste per indirizzo: massimo 30 ogni 10 minuti (`CONSENT_RL_MAX`, `CONSENT_RL_WINDOW`), poi risponde 429. L'indirizzo IP **non** entra nel registro: serve solo per il conteggio, passa da un hash che cambia ogni giorno (sale facoltativo `CONSENT_RL_SALT`) e il contatore scade da solo. Se il contatore non risponde il limite non si applica, per non perdere scelte vere. Prova: `node --test tests/consent-api.test.mjs`.
+
+**Da far valutare a chi segue la privacy:** l'informativa dice che l'IP non viene salvato. Il conteggio lo usa per pochi minuti in forma di hash: probabilmente va citato nell'informativa tra i dati di sicurezza. Il testo non l'ho modificato.
+
 ## Attivare il registro sul server (azione richiesta)
 
 `api/consent.js` salva le scelte in **Redis (Upstash)**. Finché non lo colleghi, scrive solo nei log di Vercel, che durano poco e **non** valgono come archivio. Per attivarlo:

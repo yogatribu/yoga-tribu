@@ -2,6 +2,28 @@
 
 Domanda: dove può perdere soldi, dati, fiducia o clienti Yoga Tribù prima che l'app sia davvero pronta? Verificato sul codice e sul sito com'è oggi, non su quello che si ricordava.
 
+## Stato dopo le correzioni (1 novembre, sera)
+
+Ogni voce con la prova di come è stata verificata. Il lavoro è salvato nel ramo locale `lavoro/app-prototipo` (non spinto su GitHub, non pubblicato).
+
+| # | Problema | Stato | Verifica |
+|---|---|---|---|
+| 1 | Lavoro solo su questo Mac | Salvato in un commit locale. **Manca il push**, perché da qui non so se il repository GitHub è privato. `.claude/skills` non è più ignorato | `git log`, `git status` |
+| 2 | Testi eseguiti come codice | Corretto in due livelli: `<` e `>` diventano `‹` `›` appena si scrive; in più ogni HTML mostrato perde script, attributi `on*`, `javascript:` e iframe con `srcdoc` | Stesse prove di prima: contatore a 0 (con scrittura vera e con valore messo di nascosto, `onerror` rimosso) |
+| 3 | Nota di salute senza consenso | Corretto: la nota resta una bozza fino al salvataggio con il consenso, e uscendo dalla pagina la bozza si cancella | Senza consenso lo studio non la vede; con consenso sì; bozza vuota dopo il rientro |
+| 4a | Crediti | Corretto: un'unica funzione `muoviCrediti` per tutti i movimenti, ogni riga registra il saldo e non si può modificare | Registro "Uso dei crediti" con gli acquisti, le restituzioni e le prenotazioni |
+| 4b | Lista d'attesa | Corretto: per entrare serve un credito; quando si libera un posto entra chi aspetta, solo se ha un credito (o illimitati); senza credito resta in lista e riceve un avviso | A zero crediti bloccata; "Si libera un posto" senza crediti: avviso; dopo +1 credito: prenotata dalla lista, credito scalato, registro aggiornato. **Regola da confermare** |
+| 4c | Ora di Roma | Corretto: `when()` calcola sempre l'istante a Roma, con ora legale | Prova in 4 fusi (Roma, Tokyo, New York, Auckland) e su 2 cambi dell'ora legale: tutti giusti |
+| 4d | Prenotare per posizione | Corretto: il pulsante porta anche la lezione attesa; se non corrisponde l'app dice "L'orario è cambiato" e non prenota. In più, non si prenota una lezione già iniziata | Prova con chiave manomessa |
+| 5 | Registro dei consensi senza limite | Corretto: 30 richieste ogni 10 minuti per indirizzo (hash giornaliero, IP mai nel registro), poi 429. Se il contatore non risponde non si blocca nessuno | Stessa prova di prima: 5.000 richieste, 30 accettate, 4.970 bloccate. 10 test dell'API (4 nuovi) e 31 test del sito passano. **Da verificare ancora: che Redis sia collegato su Vercel** |
+| 6 | Rapporto per l'AI | Corretto: fasce al posto dei numeri esatti; sotto le 30 persone niente riga per persona, solo conteggi; avviso nella finestra | Rapporto con 16 persone: tabella di conteggi, nessun P12 |
+| 7 | Importazione e messaggi | Corretto: l'importazione avvisa, e scrivere a un contatto importato mostra l'avviso sul consenso. **Resta da decidere** WhatsApp (API e consenso) | Modale e compositore |
+| 8 | Telefono ed email | Corretto: telefono con soli numeri e separatori, da 9 a 15 cifre; email con controllo di forma, in Nuova persona e Modifica dati | "ciao 1a2b…" e 19 cifre rifiutati; "non-una-email" rifiutata; "+39 347 555 0100" accettato |
+| 9 | Accessibilità | **Non toccato**: il contrasto dei colori di marca va deciso da Andrea | |
+| 10 | Dipendenze | `npm audit fix` senza rotture: da 16 a 7 vulnerabilità. Restano quelle che richiedono Astro 7 (cambio di versione maggiore): non raggiungibili in produzione perché il sito è statico | Build e 31 test passano |
+| 10b | Carattere New York | **Non toccato**: da verificare la licenza e scegliere un'alternativa | |
+| 11 | Pagina del prototipo | Corretto: in produzione `/app-demo/` reindirizza alla home, anche se il file arriva su `main`. Per provarla in locale basta `astro dev`, per un build di prova `ABILITA_APP_DEMO=1 astro build` | Build senza flag: 369 byte, nessuna email; con flag: pagina intera |
+
 ## Cosa esiste davvero
 
 1. **Il sito pubblico** (Astro statico, su Vercel): pagine fisse, nessun modulo, nessun pagamento. L'unico pezzo con un server è `api/consent.js` (registro dei consensi dei cookie).
@@ -54,7 +76,7 @@ Quindi la domanda "l'app è pronta per clienti e pagamenti veri?" ha una rispost
 
 ### 9. Accessibilità
 - **Contrasto:** bianco su verde oliva dei pulsanti 2,91:1; testo verde sul fondo 2,68:1; grigio chiaro 2,56:1. La soglia di riferimento è 4,5:1 (3:1 per testo grande). Il colore di marca non si cambia senza una decisione di Andrea.
-- **Tocco:** i giorni del calendario sono larghi 35 px (meno di 44).
+- **Tocco:** i giorni del calendario sono larghi 35 px: sopra il minimo di WCAG 2.2 AA (24 px) ma sotto i 44 px consigliati da Apple. Non è un errore di conformità.
 - **Cose a posto:** nessuno scorrimento orizzontale a 375 px, testo non sotto 12 px, struttura leggibile.
 
 ### 10. Sito pubblico: poco rischio, con qualche pulizia

@@ -9,7 +9,14 @@
 // Senza storage collegato scrive solo nei log di Vercel, che NON bastano come
 // archivio: durano poco. Vedi docs/consenso-cookie.md.
 
+import { createHash } from 'node:crypto';
+
 const MAX_BYTES = 4096;
+// Limite di richieste per chi scrive nel registro: l'Origin lo può scrivere chiunque, quindi da solo non protegge.
+// L'indirizzo IP NON entra nel registro: serve solo per contare le richieste, passa da un hash che cambia ogni giorno e il contatore sparisce da solo.
+const RL_MAX = Number(process.env.CONSENT_RL_MAX) || 30;
+const RL_WINDOW = Number(process.env.CONSENT_RL_WINDOW) || 600;
+const memoria = new Map();
 const RETENTION_DAYS = Number(process.env.CONSENT_RETENTION_DAYS) || 730;
 const ACTIONS = new Set(['accept_all', 'reject_all', 'reject_x', 'custom', 'grant_service']);
 const ALLOWED_HOSTS = new Set([
@@ -42,6 +49,41 @@ export function validate(body) {
   if (typeof lang !== 'string' || lang.length > 20) return null;
   if (typeof page !== 'string' || !page.startsWith('/') || page.length > 200) return null;
   return { id, ts: new Date(t).toISOString(), policy, action, services: cleanServices, ua, lang, page };
+}
+
+function ipDi(req) {
+  const f = req.headers['x-forwarded-for'];
+  return ((Array.isArray(f) ? f[0] : f) || '').split(',')[0].trim() || req.headers['x-real-ip'] || req.socket?.remoteAddress || '';
+}
+function chiaveLimite(req) {
+  const giorno = new Date().toISOString().slice(0, 10);
+  return 'rl:' + createHash('sha256').update(`${ipDi(req)}|${giorno}|${process.env.CONSENT_RL_SALT || ''}`).digest('hex').slice(0, 32);
+}
+// true se questo indirizzo ha superato il limite. Se il conteggio non risponde non si blocca nessuno: meglio registrare una scelta in più che perderne una vera.
+async function troppeRichieste(req) {
+  const k = chiaveLimite(req);
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) {
+    const ora = Date.now();
+    if (memoria.size > 5000) memoria.clear();
+    const v = memoria.get(k);
+    if (!v || v.scade < ora) { memoria.set(k, { n: 1, scade: ora + RL_WINDOW * 1000 }); return false; }
+    return ++v.n > RL_MAX;
+  }
+  try {
+    const res = await fetch(`${url.replace(/\/$/, '')}/pipeline`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify([['SET', k, '0', 'EX', String(RL_WINDOW), 'NX'], ['INCR', k]]),
+    });
+    if (!res.ok || typeof res.json !== 'function') return false;
+    const r = await res.json();
+    const n = Number(r?.[1]?.result);
+    return Number.isFinite(n) && n > RL_MAX;
+  } catch {
+    return false;
+  }
 }
 
 function originAllowed(req) {
@@ -82,6 +124,7 @@ export default async function handler(req, res) {
     return res.status(405).end();
   }
   if (!originAllowed(req)) return res.status(403).end();
+  if (await troppeRichieste(req)) { res.setHeader('Retry-After', String(RL_WINDOW)); return res.status(429).end(); }
 
   let body = req.body;
   if (typeof body === 'string') {

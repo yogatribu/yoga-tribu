@@ -45,10 +45,11 @@ test('con Redis collegato salva con scadenza (retention) e senza IP', async () =
   globalThis.fetch = async (url, init) => { calls.push({ url, init }); return { ok: true, status: 200 }; };
   const res = await call();
   assert.equal(res.code, 204);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, 'https://example.upstash.io/pipeline');
-  assert.equal(calls[0].init.headers.Authorization, 'Bearer secret');
-  const cmds = JSON.parse(calls[0].init.body);
+  const salvataggi = calls.filter((c) => c.init.body.includes('LPUSH'));
+  assert.equal(salvataggi.length, 1);
+  assert.equal(salvataggi[0].url, 'https://example.upstash.io/pipeline');
+  assert.equal(salvataggi[0].init.headers.Authorization, 'Bearer secret');
+  const cmds = JSON.parse(salvataggi[0].init.body);
   assert.deepEqual(cmds[0].slice(0, 2), ['LPUSH', 'consent:a1b2c3d4-e5f6']);
   assert.equal(cmds[1][0], 'EXPIRE');
   assert.equal(Number(cmds[1][2]), 730 * 86400);
@@ -101,4 +102,51 @@ test('rifiuta dati non validi o manomessi', async () => {
 test('scarta i campi in più (niente dati non previsti nell\'archivio)', () => {
   const entry = validate({ ...valid(), ip: '1.2.3.4', email: 'a@b.it' });
   assert.deepEqual(Object.keys(entry).sort(), ['action', 'id', 'lang', 'page', 'policy', 'services', 'ts', 'ua']);
+});
+
+// --- limite di richieste ---
+function callDa(ip, extra = {}) {
+  const res = { headers: {}, status(c) { this.code = c; return this; }, end() { this.ended = true; return this; }, setHeader(k, v) { this.headers[k] = v; } };
+  const req = { method: 'POST', headers: { origin: 'https://www.yogatribu.it', host: 'www.yogatribu.it', 'x-forwarded-for': ip }, body: { ...valid(), ...extra } };
+  return handler(req, res).then(() => res);
+}
+
+test('senza storage: oltre il limite risponde 429, un altro indirizzo non è toccato', async () => {
+  const ip = '203.0.113.7';
+  let ultimo;
+  for (let i = 0; i < 30; i++) { ultimo = await callDa(ip); assert.equal(ultimo.code, 204, 'richiesta ' + (i + 1)); }
+  const sopra = await callDa(ip);
+  assert.equal(sopra.code, 429);
+  assert.ok(sopra.headers['Retry-After']);
+  assert.equal((await callDa('198.51.100.9')).code, 204, 'un altro indirizzo passa');
+});
+
+test('con Redis: il contatore sopra il limite blocca e non scrive nel registro', async () => {
+  process.env.KV_REST_API_URL = 'https://example.upstash.io';
+  process.env.KV_REST_API_TOKEN = 'secret';
+  const comandi = [];
+  globalThis.fetch = async (url, init) => { comandi.push(init.body); return { ok: true, status: 200, json: async () => [{ result: 'OK' }, { result: 31 }] }; };
+  const res = await callDa('203.0.113.50');
+  assert.equal(res.code, 429);
+  assert.ok(!comandi.some((c) => c.includes('LPUSH')), 'nessuna scrittura nel registro');
+  assert.ok(comandi[0].includes('INCR'));
+});
+
+test('il contatore non risponde: la scelta si registra lo stesso', async () => {
+  process.env.KV_REST_API_URL = 'https://example.upstash.io';
+  process.env.KV_REST_API_TOKEN = 'secret';
+  const salvati = [];
+  globalThis.fetch = async (url, init) => { if (init.body.includes('INCR')) throw new Error('rete'); salvati.push(init.body); return { ok: true, status: 200 }; };
+  const res = await callDa('203.0.113.60');
+  assert.equal(res.code, 204);
+  assert.equal(salvati.length, 1);
+});
+
+test("l'indirizzo IP non finisce nel registro", async () => {
+  process.env.KV_REST_API_URL = 'https://example.upstash.io';
+  process.env.KV_REST_API_TOKEN = 'secret';
+  const corpi = [];
+  globalThis.fetch = async (url, init) => { corpi.push(init.body); return { ok: true, status: 200 }; };
+  await callDa('203.0.113.99');
+  assert.ok(!corpi.some((c) => c.includes('203.0.113.99')), 'IP in chiaro');
 });

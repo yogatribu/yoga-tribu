@@ -90,3 +90,12 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 8. **Da decidere:** come raccogliere il consenso degli ospiti degli eventi, cosa fare delle foto già pubblicate di chi ritira il consenso, e se serve un consenso diverso per sito, Instagram e stampa.
 
 **Regola di testo sulla data di nascita (novembre 2026):** nell'app non si promette mai un regalo. Il motivo scritto è solo "per farti gli auguri di compleanno e per sapere se sei maggiorenne". La lezione in omaggio la decide lo studio caso per caso dalla pagina Ricorrenze; l'allievo la vede solo quando arriva.
+
+## Decisioni prese dal prototipo dopo il controllo del 1 novembre 2026 (da confermare)
+
+1. **Lista d'attesa:** per entrare serve almeno un credito (o crediti illimitati). Quando si libera un posto entra automaticamente chi aspetta, e il credito si scala allora. Se non ha un credito, resta in lista e riceve un avviso una volta. Da decidere ancora: tempo massimo per confermare, ordine con più persone in lista, cosa succede se l'orario è troppo vicino.
+2. **Ora delle lezioni:** è sempre l'ora di Roma, per tutti, anche con il telefono in un altro fuso.
+3. **Crediti:** ogni movimento passa da un'unica funzione e lascia una riga nel registro con il saldo, che non si riscrive. Nell'app vera è una tabella che si può solo aggiungere (`credit_ledger`).
+4. **Testi scritti dalle persone** non si mostrano mai come HTML. Nell'app vera lo garantisce il framework, più una CSP sul server.
+5. **Nota di salute:** arriva allo studio solo dopo il salvataggio con il consenso registrato.
+6. **Pagina del prototipo:** non si pubblica in produzione (`ABILITA_APP_DEMO=1` per un build di prova).
