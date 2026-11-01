@@ -6,4 +6,4 @@
 
 export const PRATICHE_ATTIVE = ['iyengar', 'ashtanga', 'salute-femminile', 'workshop', 'kundalini'];
 
-export const INSEGNANTI_ATTIVI = ['glenda', 'victor', 'sara'];
+export const INSEGNANTI_ATTIVI = ['glenda', 'mattia', 'victor', 'sara'];

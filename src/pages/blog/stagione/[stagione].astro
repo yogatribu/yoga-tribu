@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/ui/Section.astro';
+import Container from '../../../components/ui/Container.astro';
+import BlogCard from '../../../components/blog/BlogCard.astro';
+import BlogFiltri from '../../../components/blog/BlogFiltri.astro';
+import { STAGIONI } from '../../../config/stagioni';
+import { getPosts } from '../../../lib/blog';
+
+export function getStaticPaths() {
+  return STAGIONI.map((s) => ({ params: { stagione: s.slug }, props: { st: s } }));
+}
+
+const { st } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.stagione === st.slug);
+---
+
+<BaseLayout
+  title={`Blog, ${st.label} · Yoga Tribù`}
+  description={`Gli articoli del blog di Yoga Tribù per la stagione: ${st.label.toLowerCase()}.`}
+  noindex={posts.length === 0}
+>
+  <div class="bg-background pt-28 pb-10 md:pt-32 md:pb-12">
+    <Container>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Blog</p>
+      <h1 class="font-serif text-h1-mobile md:text-display text-text-main leading-tight max-w-3xl mb-8">
+        {st.label}.
+      </h1>
+      <BlogFiltri attiva={st.slug} />
+    </Container>
+  </div>
+
+  <Section background="default" size="compact">
+    <Container>
+      {posts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {posts.map((p) => <BlogCard post={p} />)}
+        </div>
+      ) : (
+        <p class="text-text-secondary text-base">Nessun articolo per questa stagione, per ora.</p>
+      )}
+    </Container>
+  </Section>
+</BaseLayout>

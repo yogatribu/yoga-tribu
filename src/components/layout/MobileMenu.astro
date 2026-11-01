@@ -1,5 +1,9 @@
 ---
 import { PRATICHE_ATTIVE, INSEGNANTI_ATTIVI } from '../../config/visibilita.js';
+import { getPosts } from '../../lib/blog';
+
+// Il Blog compare nei menu solo quando c'è almeno un articolo da leggere.
+const hasBlog = (await getPosts()).length > 0;
 
 const tuttePratiche = [
   { slug: 'iyengar',          label: 'Iyengar Yoga',     href: '/pratiche/iyengar' },
@@ -12,11 +16,11 @@ const pratiche = tuttePratiche.filter(p => PRATICHE_ATTIVE.includes(p.slug));
 
 const tuttiInsegnanti = [
   { slug: 'glenda', label: 'Glenda', href: '/insegnanti/glenda' },
-  { slug: 'mattia', label: 'Mattia', href: '/insegnanti/mattia' },
   { slug: 'giulia', label: 'Giulia', href: '/insegnanti/giulia' },
   { slug: 'victor', label: 'Victor', href: '/insegnanti/victor' },
   { slug: 'asia',   label: 'Asia',   href: '/insegnanti/asia' },
   { slug: 'sara',   label: 'Sara',   href: '/insegnanti/sara' },
+  { slug: 'mattia', label: 'Mattia', href: '/insegnanti/mattia' },
 ];
 const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug));
 ---
@@ -77,6 +81,11 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
       <a href="/orari" class="block text-[#2a2a2a]" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
         Orari
       </a>
+      {hasBlog && (
+        <a href="/blog" class="block text-[#2a2a2a]" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
+          Blog
+        </a>
+      )}
       <a href="/contatti" class="block text-[#2a2a2a]" style="padding: 16px 0; font-family: 'New York', Georgia, serif; font-size: 24px; font-weight: 400; text-decoration: none;">
         Contatti
       </a>

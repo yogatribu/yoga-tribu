@@ -1,0 +1,22 @@
+---
+import { STAGIONI, type StagioneSlug } from '../../config/stagioni';
+
+interface Props {
+  attiva?: StagioneSlug;
+}
+
+const { attiva } = Astro.props;
+const voci = [{ href: '/blog', label: 'Tutti', slug: undefined }, ...STAGIONI.map((s) => ({ href: `/blog/stagione/${s.slug}`, label: s.label, slug: s.slug }))];
+---
+
+<nav aria-label="Filtra per stagione" class="flex flex-wrap gap-2">
+  {voci.map((v) => (
+    <a
+      href={v.href}
+      aria-current={v.slug === attiva ? 'page' : undefined}
+      class={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${v.slug === attiva ? 'bg-primary text-white' : 'bg-[#e8e4df] text-text-secondary hover:text-text-main'}`}
+    >
+      {v.label}
+    </a>
+  ))}
+</nav>

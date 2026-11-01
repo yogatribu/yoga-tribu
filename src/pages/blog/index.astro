@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import BlogCard from '../../components/blog/BlogCard.astro';
+import BlogFiltri from '../../components/blog/BlogFiltri.astro';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const [recente, ...altri] = posts;
+---
+
+<BaseLayout
+  title="Blog · Yoga Tribù"
+  description="Un articolo al mese, legato al tema della stagione. Pratica, corpo e respiro dallo studio Yoga Tribù."
+  noindex={posts.length === 0}
+>
+  <div class="bg-background pt-28 pb-10 md:pt-32 md:pb-12">
+    <Container>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Blog</p>
+      <h1 class="font-serif text-h1-mobile md:text-display text-text-main leading-tight max-w-3xl mb-4">
+        Un tema al mese.
+      </h1>
+      <p class="text-text-secondary text-lg max-w-xl leading-relaxed mb-8">
+        Ogni mese un articolo, legato al ritmo della stagione.
+      </p>
+      <BlogFiltri />
+    </Container>
+  </div>
+
+  <Section background="default" size="compact">
+    <Container>
+      {recente ? (
+        <div class="space-y-6">
+          <BlogCard post={recente} grande />
+          {altri.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {altri.map((p) => <BlogCard post={p} />)}
+            </div>
+          )}
+        </div>
+      ) : (
+        <p class="text-text-secondary text-base">Il primo articolo arriva presto.</p>
+      )}
+    </Container>
+  </Section>
+</BaseLayout>

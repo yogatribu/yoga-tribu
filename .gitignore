@@ -18,8 +18,8 @@ node_modules/
 .vscode/
 .idea/
 
-# tooling locale Claude Code
-.claude/
+# tooling locale Claude Code (le regole dell'app in .claude/skills si salvano, le impostazioni personali no)
+.claude/settings.local.json
 __pycache__/
 
 # materiali marketing (volantini/storie/caroselli) — non fanno parte del sito

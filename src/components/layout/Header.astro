@@ -2,6 +2,10 @@
 import MegaMenu from './MegaMenu.astro';
 import MobileMenu from './MobileMenu.astro';
 import Button from '../ui/Button.astro';
+import { getPosts } from '../../lib/blog';
+
+// Il Blog compare nei menu solo quando c'è almeno un articolo da leggere.
+const hasBlog = (await getPosts()).length > 0;
 
 const WA_URL = 'https://wa.me/393287675966?text=Ciao!%20Vorrei%20prenotare%20la%20prima%20lezione%20di%20prova%20a%2010%E2%82%AC.';
 
@@ -27,7 +31,7 @@ const navItems = [
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden lg:flex items-center gap-8" aria-label="Navigazione principale">
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap" aria-label="Navigazione principale">
       {navItems.map(({ label, voce, href }) => (
         <div class="mega-trigger" data-voce={voce}>
           <a
@@ -46,6 +50,14 @@ const navItems = [
       >
         Orari
       </a>
+      {hasBlog && (
+        <a
+          href="/blog"
+          class="header-nav-link font-serif text-[17px] font-normal text-text-main transition-opacity duration-200 hover:opacity-70"
+        >
+          Blog
+        </a>
+      )}
     </nav>
 
     <!-- CTA desktop -->

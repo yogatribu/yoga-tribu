@@ -10,6 +10,8 @@ Il sito in produzione è in `src/`, build spec completa in [`YOGA_TRIBU_BUILD_SP
 
 La cartella `volantini/` (esclusa dal sito, in `.gitignore`) contiene tutti i materiali grafici: post social, storie, caroselli, messaggi WhatsApp, e avvisi da stampare per lo studio.
 
+**Per un volantino nuovo di un tipo già coperto (approfondimento, lezione speciale, conferenza, incontro, seminario, ritiro, Salute Femminile, corso, avviso A4) non scrivere HTML né script: leggere [`volantini/template/GUIDA.md`](volantini/template/GUIDA.md), copiare il template HTML giusto da `volantini/template/`, sostituire solo i segni `{{COSÌ}}` con i dati e generare il PNG con Chrome.** Gli script Python in `sorgenti/` servono solo per i casi non coperti dai template (la guida spiega quando). Andrea può anche fare gli stessi volantini senza agenti con il programma in `volantini/programma/` (doppio clic su `Avvia.command`, vedi `LEGGIMI.md`): usa gli stessi template, quindi se cambi un template cambia anche il programma.
+
 **Prima di creare o modificare qualsiasi file in `volantini/_sorgenti/`, leggere [`volantini/DESIGN-SYSTEM.md`](volantini/DESIGN-SYSTEM.md).** È il riferimento autoritativo per font, colori, dimensioni e struttura, vale per qualsiasi agente, non solo per chi ha lavorato alle sessioni precedenti. Se un file esistente diverge da quel documento, è un bug da correggere, non un'eccezione da seguire.
 
 Il documento è diviso in due famiglie con regole diverse:

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Yoga Tribù · Reel intro</title>
+<style>
+  @font-face { font-family: 'New York'; src: url('../../public/fonts/NewYork.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; src: url('../../public/fonts/Inter-latin.woff2') format('woff2'); font-weight: 400 600; }
+
+  :root {
+    --primary: #9c9a66;
+    --secondary: #bf9d70;
+    --cream: #f9f5f0;
+    --ink: #2a2a2a;
+  }
+  html, body { margin: 0; background: #111; }
+  body.preview { display: grid; place-items: center; min-height: 100vh; }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 40%, #fbf8f3 0%, var(--cream) 55%, #f1eadf 100%);
+    transform-origin: center;
+  }
+  .layer { position: absolute; inset: 0; }
+  svg { display: block; }
+
+  #logo1 { position: absolute; left: 50%; top: 860px; width: 620px; transform: translate(-50%, -50%); }
+  #logo1 path { fill: var(--primary); }
+
+  #breath { position: absolute; left: 0; top: 0; }
+  .word {
+    position: absolute; left: 0; right: 0; top: 860px; transform: translateY(-50%);
+    text-align: center; font-family: 'New York', Georgia, serif; font-size: 96px; color: var(--ink);
+    opacity: 0; white-space: nowrap;
+  }
+  .hint {
+    position: absolute; left: 0; right: 0; top: 1330px; text-align: center;
+    font-family: 'Inter', sans-serif; font-size: 30px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--primary); opacity: 0;
+  }
+
+  #end { opacity: 0; }
+  #logo3 { position: absolute; left: 50%; top: 600px; width: 430px; transform: translate(-50%, -50%); }
+  #logo3 path { fill: #fff; }
+  .end-text { position: absolute; left: 0; right: 0; text-align: center; color: #fff; opacity: 0; }
+  #e-place { top: 1000px; font-family: 'Inter', sans-serif; font-size: 30px; letter-spacing: .3em; text-transform: uppercase; }
+  #e-title { top: 1080px; font-family: 'New York', Georgia, serif; font-size: 92px; line-height: 1.1; }
+  #e-offer { top: 1320px; font-family: 'Inter', sans-serif; font-size: 40px; font-weight: 500; }
+  #e-url {
+    top: 1440px; font-family: 'Inter', sans-serif; font-size: 34px; letter-spacing: .08em;
+  }
+  #e-url span { display: inline-block; padding: 18px 44px; border: 2px solid rgba(255,255,255,.85); border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Scena 1: il logo si disegna -->
+  <div class="layer" id="s1">
+    <svg id="logo1" viewBox="235 150 610 755">__LOGO__</svg>
+  </div>
+
+  <!-- Scena 2: respiro -->
+  <div class="layer" id="s2">
+    <svg id="breath" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle id="halo" cx="540" cy="860" r="0" fill="#9c9a66" opacity="0"/>
+      <circle id="ring" cx="540" cy="860" r="0" fill="none" stroke="#9c9a66" stroke-width="3" opacity="0"/>
+      <circle id="fill" cx="540" cy="860" r="0" fill="#9c9a66"/>
+    </svg>
+    <div class="word" id="w1">Inspira</div>
+    <div class="word" id="w2">Espira</div>
+    <div class="word" id="w3" style="font-size:80px">Torna a te.</div>
+    <div class="hint" id="hint">respira con il cerchio</div>
+  </div>
+
+  <!-- Scena 3: chiusura -->
+  <div class="layer" id="end">
+    <svg id="logo3" viewBox="235 150 610 755">__LOGO__</svg>
+    <div class="end-text" id="e-place">Yoga a Cassola (VI)</div>
+    <div class="end-text" id="e-title">Vieni a provare</div>
+    <div class="end-text" id="e-offer">Prima lezione di prova · 10€</div>
+    <div class="end-text" id="e-url"><span>yogatribu.it</span></div>
+  </div>
+</div>
+
+<script>
+  const DURATION = 13;
+  const $ = (s, r = document) => r.querySelector(s);
+
+  // easing e utilità
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const out = x => 1 - Math.pow(1 - x, 3);
+  const sine = x => -(Math.cos(Math.PI * x) - 1) / 2;
+  const lerp = (a, b, x) => a + (b - a) * x;
+
+  // prepara le linee del logo: ogni linea ha una maschera che scende dall'alto
+  function setupLogo(svg, id) {
+    const groups = svg.querySelectorAll(':scope > g');
+    const icon = [...groups[0].querySelectorAll('path')];
+    const letters = [...groups[1].querySelectorAll('path')];
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    groups[0].prepend(defs);
+    const cx = 141; // centro orizzontale dell'icona nelle sue coordinate
+    const lines = icon.map((p, i) => {
+      const bb = p.getBBox();
+      const clip = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+      clip.id = `${id}-c${i}`;
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', bb.x - 2); r.setAttribute('y', bb.y - 2);
+      r.setAttribute('width', bb.width + 4); r.setAttribute('height', 0);
+      clip.append(r); defs.append(clip);
+      p.setAttribute('clip-path', `url(#${clip.id})`);
+      return { p, r, bb, dist: Math.abs(bb.x + bb.width / 2 - cx) };
+    });
+    // dall'esterno verso il centro
+    lines.sort((a, b) => b.dist - a.dist);
+    // le lettere hanno già un transform proprio: le avvolgo in un <g> da animare
+    const wrapped = letters.map(l => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      l.replaceWith(g); g.append(l);
+      return g;
+    });
+    return { lines, letters: wrapped };
+  }
+
+  let L1, L3;
+
+  function render(t) {
+    // ---------- Scena 1 (0 → 4s): il logo si disegna ----------
+    L1.lines.forEach((l, i) => {
+      const k = inOut(prog(t, 0.3 + i * 0.16, 2.1 + i * 0.16));
+      l.r.setAttribute('height', (l.bb.height + 4) * k);
+    });
+    L1.letters.forEach((l, i) => {
+      const k = out(prog(t, 2.2 + i * 0.07, 2.9 + i * 0.07));
+      l.style.opacity = k;
+      l.style.transform = `translateY(${(1 - k) * 8}px)`;
+    });
+    const o1 = inOut(prog(t, 3.5, 4.2));
+    const s1 = $('#s1');
+    s1.style.opacity = 1 - o1;
+    $('#logo1').style.transform = `translate(-50%, -50%) scale(${1 + o1 * 0.08})`;
+    s1.style.filter = o1 > 0 ? `blur(${o1 * 10}px)` : 'none';
+
+    // ---------- Scena 2 (4 → 10s): respiro ----------
+    let r;
+    const appear = out(prog(t, 3.9, 4.6));
+    if (t < 6.4)      r = lerp(0, 190, appear) + 150 * sine(prog(t, 4.4, 6.4));   // inspira
+    else if (t < 8.4) r = 340 - 150 * sine(prog(t, 6.4, 8.4));                   // espira
+    else              r = 190 + 110 * sine(prog(t, 8.4, 9.2));
+    $('#halo').setAttribute('r', r);
+    $('#halo').setAttribute('opacity', 0.16 * appear);
+    $('#ring').setAttribute('r', r + 26);
+    $('#ring').setAttribute('opacity', 0.55 * appear * (1 - prog(t, 9.0, 9.4)));
+
+    // il cerchio si riempie fino a coprire tutto lo schermo
+    const f = inOut(prog(t, 9.0, 10.0));
+    $('#fill').setAttribute('r', lerp(0, 1300, f));
+
+    const word = (el, a, b) => {
+      const kin = out(prog(t, a, a + 0.6));
+      const kout = inOut(prog(t, b - 0.45, b));
+      el.style.opacity = kin * (1 - kout);
+      el.style.transform = `translateY(calc(-50% + ${(1 - kin) * 24 - kout * 12}px))`;
+      el.style.letterSpacing = `${(1 - kin) * 0.08}em`;
+    };
+    word($('#w1'), 4.4, 6.4);
+    word($('#w2'), 6.4, 8.4);
+    word($('#w3'), 8.4, 9.5);
+    const h = $('#hint');
+    h.style.opacity = 0.9 * out(prog(t, 4.8, 5.4)) * (1 - prog(t, 8.2, 8.7));
+
+    // ---------- Scena 3 (10 → 13s): chiusura ----------
+    $('#end').style.opacity = t > 9.6 ? 1 : 0;
+    L3.lines.forEach((l, i) => {
+      const k = inOut(prog(t, 9.8 + i * 0.08, 10.9 + i * 0.08));
+      l.r.setAttribute('height', (l.bb.height + 4) * k);
+    });
+    L3.letters.forEach((l, i) => {
+      const k = out(prog(t, 10.5 + i * 0.04, 11.0 + i * 0.04));
+      l.style.opacity = k;
+    });
+    const rise = (sel, a) => {
+      const k = out(prog(t, a, a + 0.7));
+      const el = $(sel);
+      el.style.opacity = k;
+      el.style.transform = `translateY(${(1 - k) * 28}px)`;
+    };
+    rise('#e-place', 10.8);
+    rise('#e-title', 11.0);
+    rise('#e-offer', 11.3);
+    rise('#e-url', 11.6);
+  }
+
+  async function init() {
+    await document.fonts.ready;
+    L1 = setupLogo($('#logo1'), 'a');
+    L3 = setupLogo($('#logo3'), 'b');
+    window.renderAt = render;
+    window.DURATION = DURATION;
+    render(0);
+    if (!location.search.includes('render')) {
+      document.body.classList.add('preview');
+      const fit = () => {
+        const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.96;
+        $('#stage').style.transform = `scale(${s})`;
+        $('#stage').style.margin = `${(1920 * s - 1920) / 2}px ${(1080 * s - 1080) / 2}px`;
+      };
+      fit(); addEventListener('resize', fit);
+      const t0 = performance.now();
+      const loop = now => { render(((now - t0) / 1000) % (DURATION + 0.8)); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+    window.ready = true;
+  }
+  init();
+</script>
+</body>
+</html>

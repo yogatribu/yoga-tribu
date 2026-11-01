@@ -119,7 +119,32 @@ const incontriCollection = defineCollection({
   }),
 });
 
+// Blog: un articolo al mese, legato a una stagione e a un tema del mese.
+const blogCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    descrizione: z.string(),
+    data: z.string(),
+    stagione: z.enum(['autunno', 'inverno', 'primavera', 'estate']),
+    tema: z.string(),
+    autore: z.string().optional(),
+    foto: z.string().optional(),
+    foto_alt: z.string().optional(),
+    // Versione breve: punti da portarsi via. Se manca, lo switch non compare.
+    riassunto: z.array(z.string()).optional(),
+    // Libro consigliato del mese
+    libro: z.object({
+      titolo: z.string(),
+      autore: z.string(),
+      nota: z.string().optional(),
+    }).optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
+  blog: blogCollection,
   ritiri: ritiriCollection,
   workshops: workshopsCollection,
   seminari: seminariCollection,

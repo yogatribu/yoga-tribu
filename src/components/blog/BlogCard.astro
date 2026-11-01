@@ -1,0 +1,41 @@
+---
+import { stagione } from '../../config/stagioni';
+import { formatDataPost, tempoLettura, type Post } from '../../lib/blog';
+
+interface Props {
+  post: Post;
+  grande?: boolean;
+}
+
+const { post, grande = false } = Astro.props;
+const d = post.data;
+const st = stagione(d.stagione);
+---
+
+<a
+  href={`/blog/${post.slug}`}
+  class={`group h-full flex flex-col bg-background border border-border rounded-[22px] overflow-hidden hover:shadow-md transition-all duration-200 ${grande ? 'md:flex-row' : ''}`}
+>
+  <!-- Accento stagionale: foto se c'è, altrimenti il colore della stagione -->
+  <div
+    class={`relative flex flex-col justify-end p-6 ${grande ? 'md:w-[44%] min-h-[240px] md:min-h-[360px]' : 'min-h-[150px]'}`}
+    style={`background: ${st.colore};`}
+  >
+    {d.foto && (
+      <img src={d.foto} alt={d.foto_alt ?? ''} class="absolute inset-0 w-full h-full object-cover opacity-60" loading="lazy" />
+    )}
+    <p class="relative text-[11px] font-semibold uppercase tracking-[0.1em] text-[#ded9b4]">{st.label}</p>
+    <p class="relative font-serif text-[22px] text-white leading-tight mt-1">{d.tema}</p>
+  </div>
+
+  <div class={`flex flex-col flex-1 ${grande ? 'p-8 md:p-10 md:justify-center' : 'p-6'}`}>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">
+      {formatDataPost(d.data)} · {tempoLettura(post.body)} min di lettura
+    </p>
+    <h3 class={`font-serif text-text-main leading-tight mb-3 ${grande ? 'text-[30px] md:text-[38px]' : 'text-[24px]'}`}>{d.title}</h3>
+    <p class="text-text-secondary text-sm leading-relaxed">{d.descrizione}</p>
+    <div class="mt-auto pt-5">
+      <span class="text-sm font-semibold text-[#9c9a66]">Leggi l'articolo</span>
+    </div>
+  </div>
+</a>
