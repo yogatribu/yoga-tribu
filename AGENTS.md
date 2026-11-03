@@ -6,6 +6,10 @@ Questo file è il punto di ingresso per qualsiasi agente (Claude Code, Codex, An
 
 Il sito in produzione è in `src/`, build spec completa in [`YOGA_TRIBU_BUILD_SPEC.md`](YOGA_TRIBU_BUILD_SPEC.md) (palette, tipografia, componenti, pagine, SEO). Deploy su Vercel, dominio `yogatribu.it`.
 
+## App (prenotazioni, crediti, CRM)
+
+L'app vera è in `app/` (progetto separato, React + Vite + Supabase), non ancora in produzione. **Prima di lavorarci, leggere la skill `app-fatta-bene`** (`.claude/skills/app-fatta-bene/SKILL.md`) e `docs/decisioni-app.md`. Il prototipo cliccabile `src/pages/app-demo.astro` (dati finti, nel sito Astro) è solo la specifica visiva, non va confuso con il codice vero in `app/`.
+
 ## Volantini e materiali stampa/social (fuori dal sito)
 
 La cartella `volantini/` (esclusa dal sito, in `.gitignore`) contiene tutti i materiali grafici: post social, storie, caroselli, messaggi WhatsApp, e avvisi da stampare per lo studio.

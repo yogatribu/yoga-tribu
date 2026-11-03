@@ -89,3 +89,19 @@ Il tasto Esporta nelle statistiche scarica un rapporto Markdown da dare a un'AI 
 ## Nomi di classi da evitare
 
 Il progetto usa Tailwind: alcune classi hanno già uno stile. `.ring` aggiungeva un cerchio blu (ombra di 3 px) attorno al cerchio dei crediti. Prima di dare a una classe un nome corto e comune (ring, shadow, border, flex, grid, hidden, container) controllare che non esista in Tailwind, oppure azzerare le proprietà che non servono.
+
+## Titoli e card: spazi minimi (novembre 2026)
+
+1. Titolo sotto una card: almeno 14 px. Titolo sopra una card: almeno 10 px. Card vicine: almeno 12 px.
+2. Il difetto nasce quasi sempre da una card nuova messa tra sezioni `.ag` o subito dopo `.hello`. Le card che stanno tra sezioni della Home usano la classe `ag-card` (stessi margini delle sezioni); dopo `.hello` il margine è già nella regola `.hello + .card`. I titoli delle sezioni `.ag` hanno 14 px sotto.
+3. Controllo automatico: `controllo-spazi.js` in questa cartella. Si incolla nella console con `/app-demo/` aperta, poi `window.__spazi(document.getElementById('studio-root'), 'etichetta')` per la vista studio e con `#screen` per l'app degli allievi. Va eseguito su ogni scheda, per ogni ruolo (Andrea, Sara, un insegnante) e a 375 px. Dopo ogni cambio di scheda la barra si ridisegna: cerca i pulsanti di nuovo, non riusare un elenco preso prima.
+4. Barra dello studio in desktop: pulsanti con testo su una riga (`white-space: nowrap`), numeretto accanto al nome, spazio ai lati ridotto sotto i 1100 px; se non basta la barra scorre di lato.
+
+## App vera: identica al prototipo (novembre 2026)
+
+Regola: l'app vera è **identica al prototipo in ogni aspetto**, e si ottiene copiando, non imitando.
+- **Stile:** `app/src/app/prototipo.css` è la copia esatta del blocco `<style is:global>` di `src/pages/app-demo.astro`. Non si modifica a mano: se il prototipo cambia, si ricopia. Le variabili dei colori sono in `app/src/app/tema.css` (stesso formato `--t-*`, generate da `src/config/studi.ts`, chiave `tema`). I caratteri sono gli stessi file del sito (`app/public/fonts`, `app/public/pozzo/fonts`) e le regole di base vengono da `src/styles/globals.css`.
+- **Markup:** ogni schermata riprende il codice HTML delle funzioni del prototipo (`studioAllievi`, `schedaAllievo`, `studioInteressati`, `studioContattare`, `studioRicorrenze`, `studioProgramma`...) con le stesse classi e lo stesso ordine. Si traduce in JSX, non si reinterpreta. I componenti di `app/src/design/` (`Bottone`, `Chip`, `Icone`, `Modale`, `Compositore`) emettono le classi del prototipo.
+- **Galleria di prova** con dati finti, solo in sviluppo: `http://localhost:4324/#galleria` (e `#galleria-pozzo`). Le schermate ricevono l'accesso ai dati come parametro (`api`), così la galleria usa le basi finte `app/src/data/finto-*.ts` e l'app vera usa il database.
+- **Come si verifica:** aprire prototipo e app nello stesso browser e alla stessa larghezza, e confrontare gli stili calcolati (`getComputedStyle`) e uno screenshot, schermata per schermata. Non si dichiara "uguale" senza questo confronto.
+- **Cosa manca per ora** (dipende da funzioni non ancora costruite): Home, Percorsi, Statistiche, Contenuti, Impostazioni, Ciclo, eventi nel Programma, dati che arrivano dalle prenotazioni (ultima lezione, stato a rischio o in pausa), regalo automatico.

@@ -52,3 +52,7 @@ La pagina Impostazioni e tutto ciò che si cambia raramente (insegnanti, prezzi,
 ## Come si costruisce
 
 Una pagina "Impostazioni" nella vista studio, con sezioni: Insegnanti, Pacchetti e prezzi, Orari, Stili, Dati dello studio, Regole, Testi, Elenchi. Ogni modifica chiede una seconda conferma se è importante, è registrata (chi, quando, cosa) e, quando tocca persone già prenotate, le avvisa. Nel database ognuna diventa una tabella per studio. I permessi si controllano nel database, non solo nella schermata.
+
+## Percorsi di Sara
+
+Da app, per Sara e per i responsabili: pubblicare un nuovo percorso (passo, primo incontro, numero di incontri, posti), chiudere o riaprire le iscrizioni, vedere persone e lista. Sono impostazioni rare: il modulo "Nuovo percorso" si vede solo da computer. Da portare nelle Impostazioni: elenco dei passi e quale segue quale (oggi in `PASSI`), testi dei messaggi (`PC_FRASE`), numero di posti predefinito.

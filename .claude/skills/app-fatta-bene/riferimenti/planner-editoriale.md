@@ -23,3 +23,12 @@ Vista predefinita "Giorno per giorno": un riquadro per post, con ora, formato, c
 
 ## Da fare quando diventa l'app vera
 Schemi, pesi, limiti e orari devono essere modificabili dalle Impostazioni (solo computer, solo responsabili). Tabelle: `editorial_events`, `editorial_posts` (con stato, data, formato bloccati, risultati), `editorial_rules`.
+
+## Quando un evento è al completo (novembre 2026)
+
+Vale per ogni evento con posti, in particolare i percorsi di Sara (`PL_TIPI.percorso`, 4 contenuti più "Al completo").
+
+1. Al completo i contenuti di promemoria e ultimi giorni (`chiuso: true`) non si propongono più. Quelli solo proposti spariscono dal piano.
+2. Quelli già confermati o preparati restano dove sono e compaiono in "Da sistemare" con "Sì, toglilo". Niente di confermato si toglie da solo.
+3. Compare un solo post nuovo, "Al completo", che invita a mettersi in lista per la prossima volta (`~completo`, formato post, data di oggi).
+4. Nei percorsi il prezzo non compare mai (non c'è) e la didascalia usa il numero di Sara. In fondo c'è il promemoria di rileggere con attenzione, come per la salute femminile.
