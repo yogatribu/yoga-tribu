@@ -91,7 +91,7 @@ const secondRowClass = n === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
     <Container>
       {n <= 3 ? (
         <!-- Una riga sola, n colonne uguali -->
-        <div class={`grid grid-cols-1 ${singleRowClass} gap-8`}>
+        <div class={`grid grid-cols-1 ${singleRowClass} gap-8`} data-reveal-stagger>
           {praticheAttive.map((pratica) => (
             <a
               href={pratica.link}
@@ -113,7 +113,7 @@ const secondRowClass = n === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
       ) : (
         <>
           <!-- Prima riga: prime 2 card grandi -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6" data-reveal-stagger>
             {praticheAttive.slice(0, 2).map((pratica) => (
               <a
                 href={pratica.link}
@@ -133,7 +133,7 @@ const secondRowClass = n === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3';
             ))}
           </div>
           <!-- Seconda riga: card medie -->
-          <div class={`grid grid-cols-1 ${secondRowClass} gap-6`}>
+          <div class={`grid grid-cols-1 ${secondRowClass} gap-6`} data-reveal-stagger>
             {praticheAttive.slice(2).map((pratica) => (
               <a
                 href={pratica.link}

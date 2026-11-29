@@ -120,13 +120,13 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
         <p class="text-text-secondary text-base max-w-[600px] leading-relaxed mb-12">
           Più giorni insieme, lontano dalla routine. I ritiri sono il modo più efficace per fare un salto di qualità nella pratica. Ma sono anche l'occasione per rilassarsi, fare nuove amicizie e visitare posti nuovi.
         </p>
-        <div class="grid gap-6 auto-rows-fr">
+        <div class="grid gap-6 auto-rows-fr" data-reveal-stagger>
           {ritiriConStato.map(({ entry: ritiro, slug, postiRimasti, esaurito, scarsita }) => (
             <a
               href={`/eventi/ritiri/${slug}`}
               class="block group h-full"
             >
-              <div class="h-full bg-background-alt rounded-[22px] overflow-hidden border border-border hover:border-primary/30 hover:shadow-md transition-all duration-200">
+              <div class="h-full bg-background-alt rounded-[22px] overflow-hidden border border-border hover:border-primary/30 hover:shadow-md transition duration-[220ms] ease-out-soft">
                 <div class="h-full grid grid-cols-1 md:grid-cols-[280px_1fr] gap-0">
                   {/* Su desktop l'immagine è fuori flusso: così è il contenuto a
                       determinare l'altezza della card, anche con foto verticali. */}
@@ -134,7 +134,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
                     <img
                       src={ritiro.data.foto_hero || '/images/stock/1506126613408-eca07ce68773-800.webp'}
                       alt={ritiro.data.title}
-                      class="md:absolute md:inset-0 w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
+                      class="md:absolute md:inset-0 w-full h-full object-cover media-breath"
                       loading="lazy"
                     />
                   </div>
@@ -188,11 +188,11 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
         <p class="text-text-secondary text-base max-w-[600px] leading-relaxed mb-12">
           Più giorni di pratica intensiva con insegnanti che vengono da fuori. L'occasione per confrontarsi con un altro sguardo sul metodo.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-stagger>
           {seminariOrdinati.map((s) => (
             <a
               href={`/eventi/seminari/${s.slug}`}
-              class="group h-full flex flex-col bg-background border border-border rounded-[22px] p-8 hover:border-primary/30 hover:shadow-md transition-all duration-200"
+              class="group h-full flex flex-col bg-background border border-border rounded-[22px] p-8 hover:border-primary/30 hover:shadow-md transition duration-[220ms] ease-out-soft"
             >
               <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">
                 Con {s.data.ospite}
@@ -249,7 +249,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
         <p class="text-text-secondary text-base max-w-[600px] leading-relaxed mb-12">
           Cene, conferenze, serate. Momenti per stare insieme e conoscere la tribù anche fuori dalla sala.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
           {incontriOrdinati.map((i) => (
             <a
               href={i.data.pagina_dettaglio ? `/eventi/incontri/${i.slug}` : '#'}
@@ -313,11 +313,11 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
         3 ore con un insegnante su un tema specifico: una categoria di asana, il pranayama, un aspetto della pratica che vuoi capire meglio.
       </p>
       {workshopsConStato.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
           {workshopsConStato.map(({ entry: ws, slug, postiRimasti, esaurito, scarsita }) => (
             <a
               href={`/eventi/workshop/${slug}`}
-              class="group block bg-background border border-border rounded-[22px] overflow-hidden hover:border-primary/30 hover:shadow-md transition-all duration-200"
+              class="group block bg-background border border-border rounded-[22px] overflow-hidden hover:border-primary/30 hover:shadow-md transition duration-[220ms] ease-out-soft"
             >
               <div class="p-6">
                 <div class="flex items-start justify-between gap-3 mb-3">
@@ -384,7 +384,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
     <Container>
       <a
         href="/eventi/estate-in-villa"
-        class="flex items-center justify-between gap-4 bg-white border border-border rounded-[18px] px-6 py-5 transition-all duration-200 hover:border-primary/30 hover:shadow-md"
+        class="flex items-center justify-between gap-4 bg-white border border-border rounded-[18px] px-6 py-5 transition duration-[220ms] ease-out-soft hover:border-primary/30 hover:shadow-md"
       >
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66]">Torna nel 2027</span>

@@ -97,7 +97,7 @@ const siamoCards = [
       class="relative container-default flex items-center justify-center text-center"
       style="min-height: 95vh;"
     >
-      <div class="max-w-[900px] hero-content">
+      <div class="max-w-[900px] hero-sequence">
         <p class="text-[12px] font-semibold uppercase tracking-[0.1em] text-white/75 mb-4">Studio di yoga · Bassano del Grappa</p>
         <h1 class="font-serif text-[48px] md:text-[80px] text-white leading-[1.05] mb-8">
           Esci diverso da come sei entrato.
@@ -128,7 +128,7 @@ const siamoCards = [
       <img
         src={tile.foto}
         alt={altFor(tile.foto, `Pratica di ${tile.nome} allo studio Yoga Tribù`)}
-        class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        class="media-breath absolute inset-0 w-full h-full object-cover pointer-events-none"
         style={tile.posizione ? `object-position: ${tile.posizione};` : undefined}
         loading="lazy"
       />
@@ -138,7 +138,7 @@ const siamoCards = [
         style="min-height: 70vh;"
       >
         <div class="container-default py-24">
-          <div class="max-w-[720px] mx-auto">
+          <div class="max-w-[720px] mx-auto" data-reveal-stagger>
             {tile.tag && <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/75 mb-5">{tile.tag}</p>}
             <h2 class="font-serif text-[56px] md:text-[72px] text-white leading-none mb-5">
               {tile.nome}
@@ -162,7 +162,7 @@ const siamoCards = [
   {/* Trova la tua pratica */}
   <div class="bg-background flex items-center justify-center text-center" style="min-height: 60vh;">
     <div class="container-default py-24 w-full">
-      <div class="max-w-[720px] mx-auto">
+      <div class="max-w-[720px] mx-auto" data-reveal>
         <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">INDECISO?</p>
         <h2 class="font-serif text-[36px] md:text-[52px] text-text-main leading-tight mb-5">
           Trova la tua pratica.
@@ -182,14 +182,16 @@ const siamoCards = [
   {/* Perché sceglierci */}
   <div class="bg-background-alt flex items-center justify-center" style="min-height: 80vh;">
     <div class="container-default py-24 w-full text-center">
-      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-6">PERCHÉ SCEGLIERCI</p>
-      <h2 class="font-serif text-[36px] md:text-[56px] text-text-main leading-tight mb-16">
-        Tre ragioni concrete.
-      </h2>
+      <div data-reveal>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-6">PERCHÉ SCEGLIERCI</p>
+        <h2 class="font-serif text-[36px] md:text-[56px] text-text-main leading-tight mb-16">
+          Tre ragioni concrete.
+        </h2>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto mb-16" data-reveal-stagger>
         {siamoCards.map(voce => (
-          <div class="bg-white text-center border border-[#e8e4df] shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="padding: 40px 32px; border-radius: 18px;">
+          <div class="bg-white text-center border border-[#e8e4df] shadow-[0_4px_20px_rgba(0,0,0,0.04)]" style="padding: 40px 32px; border-radius: 18px;">
             <p class="font-serif text-[22px] text-[#2a2a2a] leading-[1.3]" style="font-weight: 500;">{voce}</p>
           </div>
         ))}
@@ -209,7 +211,7 @@ const siamoCards = [
     <img
       src="/images/marocco/hero_marocco.webp"
       alt="Ritiro in Marocco · Yoga Tribù"
-      class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      class="media-breath absolute inset-0 w-full h-full object-cover pointer-events-none"
       loading="lazy"
     />
     <div class="absolute inset-0 pointer-events-none" style="background: rgba(0,0,0,0.42);"></div>
@@ -217,7 +219,7 @@ const siamoCards = [
       class="relative container-default flex items-center justify-center text-center pointer-events-none"
       style="min-height: 60vh;"
     >
-      <div class="max-w-[720px] mx-auto py-24">
+      <div class="max-w-[720px] mx-auto py-24" data-reveal-stagger>
         <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/75 mb-4">RITIRO 2027</p>
         <h2 class="font-serif italic text-[40px] md:text-[60px] text-white leading-tight mb-4">
           Ritiro in Marocco.
@@ -245,19 +247,3 @@ const siamoCards = [
   />
 
 </BaseLayout>
-
-<style>
-  /* ── Hero ── */
-  .hero-content {
-    animation: heroIn 600ms ease-out both;
-  }
-  @keyframes heroIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-content { animation: none; }
-  }
-
-
-</style>

@@ -57,7 +57,7 @@ const schema = {
   introLezioni="Insegno Iyengar Yoga a tutti i livelli. Se non sai da dove iniziare, scrivi su WhatsApp: ti dico io qual è la classe giusta per te."
   lezioni={lezioni}
 >
-  <div slot="lezioni-content" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[1040px] mx-auto text-left">
+  <div slot="lezioni-content" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[1040px] mx-auto text-left" data-reveal-stagger>
     {[
       { tag: 'FLESSIBILITÀ', orario: 'Lunedì 7:00' },
       { tag: 'FLESSIBILITÀ', orario: 'Lunedì 8:45' },
@@ -71,7 +71,7 @@ const schema = {
       { tag: 'SOS DOLORI', orario: 'Giovedì 8:45' },
       { tag: 'AVANZATO · FORZA', orario: 'Giovedì 13:00' },
     ].map(({ tag, orario }) => (
-      <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+      <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
         <p class="text-tiny uppercase tracking-widest" style="color: #9c9a66;">{tag}</p>
         <p class="font-serif text-xl text-text-main">{orario}</p>
       </div>

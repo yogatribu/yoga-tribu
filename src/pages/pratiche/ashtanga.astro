@@ -19,6 +19,7 @@ import Heading from '../../components/ui/Heading.astro';
 import StickyCTA from '../../components/layout/StickyCTA.astro';
 import FeatureCard from '../../components/content/FeatureCard.astro';
 import SegmentedControl from '../../components/ui/SegmentedControl.astro';
+import PracticeHistory from '../../components/content/PracticeHistory.astro';
 
 const WA_BASE = 'https://wa.me/393287675966?text=';
 const COLOR = '#7a6b5f';
@@ -68,7 +69,7 @@ const courseSchema = {
     <Container>
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">A chi è dedicato</p>
       <Heading level={2} class="mb-16">Ashtanga è per te se...</Heading>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
         <FeatureCard
           icon="Sunrise"
           title="Cerchi disciplina e costanza"
@@ -92,7 +93,7 @@ const courseSchema = {
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">Cosa otterrai</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-0 text-center" style="font-family:'New York',serif;">Quello che cambia, nel tempo.</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12" data-reveal-stagger>
         <div class="card-shell card-shell--lg px-7 py-8">
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 mese</p>
           <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Cominci a vedere i primi risultati.</p>
@@ -268,6 +269,23 @@ const courseSchema = {
     </Container>
   </Section>
 
+  <!-- La storia: breve, dopo le tre forme di pratica, prima degli insegnanti. -->
+  <PracticeHistory
+    background="alt"
+    title="Mysore, anni Trenta."
+    paragraphs={[
+      "Krishnamacharya sviluppa nel palazzo del Maharaja una sequenza dinamica di posizioni legate al respiro. K. Pattabhi Jois, suo allievo, la insegna per decenni al Sanskrit College e nel 1948 fonda a Mysore l'istituto che porta il metodo nel mondo. Dal 1975, dalla California, si diffonde in Occidente.",
+      "Come fonte Krishnamacharya indicò un antico testo, lo <em>Yoga Korunta</em>, che nessuno ha mai ritrovato. Gli storici ricostruiscono il metodo come una sintesi novecentesca, con influenze anche della cultura fisica del tempo; quanto abbiano pesato è dibattuto. Si pratica a ritmo proprio, in serie: Primary, Intermediate, Advanced.",
+    ]}
+    image={{
+      src: '/images/storia/ashtanga.webp',
+      alt: 'Il Jaganmohan Palace a Mysore, dove Krishnamacharya aprì la sua yogashala nel 1933',
+      caption: 'Jaganmohan Palace, Mysore: qui Krishnamacharya aprì la yogashala nel 1933',
+      credit: 'Christopher J. Fynn, CC BY-SA 4.0, via Wikimedia Commons',
+      creditHref: 'https://commons.wikimedia.org/wiki/File:Jaganmohan_Palace,_Mysore.jpg',
+    }}
+  />
+
   <!-- Insegnanti -->
   <Section background="alt">
     <Container class="text-center">
@@ -288,7 +306,7 @@ const courseSchema = {
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua prima volta</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Cosa aspettarti in studio.</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12" data-reveal-stagger>
         <div class="card-shell px-6 py-7">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
@@ -317,8 +335,8 @@ const courseSchema = {
   <Section background="alt">
     <Container size="narrow">
       <Heading level={2} class="text-center mb-12">Vieni leggero.</Heading>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-10">
-        <div class="card-shell px-7 py-7" data-reveal>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-10" data-reveal-stagger>
+        <div class="card-shell px-7 py-7">
           <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa lasciare a casa</h3>
           <ul class="space-y-3">
             {['Tappetino', 'Mattoncini, cinture', 'Coperte', 'Ansie'].map(item => (
@@ -328,7 +346,7 @@ const courseSchema = {
             ))}
           </ul>
         </div>
-        <div class="card-shell card-shell--accent px-7 py-7" data-reveal data-reveal-delay="100">
+        <div class="card-shell card-shell--accent px-7 py-7">
           <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa trovi qui</h3>
           <ul class="space-y-3">
             {['Tappetini di qualità', 'Mattoncini, cinture', 'Coperte, sedie', 'Spogliatoio'].map(item => (
@@ -366,7 +384,7 @@ const courseSchema = {
     <Container class="text-center">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Orari</p>
       <Heading level={2} class="mb-16">Quando praticare Ashtanga.</Heading>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-[800px] mx-auto text-left">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-[800px] mx-auto text-left" data-reveal-stagger>
         {[
           { tag: 'RESPIRO & MOVIMENTO', orario: 'Giovedì 7:00' },
           { tag: 'MYSORE', orario: 'Martedì 17:30' },
@@ -376,7 +394,7 @@ const courseSchema = {
           { tag: 'MYSORE', orario: 'Venerdì 7:00' },
           { tag: 'MYSORE', orario: 'Sabato 8:30' },
         ].map(({ tag, orario }) => (
-          <div class="card-shell px-6 py-5 cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+          <div class="card-shell px-6 py-5" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
             <p class="text-tiny uppercase tracking-widest" style={`color: ${COLOR};`}>{tag}</p>
             <p class="font-serif text-xl text-text-main">{orario}</p>
           </div>
@@ -412,7 +430,7 @@ const courseSchema = {
 </script>
 
 <style>
-  /* Shell condivisa dalle card bianche della pagina: bordo, radius, ombra, hover. */
+  /* Shell condivisa dalle card bianche della pagina: bordo, radius, ombra. Niente hover: non sono cliccabili. */
   .card-shell {
     background: #fff;
     border-width: 1px;
@@ -420,12 +438,6 @@ const courseSchema = {
     border-color: #e8e4df;
     border-radius: 18px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    transition: transform 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .card-shell:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
   }
   .card-shell--lg {
     border-radius: 22px;

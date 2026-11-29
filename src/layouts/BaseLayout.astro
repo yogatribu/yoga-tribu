@@ -140,21 +140,47 @@ if (schemaJsonLd) {
 </html>
 
 <script>
-  // Task 2 · Scroll reveal (Intersection Observer)
+  // Scroll reveal (Intersection Observer)
+  // threshold 0 + margine in basso: scatta quando il bordo superiore entra nel 90% della
+  // finestra, qualunque sia l'altezza dell'elemento (con una soglia in % le sezioni
+  // lunghissime non scattavano mai).
+  // [data-reveal-stagger]: i figli diretti entrano in sequenza, un passo --stagger alla volta,
+  // al massimo 6 passi così una lista lunga non fa aspettare.
   function initScrollReveal() {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const stepMs = parseFloat(rootStyle.getPropertyValue('--stagger')) || 120;
+    const enterMs = parseFloat(rootStyle.getPropertyValue('--dur-enter')) || 900;
+
+    // A ingresso finito: via il ritardo e via le regole del reveal (.reveal-done),
+    // così hover e transition proprie dell'elemento tornano a valere senza ritardi.
+    const finish = (el: HTMLElement, delayMs: number) => {
+      setTimeout(() => {
+        el.style.transitionDelay = '';
+        el.classList.add('reveal-done');
+      }, delayMs + enterMs + 50);
+    };
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const el = entry.target as HTMLElement;
-          const delay = el.dataset.revealDelay ?? '0';
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement;
+        if (el.hasAttribute('data-reveal-stagger')) {
+          Array.from(el.children).forEach((child, i) => {
+            const delay = Math.min(i, 6) * stepMs;
+            (child as HTMLElement).style.transitionDelay = delay + 'ms';
+            finish(child as HTMLElement, delay);
+          });
+        } else {
+          const delay = parseFloat(el.dataset.revealDelay ?? '0') || 0;
           el.style.transitionDelay = delay + 'ms';
-          el.classList.add('revealed');
-          observer.unobserve(el);
+          finish(el, delay);
         }
+        el.classList.add('revealed');
+        observer.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
-    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    document.querySelectorAll('[data-reveal], [data-reveal-stagger]').forEach((el) => observer.observe(el));
   }
 
   // Task 15 · Counter animation
@@ -181,9 +207,6 @@ if (schemaJsonLd) {
 
     document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
   }
-
-  initScrollReveal();
-  initCounters();
 
   // Esperimento 002 · codice di sessione, solo lato dati (invisibile).
   // Non tocca il testo del messaggio WhatsApp: i testi sono già distinti
@@ -218,7 +241,8 @@ if (schemaJsonLd) {
     if (typeof (window as any).va === 'function') (window as any).va('event', { name: 'whatsapp_click', ...payload });
   });
 
-  // Re-init after view transitions
+  // Con <ViewTransitions /> astro:page-load scatta anche al primo caricamento:
+  // inizializzare solo qui evita di farlo due volte.
   document.addEventListener('astro:page-load', () => {
     initScrollReveal();
     initCounters();

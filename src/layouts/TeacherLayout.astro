@@ -194,7 +194,7 @@ const hasFilosofia = filosofiaSinistra.length > 0 && filosofiaDestra.length > 0;
       ) : (
         <div class={lezioniContainerClass}>
           {lezioni.map(l => (
-            <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default">
+            <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] cursor-default">
               <p class="text-tiny uppercase tracking-widest" style={`color: ${coloreAccento};`}>{l.tipo}</p>
               <p class="font-serif text-xl text-text-main">{l.giorno} {l.ora}</p>
             </div>
