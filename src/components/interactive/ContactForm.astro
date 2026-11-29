@@ -1,0 +1,157 @@
+---
+// Modulo di contatto: il messaggio arriva in Interessati, nell'app dello studio (funzione contatto_dal_sito di Supabase).
+// Indirizzo e chiave pubblica del progetto vengono dalle variabili PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY (vedi .env.example).
+// Lo stesso componente è nel sito del Pozzo (cambiano solo i valori passati). Senza quelle variabili il modulo non compare e la pagina resta con WhatsApp ed email: così non può mai apparire rotto.
+import Button from '../ui/Button.astro';
+
+interface Props {
+  studio: 'tribu' | 'pozzo';
+  nomeStudio: string;
+  whatsapp?: string;
+  cerca?: string[];
+  colore?: string;
+  bordo?: string;
+}
+
+const { studio, nomeStudio, whatsapp = '', cerca = ['Iyengar Yoga', 'Ashtanga Yoga', 'Salute Femminile', 'Non lo so ancora'], colore = '#9c9a66', bordo = '#e8e4df' } = Astro.props;
+const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const chiave = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
+const attivo = Boolean(url && chiave);
+
+const campo = 'cf-campo w-full rounded-[12px] border border-border bg-white px-4 py-3 text-[15px] text-text-main placeholder:text-[#9a9a9a]';
+const etichetta = 'block text-[13px] font-medium text-text-main mb-1.5';
+---
+
+{attivo && (
+  <div id="contact-form-box" class="bg-white border rounded-[18px] p-7 md:p-9" style={`--cf-colore:${colore};border-color:${bordo}`} data-url={url} data-chiave={chiave} data-studio={studio} data-whatsapp={whatsapp}>
+    <form id="contact-form" novalidate class="space-y-5">
+      <div>
+        <label for="cf-nome" class={etichetta}>Il tuo nome</label>
+        <input id="cf-nome" name="nome" type="text" autocomplete="name" maxlength="80" required class={campo} />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label for="cf-tel" class={etichetta}>Telefono</label>
+          <input id="cf-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" class={campo} />
+        </div>
+        <div>
+          <label for="cf-mail" class={etichetta}>Email</label>
+          <input id="cf-mail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" class={campo} />
+        </div>
+      </div>
+      <p class="text-[13px] text-text-secondary -mt-2">Basta uno dei due: ti rispondiamo lì.</p>
+
+      <div>
+        <label for="cf-cerca" class={etichetta}>Cosa ti interessa</label>
+        <select id="cf-cerca" name="cerca" class={campo}>
+          <option value="">Scegli (se vuoi)</option>
+          {cerca.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+
+      <div>
+        <label for="cf-msg" class={etichetta}>Un messaggio (se vuoi)</label>
+        <textarea id="cf-msg" name="messaggio" rows="4" maxlength="1000" class={campo}></textarea>
+      </div>
+
+      <!-- Campo nascosto per i robot: una persona non lo vede e non lo compila. -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+        <label for="cf-sito">Non compilare questo campo</label>
+        <input id="cf-sito" name="sito" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label class="flex items-start gap-3 text-[13px] leading-[1.5] text-text-secondary cursor-pointer">
+        <input id="cf-privacy" name="privacy" type="checkbox" class="cf-check mt-0.5 h-4 w-4 flex-shrink-0" />
+        <span>Ho letto l'<a href="/privacy" class="underline hover:text-primary">informativa privacy</a> e voglio che {nomeStudio} usi questi dati per rispondermi.</span>
+      </label>
+
+      <p id="cf-errore" class="text-[14px] text-[#b04a3a] hidden" role="alert"></p>
+
+      <div class="flex justify-center pt-1">
+        <Button variant="primary" size="md" type="submit" id="cf-invia">Invia il messaggio</Button>
+      </div>
+    </form>
+
+    <div id="cf-grazie" class="hidden text-center py-4" role="status">
+      <p class="cf-eyebrow text-[11px] font-semibold uppercase tracking-[0.1em] mb-3">Messaggio inviato</p>
+      <p class="font-serif text-[26px] leading-tight text-text-main mb-3" id="cf-grazie-titolo">Grazie.</p>
+      <p class="text-base text-text-secondary leading-[1.6]">Abbiamo ricevuto il tuo messaggio e ti rispondiamo noi, appena possibile.</p>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  #contact-form-box .cf-campo:focus { outline: none; border-color: var(--cf-colore); box-shadow: 0 0 0 2px color-mix(in srgb, var(--cf-colore) 25%, transparent); }
+  #contact-form-box .cf-check { accent-color: var(--cf-colore); }
+  #contact-form-box .cf-eyebrow { color: var(--cf-colore); }
+</style>
+
+<script>
+  const box = document.getElementById('contact-form-box');
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+
+  if (box && form) {
+    const errore = document.getElementById('cf-errore') as HTMLElement;
+    const invia = document.getElementById('cf-invia') as HTMLButtonElement;
+    const wa = box.dataset.whatsapp ?? '';
+
+    const MESSAGGI: Record<string, string> = {
+      nome: 'Scrivi il tuo nome.',
+      telefono: 'Il numero di telefono non sembra giusto: controllalo.',
+      email: "L'email non sembra giusta: controllala.",
+      recapito: "Lasciaci un telefono o un'email, così possiamo risponderti.",
+      troppi: 'In questo momento non riusciamo a ricevere altri messaggi.',
+    };
+
+    function mostra(testo: string, conWhatsApp = false) {
+      errore.textContent = testo;
+      if (conWhatsApp && wa) {
+        const a = document.createElement('a');
+        a.href = wa; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'underline'; a.textContent = 'Scrivici su WhatsApp';
+        errore.append(' ', a, '.');
+      }
+      errore.classList.remove('hidden');
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      errore.classList.add('hidden');
+      const d = new FormData(form);
+      const v = (k: string) => String(d.get(k) ?? '').trim();
+
+      if (v('nome').length < 2) return mostra(MESSAGGI.nome);
+      if (!v('telefono') && !v('email')) return mostra(MESSAGGI.recapito);
+      if (v('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return mostra(MESSAGGI.email);
+      if (!(form.elements.namedItem('privacy') as HTMLInputElement).checked) return mostra("Per inviare il messaggio spunta la casella dell'informativa privacy.");
+
+      invia.disabled = true;
+      const testoBottone = invia.textContent;
+      invia.textContent = 'Invio in corso…';
+      try {
+        const risposta = await fetch(`${box.dataset.url}/rest/v1/rpc/contatto_dal_sito`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: box.dataset.chiave ?? '', Authorization: `Bearer ${box.dataset.chiave ?? ''}` },
+          body: JSON.stringify({
+            p_studio: box.dataset.studio, p_nome: v('nome'), p_telefono: v('telefono'), p_email: v('email'),
+            p_cerca: v('cerca'), p_messaggio: v('messaggio'), p_trappola: v('sito'),
+          }),
+        });
+        const esito = risposta.ok ? await risposta.json() : 'errore';
+        if (esito === 'ok') {
+          const nome = v('nome').split(/\s+/)[0];
+          (document.getElementById('cf-grazie-titolo') as HTMLElement).textContent = `Grazie, ${nome}.`;
+          form.classList.add('hidden');
+          document.getElementById('cf-grazie')?.classList.remove('hidden');
+          return;
+        }
+        mostra(MESSAGGI[esito] ?? 'Non siamo riusciti a inviare il messaggio.', !(esito in MESSAGGI) || esito === 'troppi');
+      } catch {
+        mostra('Non siamo riusciti a inviare il messaggio.', true);
+      } finally {
+        invia.disabled = false;
+        invia.textContent = testoBottone;
+      }
+    });
+  }
+</script>

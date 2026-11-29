@@ -1,0 +1,34 @@
+feature,area,priority,original,clone,notes
+Presenza vera di chi viene alla lezione (check-in),prenotazioni,must,yes,skip,"Andrea: inutile, le prenotazioni valgono come presenze. Provato e tolto"
+Assenza (no show) segnata da sola circa 2 ore dopo la lezione,prenotazioni,should,yes,skip,"Andrea: inutile, non si fa"
+Disdetta con motivo e con chi l'ha fatta,prenotazioni,should,skip,skip,Andrea: chiedere il perché è invasivo. Non si fa
+Disdetta tardiva: restituire il credito sì o no,prenotazioni,must,yes,yes,"già fatto con ""Disdette last minute"" e Restituisci"
+Finestra di disdetta fissata dallo studio,prenotazioni,must,yes,yes,2 ore; Mindbody la rende configurabile (es. 24 ore)
+Lista d'attesa che assegna il posto da sola,prenotazioni,should,yes,partial,esiste lo stato lista; manca la promozione automatica con avviso all'allievo (serve l'app allievi)
+Avviso minimo prima della lezione per prenotare,regole di prenotazione,should,yes,no,Cal.com minimumBookingNotice
+Finestra di apertura delle prenotazioni (giorni in anticipo),regole di prenotazione,should,yes,no,Cal.com bookingWindow
+Massimo di prenotazioni attive per persona,regole di prenotazione,could,yes,no,Cal.com bookerActiveBookingsLimit
+Prenotazione ricorrente (ogni martedì per N settimane),regole di prenotazione,could,yes,no,Cal.com recurrence fino a 32
+Posti con numero visibile,regole di prenotazione,should,yes,partial,posti mostrati negli studi; da mostrare all'allievo
+Scelta del posto in sala (tappetino),regole di prenotazione,could,yes,no,Momence e Mindbody (Pick a Spot); probabilmente non serve
+Pacchetto che si attiva al primo uso,pacchetti,should,yes,no,Momence isActivatedOnFirstUse
+Termine entro cui attivare il pacchetto,pacchetti,could,yes,no,Momence activationDeadlineInDays
+Limite di lezioni a settimana o al mese per pacchetto,pacchetti,could,yes,no,Momence usageLimit
+Congelamento del pacchetto (pausa) con data di ripresa,pacchetti,should,yes,no,"Momence freeze; oggi ""In pausa"" è solo uno stato dedotto dall'assenza"
+Quale pacchetto paga quale lezione (si sceglie da solo),pacchetti,must,yes,partial,Mindbody GetServices per lezione; Momence best matching
+Prova gratuita come tipo di pacchetto,pacchetti,could,yes,no,Momence hasFreeTrial; da noi la prova passa da Interessati
+"Cronologia unica di una persona (interessato, prove, iscrizione, messaggi, note)",crm,should,yes,partial,Pipedrive flow; oggi in due posti (contatto e scheda allievo)
+Prossima azione ben visibile su ogni contatto,crm,must,yes,yes,richiamo_il e Da contattare
+Contatto fermo da troppo tempo evidenziato,crm,could,yes,no,Pipedrive days_to_rotten
+Motivo di archiviazione diverso dal motivo di perdita,crm,could,yes,no,Pipedrive archive_reason
+Filtri salvati personali e condivisi,crm,could,yes,no,"Twenty viste ""Unlisted"" e ""Workspace"""
+Importazione con associazione delle colonne,crm,should,yes,partial,Interessati ha Importa contatti; manca per gli allievi
+Campi personalizzati,crm,must,yes,yes,già fatto in Impostazioni
+"Avvisi automatici per email (posto pieno, promemoria, scadenza)",notifiche,must,yes,no,serve la chiave di Resend
+Rapporto periodico per email ai responsabili,notifiche,should,yes,no,Mindbody report automatici
+Posti liberi da riempire: suggerimento di chi invitare,notifiche,could,yes,no,idea di Momence Spotfiller; da noi suggerimento e non invio automatico
+Sostituzione dell'insegnante con richiesta agli altri,insegnanti,could,yes,no,Mindbody; da noi richiesta in app e non SMS
+Check-in con tablet o porte,presenze,could,yes,skip,hardware: non serve a uno studio piccolo
+Pagamenti online con carta e rate,pagamenti,could,yes,skip,decisione già presa: nessun pagamento online all'inizio
+Marketplace con clienti dell'app dei concorrenti,rete,could,yes,skip,la rete degli altri non si copia
+Intelligenza artificiale per chiamate e risposte,ai,could,yes,skip,Attio e Momence; fuori dallo scopo

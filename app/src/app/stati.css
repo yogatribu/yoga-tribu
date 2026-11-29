@@ -1,0 +1,28 @@
+/* Stati di base: caricamento, errore, senza rete, tira per aggiornare. */
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* gli scheletri compaiono dopo un quarto di secondo: se i dati arrivano prima non si vede niente */
+.sk-attesa { animation: stati-compare .25s ease .25s backwards; }
+@keyframes stati-compare { from { opacity: 0; } }
+.stato-errore { display: grid; gap: 12px; justify-items: start; padding: 8px 0 24px; }
+.stato-errore p { margin: 0; }
+.rete-assente { position: fixed; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 120; padding: 10px 16px; border-radius: 16px; background: var(--t-ink, #2a2a2a); color: #fff; font-size: 13px; line-height: 1.4; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); animation: stati-compare .2s ease backwards; }
+.nuova-versione { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 125; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 16px; background: var(--t-ink, #2a2a2a); color: #fff; font: inherit; font-size: 14px; line-height: 1.4; text-align: center; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); animation: stati-compare .2s ease backwards; }
+@media (min-width: 761px) { .nuova-versione { left: auto; right: 24px; bottom: 24px; max-width: 360px; } }
+.tira-agg { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 130; transform: translate(-50%, -80px); padding: 9px 16px; border-radius: 999px; background: var(--t-bg, #fff); color: var(--t-ink, #222); font-size: 13px; box-shadow: 0 6px 22px rgba(0, 0, 0, .18); pointer-events: none; opacity: 0; }
+
+/* Sul telefono i campi sono almeno a 16 punti: sotto, Safari ingrandisce la pagina quando li tocchi e nell'app installata resta ingrandita. */
+@media (pointer: coarse), (max-width: 760px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+/* niente ingrandimento con il doppio tocco su pulsanti e collegamenti */
+html, button, a, input, select, textarea, label, summary, [role="button"] { touch-action: manipulation; }
+/* un testo molto lungo (cognome, email, nota) va a capo invece di spingere la pagina oltre lo schermo */
+.studio-in { overflow-wrap: anywhere; }
+.al-m, .ag-m, .pc-m, .lez-main, .mrow > span, .cash-r > div { min-width: 0; }
+
+/* Colori di stato e grigi di servizio con il contrasto giusto (almeno 4,5 a 1): stesse tinte, un po' più scure. */
+html[data-studio="tribu"] { --t-mut2: #707070; }
+html[data-studio="pozzo"] { --t-mut2: #5f7075; }
+
+/* Il pallino rosso con il numero: lo stesso rosso, un po' più scuro, così il numero bianco si legge (4,5 a 1). */
+.n { background: #b94c3c; }

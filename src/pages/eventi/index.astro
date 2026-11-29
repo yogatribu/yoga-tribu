@@ -7,6 +7,7 @@ import Container from '../../components/ui/Container.astro';
 import Tag from '../../components/ui/Tag.astro';
 import Heading from '../../components/ui/Heading.astro';
 import Divider from '../../components/ui/Divider.astro';
+import EventiDallApp from '../../components/interactive/EventiDallApp.astro';
 import { getCollection } from 'astro:content';
 
 const ritiri = await getCollection('ritiri');
@@ -110,6 +111,9 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
       </p>
     </div>
   </div>
+
+  <!-- Eventi pubblicati nell'app (appaiono da soli, vedi EventiDallApp) -->
+  <EventiDallApp studio="tribu" contatto="https://wa.me/393287675966?text=" background="alt" nascosti={[...ritiri, ...workshops, ...seminari, ...incontri].map((x) => x.slug)} />
 
   <!-- Ritiri -->
   {ritiriConStato.length > 0 && (

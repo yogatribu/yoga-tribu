@@ -19,7 +19,7 @@ const LUNGHE_TRIBU = [
   { g: 2, ora: '13:00', stile: 'iyengar', tipo: 'Avanzato · Flessibilità', ins: 'Glenda' },
   { g: 2, ora: '17:30', stile: 'ashtanga', tipo: 'Mysore', ins: 'Victor' },
   { g: 2, ora: '19:00', stile: 'ashtanga', tipo: 'Guidata', ins: 'Victor' },
-  { g: 3, ora: '7:30', stile: 'flow', tipo: 'Vinyasa', ins: 'Giulia' },
+  { g: 3, ora: '7:15', stile: 'flow', tipo: 'Vinyasa', ins: 'Giulia' },
   { g: 3, ora: '8:45', stile: 'iyengar', tipo: 'Forza', ins: 'Glenda' },
   { g: 3, ora: '17:45', stile: 'iyengar', tipo: 'Forza', ins: 'Glenda' },
   { g: 3, ora: '19:15', stile: 'iyengar', tipo: 'Forza', ins: 'Glenda' },
@@ -29,12 +29,11 @@ const LUNGHE_TRIBU = [
   { g: 4, ora: '17:30', stile: 'ashtanga', tipo: 'Mysore', ins: 'Victor' },
   { g: 4, ora: '19:00', stile: 'ashtanga', tipo: 'Guidata', ins: 'Victor' },
   { g: 5, ora: '7:00', stile: 'ashtanga', tipo: 'Mysore', ins: 'Victor' },
-  { g: 5, ora: '17:00', stile: 'teen', tipo: 'Teen Yoga', ins: 'Asia' },
+  { g: 5, ora: '17:00', stile: 'yogascience', tipo: 'in English', ins: 'Lila' },
   { g: 6, ora: '8:30', stile: 'ashtanga', tipo: 'Mysore', ins: 'Victor' },
-  { g: 6, ora: '10:30', stile: 'flow', tipo: 'Vinyasa', ins: 'Giulia' },
+  { g: 6, ora: '10:00', stile: 'flow', tipo: 'Vinyasa', ins: 'Giulia' },
   { g: 6, ora: '17:00', stile: 'kundalini', tipo: 'Meditazione e Respiro', ins: 'Giorgia' },
   { g: 0, ora: '9:00', stile: 'workshop', tipo: 'Approfondimenti', ins: 'Glenda e Mattia' },
-  { g: 0, ora: '17:30', stile: 'flow', tipo: 'Vinyasa', ins: 'Giulia' },
 ];
 
 // Orari del Pozzo: src/config/orari.ts del progetto pozzo-eternita (lun-gio, lezioni di 75 minuti, insegna Mattia).
@@ -68,7 +67,7 @@ export const STUDI = {
     admins: ['Glenda', 'Andrea'],
     ruoloDefault: 'Glenda',
     ruoloDefaultLabel: 'Amministrazione',
-    foto: { Glenda: '/images/insegnanti/glenda.webp', Mattia: '/images/insegnanti/mattia.webp', Victor: '/images/insegnanti/victor.webp', Sara: '/images/insegnanti/sara.webp', Giorgia: '/images/insegnanti/giorgia.webp' },
+    foto: { Glenda: '/images/insegnanti/glenda.webp', Mattia: '/images/insegnanti/mattia.webp', Victor: '/images/insegnanti/victor.webp', Sara: '/images/insegnanti/sara.webp', Giorgia: '/images/insegnanti/giorgia.webp', Lila: '/images/insegnanti/lila.webp' },
     // Tinte usate dal CSS (variabili) e da JS (grafici, colori delle card)
     tema: {
       p: '#9c9a66', pRgb: '156,154,102', pd: '#7c7a4d', pdd: '#6a683b', bgRgb: '249,245,240', inkRgb: '42,42,42', earthRgb: '122,107,95',
@@ -78,10 +77,10 @@ export const STUDI = {
       acc: '#bf9d70', acc2: '#d4b5a0', acc3: '#b8a68e', earth: '#7a6b5f',
       dark: '#2f2c27', serif: "'New York', serif", sans: 'Inter, sans-serif',
     },
-    colori: { iyengar: '#9c9a66', ashtanga: '#7a6b5f', flow: '#b8a68e', teen: '#d4b5a0', workshop: '#bf9d70', kundalini: '#8c7ba0' },
-    stili: { iyengar: 'Iyengar', ashtanga: 'Ashtanga', flow: 'Vinyasa', teen: 'Teen Yoga', workshop: 'Approfondimenti', kundalini: 'Kundalini' },
+    colori: { iyengar: '#9c9a66', ashtanga: '#7a6b5f', flow: '#b8a68e', workshop: '#bf9d70', kundalini: '#8c7ba0', yogascience: '#7f9a8e' },
+    stili: { iyengar: 'Iyengar', ashtanga: 'Ashtanga', flow: 'Vinyasa', workshop: 'Approfondimenti', kundalini: 'Kundalini', yogascience: 'Yoga Science' },
     stiliPrivate: ['iyengar', 'ashtanga'],
-    stiliEvento: ['iyengar', 'ashtanga', 'flow', 'kundalini', 'teen'],
+    stiliEvento: ['iyengar', 'ashtanga', 'flow', 'kundalini'],
     stiliSeed: ['iyengar', 'iyengar', 'iyengar', 'iyengar', 'iyengar', 'iyengar', 'ashtanga', 'ashtanga', 'ashtanga', 'workshop'],
     lezioni: LUNGHE_TRIBU,
     pacchetti: [
@@ -120,8 +119,8 @@ export const STUDI = {
       'Guidata': "Si segue la prima serie di Ashtanga sotto la guida dell'insegnante, con il respiro contato in sanscrito.",
       'Respiro & Movimento': "La porta d'ingresso all'Ashtanga: colleghi un movimento a un respiro, senza la pressione di seguire la sequenza.",
       'Vinyasa': "Pratica fresca, sempre diversa. Movimento e respiro, un'ora in cui smetti di pensare.",
-      'Teen Yoga': 'Pratica pensata per ragazze e ragazzi, in un ambiente sereno e senza competizione.',
       'Meditazione e Respiro': "Un'ora di meditazione e lavoro sul respiro.",
+      'in English': 'Corpo, respiro e consapevolezza interiore, con istruzioni semplici in inglese. Per tutti.',
       'Approfondimenti': 'Workshop di approfondimento con Glenda e Mattia. Si paga a parte: 30€ per chi ha l\'app.',
     },
     faq: [

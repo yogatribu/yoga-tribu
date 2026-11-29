@@ -1,0 +1,122 @@
+/* Aspetto su computer della vista studio (da 761 px in su). Il telefono non cambia: sta in telefono.css.
+   Si ispira alle linee guida Apple (Sidebars, Layout, Materials, Typography, Motion):
+   barra laterale a sinistra con voci raggruppate e icone, materiale traslucido solo per la navigazione, contenuto in una colonna leggibile,
+   schede più leggere, movimenti morbidi che partono da dove si trova l'elemento. I colori di marca sono quelli di sempre. */
+/* Il contenuto sta dentro .pagina (per il movimento tra le sezioni): la regola delle schede vicine vale anche lì. */
+.studio-in > .pagina > .card + .card { margin-top: 14px; }
+/* La frase sopra l'elenco delle lezioni di oggi ("La prossima…", "Per oggi hai finito.") non resta attaccata alla prima card: almeno 14px. */
+.ag > .ag-next, .ag > .muted.small { margin: 0 0 14px; }
+
+/* Logo e titoli dei gruppi servono solo alla barra laterale (computer). */
+.snav-testa, .snav-g, .snav-maniglia { display: none; }
+
+@media (min-width: 761px) {
+  .demo { --lat: 248px; --marg: var(--lat); }
+  .demo[data-lat="chiusa"] { --lat: 80px; }
+
+  /* La testata con il logo passa dentro la barra laterale. */
+  .top { display: none; }
+  .studio { margin-left: var(--marg); transition: margin-left .32s cubic-bezier(.3, 1.1, .4, 1); }
+  .studio-in { max-width: 1080px; padding: 48px 44px 96px; }
+  .sbar { height: 0; margin: 0; flex: 0 0 0; }
+
+  /* ---- Barra laterale ---- */
+  .snav {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 30; width: var(--lat); max-width: none; transition: width .32s cubic-bezier(.3, 1.1, .4, 1), box-shadow .3s ease;
+    display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 22px 12px 28px; border-radius: 0; overflow-x: hidden; overflow-y: auto;
+    background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+    border-right: 1px solid rgba(var(--t-ink-rgb), .07); box-shadow: none;
+  }
+  .snav > button, .snav > .snav-g { order: var(--ord, 0); }
+  /* Bordo da trascinare per allargare o stringere la barra (doppio clic: la apre o la chiude) */
+  .snav-maniglia { display: block; position: absolute; top: 0; bottom: 0; right: 0; width: 9px; z-index: 3; cursor: col-resize; touch-action: none; }
+  .snav-maniglia::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: rgba(var(--t-p-rgb), 0); transition: background-color .2s ease; }
+  .snav-maniglia:hover::after, .snav-maniglia:focus-visible::after, .demo.trascina .snav-maniglia::after { background: rgba(var(--t-p-rgb), .55); }
+  .snav-maniglia:focus-visible { outline: none; }
+  .demo.trascina { cursor: col-resize; user-select: none; }
+  .demo.trascina .snav, .demo.trascina .studio { transition: none !important; }
+
+  /* Testata: logo completo (icona e scritta) e pulsante per aprire o chiudere la barra */
+  .snav-testa { position: relative; order: -1; display: flex; flex-direction: column; align-items: center; padding: 6px 10px 18px; }
+  .snav-logo-p { display: block; height: 92px; width: auto; max-width: 100%; }
+  .snav-logo-i { display: none; height: 36px; width: auto; }
+  .snav .snav-toggle {
+    position: absolute; top: 2px; right: 2px; z-index: 2; width: 30px; min-height: 30px; padding: 0; justify-content: center; border-radius: 8px; color: var(--t-mut);
+  }
+  .snav .snav-toggle svg { width: 18px; height: 18px; }
+  .snav .snav-toggle:hover { color: var(--t-ink); background: rgba(var(--t-ink-rgb), .07); }
+
+  .snav-g { display: block; margin: 0; padding: 16px 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--t-mut2); }
+
+  .snav button {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 36px; padding: 7px 12px; border-radius: 10px;
+    font-size: 14px; font-weight: 500; letter-spacing: .005em; text-align: left; color: var(--t-mut); background: transparent; box-shadow: none;
+    transition: background-color .18s ease, color .18s ease, transform .12s ease;
+  }
+  .snav button:hover { background: rgba(var(--t-ink-rgb), .05); color: var(--t-ink); }
+  .snav button:active { transform: scale(.985); }
+  .snav button.on { background: transparent; color: var(--t-pdd); font-weight: 600; box-shadow: none; }
+  .snav button.on:hover { background: transparent; }
+  .snav svg { display: block; flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .snav .l-f { display: block; }
+  .snav .l-s { display: none; }
+  .snav button.desk { display: flex !important; }
+  /* indicatore della voce attiva: scende e sale con una molla morbida */
+  .snav .tp {
+    display: block; position: absolute; left: 12px; width: calc(var(--lat) - 24px); top: 0; height: 36px; z-index: 0; border-radius: 10px;
+    background: rgba(var(--t-p-rgb), .16); pointer-events: none;
+    transition: top .42s cubic-bezier(.3, 1.25, .4, 1), height .3s ease;
+  }
+  .bfade { display: none; }
+
+  /* ---- Contenuto ---- */
+  .studio h1 { font-size: clamp(34px, 3.6vw, 48px); letter-spacing: -.02em; line-height: 1.04; margin-bottom: 28px; }
+  .studio .eyebrow { letter-spacing: .12em; }
+  .studio-date { font-size: 15px; }
+  /* "backwards" e non "both": con "both" la pagina resta con una trasformazione attiva anche a fine animazione e le finestre
+     (position: fixed) si misurano su di lei invece che sullo schermo: al centro della pagina e con lo sfondo scuro che copre solo la pagina. */
+  .pagina { animation: entra .28s cubic-bezier(.25, .8, .3, 1) backwards; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Schede più leggere: bordo sottile, ombra morbida, angoli ampi. */
+  .studio .card, .studio .bform, .studio .group, .studio .req, .studio .pl-evd {
+    border-color: rgba(var(--t-ink-rgb), .06); box-shadow: 0 1px 2px rgba(var(--t-ink-rgb), .03), 0 10px 28px -16px rgba(var(--t-ink-rgb), .12);
+  }
+  .studio .card { border-radius: 22px; }
+  .studio .tile { border-color: rgba(var(--t-ink-rgb), .06); box-shadow: 0 1px 2px rgba(var(--t-ink-rgb), .03), 0 10px 28px -18px rgba(var(--t-ink-rgb), .12); }
+  .studio .btn { transition: transform .14s ease, box-shadow .2s ease, background-color .2s ease, opacity .2s ease; }
+  .studio .btn:hover { transform: translateY(-1px); }
+  .studio .btn:active { transform: scale(.98); }
+  .studio .chip { transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease; }
+  .studio .chip:active { transform: scale(.97); }
+  .studio .tile-b, .studio .kpi, .studio .hb-b, .studio .att-b, .studio .ag-r, .studio .mrow { transition: background-color .18s ease, box-shadow .2s ease, transform .14s ease; }
+  .studio .tile-b:active, .studio .ag-r:active { transform: scale(.992); }
+}
+
+/* Barra chiusa: solo le icone, come in macOS quando si nasconde il testo. Si apre con il pulsante in alto. */
+@media (min-width: 761px) {
+  .demo[data-lat="chiusa"] .snav { padding: 14px 10px 24px; align-items: center; }
+  .demo[data-lat="chiusa"] .snav-testa { padding: 6px 0 14px; gap: 10px; }
+  /* anche da chiusa si vede il logo completo (icona e scritta), più piccolo */
+  .demo[data-lat="chiusa"] .snav-logo-p { display: block; width: 58px; height: auto; }
+  .demo[data-lat="chiusa"] .snav-logo-i { display: none; }
+  .demo[data-lat="chiusa"] .snav .snav-toggle { position: static; }
+  .demo[data-lat="chiusa"] .snav-g { display: none; }
+  .demo[data-lat="chiusa"] .snav button { justify-content: center; padding: 9px 0; }
+  .demo[data-lat="chiusa"] .snav .l-f { display: none; }
+  .demo[data-lat="chiusa"] .snav .tp { left: 10px; width: calc(var(--lat) - 20px); }
+}
+@media (min-width: 761px) and (max-width: 1060px) { .studio-in { padding: 40px 28px 80px; } }
+
+@media (min-width: 761px) and (prefers-reduced-transparency: reduce) {
+  .snav { background: var(--t-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .pagina { animation: none; }
+  .snav .tp { transition: none; }
+  .studio .btn:hover { transform: none; }
+}
+@media (min-width: 761px) and (prefers-contrast: more) {
+  .snav { border-right-color: rgba(var(--t-ink-rgb), .35); }
+  .snav button { color: var(--t-ink); }
+}

@@ -44,6 +44,7 @@ Priorità media:
 11. **Eventi condivisi**: oggi quelli base vengono dal file; solo quelli aggiunti dall'app si possono cambiare.
 12. **Telefoni e indirizzi dei volantini** (oggi costanti nel generatore).
 13. **Planner editoriale**: schemi dei nove tipi di evento, pesi di priorità, limiti (1 post e 6 storie al giorno), orari consigliati, rubriche fisse. Oggi nel codice (`PL_TIPI`, `PL_ORA`). Vedi `planner-editoriale.md`.
+14. **Assistente**: limiti di bozze al giorno (5 per persona, 10 per studio: oggi in `studio_settings`, chiave `assistente_limiti`, dal SQL Editor), soglia "pochi dati" (20 prenotazioni) e pesi di "Cosa promuovere" (in `src/domain/assistente-report.ts`), istruzioni e tono delle bozze e modello di Mistral (in `supabase/functions/bozza/index.ts`). Da portare nelle Impostazioni, solo responsabili. Vedi `app/docs/assistente.md`.
 
 ## Regola: le cose che si fanno di rado stanno solo sul computer
 
@@ -52,3 +53,7 @@ La pagina Impostazioni e tutto ciò che si cambia raramente (insegnanti, prezzi,
 ## Come si costruisce
 
 Una pagina "Impostazioni" nella vista studio, con sezioni: Insegnanti, Pacchetti e prezzi, Orari, Stili, Dati dello studio, Regole, Testi, Elenchi. Ogni modifica chiede una seconda conferma se è importante, è registrata (chi, quando, cosa) e, quando tocca persone già prenotate, le avvisa. Nel database ognuna diventa una tabella per studio. I permessi si controllano nel database, non solo nella schermata.
+
+## Percorsi di Sara
+
+Da app, per Sara e per i responsabili: pubblicare un nuovo percorso (passo, primo incontro, numero di incontri, posti), chiudere o riaprire le iscrizioni, vedere persone e lista. Sono impostazioni rare: il modulo "Nuovo percorso" si vede solo da computer. Da portare nelle Impostazioni: elenco dei passi e quale segue quale (oggi in `PASSI`), testi dei messaggi (`PC_FRASE`), numero di posti predefinito.

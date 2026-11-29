@@ -1,6 +1,54 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "yoga-tribu-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 4321 }
+    {
+      "name": "yoga-tribu-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "pozzo-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/andrea/pozzo-eternita",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4326"
+      ],
+      "port": 4326
+    },
+    {
+      "name": "app-vera",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "dev"
+      ],
+      "port": 4324
+    },
+    {
+      "name": "app-vera-pubblicata",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "app",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4325",
+        "--strictPort"
+      ],
+      "port": 4325
+    }
   ]
 }

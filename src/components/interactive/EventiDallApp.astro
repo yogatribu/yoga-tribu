@@ -1,0 +1,115 @@
+---
+// Gli eventi pubblicati nell'app dello studio (workshop, seminari, incontri, ritiri) compaiono qui, senza toccare il sito.
+// Li legge la funzione eventi_del_sito di Supabase (sola lettura, nessun dato personale): vedi app/supabase/migrations/0018 e 0019.
+// Un evento creato nell'altro studio compare solo se è stato pubblicato anche qui. Gli eventi passati spariscono da soli.
+// Se un evento ha la sua pagina (testi, programma, foto) la card porta lì; altrimenti ha un solo pulsante per scrivere su WhatsApp.
+// `nascosti` sono gli indirizzi degli eventi che il sito ha già come pagine proprie: non si ripetono.
+// Indirizzo e chiave pubblica del progetto vengono da PUBLIC_SUPABASE_URL e PUBLIC_SUPABASE_ANON_KEY (vedi .env.example).
+// Senza quelle variabili, o se non ci sono eventi, la sezione resta nascosta e la pagina è quella di sempre.
+// Lo stesso componente è nel sito del Pozzo (cambia solo ciò che gli passa la pagina).
+import Section from '../ui/Section.astro';
+import Container from '../ui/Container.astro';
+import Tag from '../ui/Tag.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  studio: 'tribu' | 'pozzo';
+  /** Inizio del link WhatsApp (o del modulo contatti) a cui si aggiunge il messaggio già scritto. */
+  contatto: string;
+  background?: 'default' | 'alt';
+  nascosti?: string[];
+}
+
+const { studio, contatto, background = 'default', nascosti = [] } = Astro.props;
+const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const chiave = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
+const attivo = Boolean(url && chiave);
+---
+
+{attivo && (
+  <div id="eventi-app" class="hidden" data-url={url} data-chiave={chiave} data-studio={studio} data-contatto={contatto} data-nascosti={nascosti.join(',')}>
+    <Section background={background} id="in-programma" reveal={false}>
+      <Container>
+        <Tag class="mb-5">Prossimi eventi</Tag>
+        <Heading level={2} class="mb-12">In programma.</Heading>
+        <div id="eventi-app-lista" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </Container>
+    </Section>
+  </div>
+)}
+
+<script>
+  import { chiama, el, luogoBreve, prezzoTesto, quando, stato, STUDIO, TIPO, urlFoto, type EventoSito } from '../../lib/eventi-app';
+
+  const box = document.getElementById('eventi-app');
+  const lista = document.getElementById('eventi-app-lista');
+
+  function dato(etichetta: string, valore: string): HTMLElement {
+    const d = el('div', '');
+    d.append(el('p', 'text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mb-1', etichetta), el('p', 'text-text-main', valore));
+    return d;
+  }
+
+  function carta(e: EventoSito, studio: string, contatto: string, urlProgetto: string): HTMLElement {
+    const st = stato(e);
+    const c = el('div', 'bg-background-alt border border-border rounded-[22px] overflow-hidden flex flex-col');
+    const srcFoto = e.foto ? urlFoto(e.foto, urlProgetto) : null;
+    if (srcFoto) {
+      const img = el('img', 'w-full h-[200px] object-cover') as HTMLImageElement;
+      img.src = srcFoto;
+      img.alt = e.foto_alt ?? e.titolo;
+      img.loading = 'lazy';
+      c.append(img);
+    }
+    const corpo = el('div', 'p-6 flex flex-col flex-1');
+    const testa = el('div', 'flex items-start justify-between gap-3 mb-3');
+    testa.append(el('span', 'text-[11px] font-semibold uppercase tracking-[0.1em] text-primary', TIPO[e.tipo] ?? 'Evento'));
+    if (st?.esaurito) testa.append(el('span', 'text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-[#2a2a2a] px-3 py-1 rounded-full whitespace-nowrap', st.testo));
+    else if (st) testa.append(el('span', 'text-[11px] font-semibold uppercase tracking-[0.1em] text-white bg-[#c95a4a] px-3 py-1 rounded-full whitespace-nowrap', st.testo));
+    corpo.append(testa, el('h3', 'font-serif text-[22px] text-text-main leading-tight mb-3', e.titolo));
+    if (e.studio !== studio) corpo.append(el('p', 'text-text-secondary text-sm mb-3', `Organizzato da ${STUDIO[e.studio] ?? 'un altro studio'}`));
+    if (e.descrizione) corpo.append(el('p', 'text-text-secondary text-sm leading-relaxed mb-6', e.descrizione));
+
+    const dati = el('div', 'grid grid-cols-2 gap-3 text-sm mb-6');
+    dati.append(dato('Data', quando(e)));
+    const orario = e.orario ?? (e.ora ? `ore ${e.ora}` : null);
+    if (orario) dati.append(dato('Orario', orario));
+    dati.append(dato('Luogo', luogoBreve(e.luogo)));
+    const prezzo = prezzoTesto(e);
+    if (prezzo) dati.append(dato('Quota', prezzo));
+    if (e.insegnanti.length) dati.append(dato('Con', e.insegnanti.join(' · ')));
+    corpo.append(dati);
+
+    const piede = el('div', 'mt-auto pt-2');
+    const a = el('a', 'inline-flex items-center justify-center bg-primary text-white font-semibold text-sm rounded-full px-7 py-3.5') as HTMLAnchorElement;
+    if (e.slug && e.con_pagina) {
+      a.textContent = 'Scopri di più';
+      a.href = `/eventi/dettaglio?s=${encodeURIComponent(e.slug)}`;
+    } else {
+      const completo = st?.esaurito === true;
+      const messaggio = `Ciao! Vorrei ${completo ? 'sapere se si libera un posto per' : 'iscrivermi a'} "${e.titolo}" (${quando(e)}).`;
+      a.textContent = completo ? "Chiedi della lista d'attesa" : 'Scrivici per iscriverti';
+      a.href = `${contatto}${encodeURIComponent(messaggio)}`;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    piede.append(a);
+    corpo.append(piede);
+    c.append(corpo);
+    return c;
+  }
+
+  async function carica() {
+    if (!box || !lista) return;
+    const studio = box.dataset.studio ?? '';
+    const nascosti = (box.dataset.nascosti ?? '').split(',').filter(Boolean);
+    const eventi = await chiama<EventoSito[]>({ url: box.dataset.url ?? '', chiave: box.dataset.chiave ?? '' }, 'eventi_del_sito', { p_studio: studio });
+    if (!Array.isArray(eventi)) return;
+    const visibili = eventi.filter((e) => !(e.slug && nascosti.includes(e.slug)));
+    if (visibili.length === 0) return;
+    for (const e of visibili) lista.append(carta(e, studio, box.dataset.contatto ?? '', box.dataset.url ?? ''));
+    box.classList.remove('hidden');
+  }
+
+  void carica();
+</script>

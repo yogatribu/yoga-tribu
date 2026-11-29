@@ -6,13 +6,17 @@ Questo file è il punto di ingresso per qualsiasi agente (Claude Code, Codex, An
 
 Il sito in produzione è in `src/`, build spec completa in [`YOGA_TRIBU_BUILD_SPEC.md`](YOGA_TRIBU_BUILD_SPEC.md) (palette, tipografia, componenti, pagine, SEO). Deploy su Vercel, dominio `yogatribu.it`.
 
+## App (prenotazioni, crediti, CRM)
+
+L'app vera è in `app/` (progetto separato, React + Vite + Supabase), non ancora in produzione. **Prima di lavorarci, leggere la skill `app-fatta-bene`** (`.claude/skills/app-fatta-bene/SKILL.md`) e `docs/decisioni-app.md`. Il prototipo cliccabile `src/pages/app-demo.astro` (dati finti, nel sito Astro) è solo la specifica visiva, non va confuso con il codice vero in `app/`.
+
 ## Volantini e materiali stampa/social (fuori dal sito)
 
-La cartella `volantini/` (esclusa dal sito, in `.gitignore`) contiene tutti i materiali grafici: post social, storie, caroselli, messaggi WhatsApp, e avvisi da stampare per lo studio.
+La cartella `contenuti/` (esclusa dal sito, in `.gitignore`) contiene tutti i materiali grafici: post social, storie, caroselli, messaggi WhatsApp, e avvisi da stampare per lo studio.
 
-**Per un volantino nuovo di un tipo già coperto (approfondimento, lezione speciale, conferenza, incontro, seminario, ritiro, Salute Femminile, corso, avviso A4) non scrivere HTML né script: leggere [`volantini/template/GUIDA.md`](volantini/template/GUIDA.md), copiare il template HTML giusto da `volantini/template/`, sostituire solo i segni `{{COSÌ}}` con i dati e generare il PNG con Chrome.** Gli script Python in `sorgenti/` servono solo per i casi non coperti dai template (la guida spiega quando). Andrea può anche fare gli stessi volantini senza agenti con il programma in `volantini/programma/` (doppio clic su `Avvia.command`, vedi `LEGGIMI.md`): usa gli stessi template, quindi se cambi un template cambia anche il programma.
+**Per un volantino nuovo di un tipo già coperto (approfondimento, lezione speciale, conferenza, incontro, seminario, ritiro, Salute Femminile, corso, avviso A4) non scrivere HTML né script: leggere [`contenuti/template/GUIDA.md`](contenuti/template/GUIDA.md), copiare il template HTML giusto da `contenuti/template/`, sostituire solo i segni `{{COSÌ}}` con i dati e generare il PNG con Chrome.** Gli script Python in `sorgenti/` servono solo per i casi non coperti dai template (la guida spiega quando). Andrea può anche fare gli stessi volantini senza agenti con il programma in `contenuti/programma/` (doppio clic su `Avvia.command`, vedi `LEGGIMI.md`): usa gli stessi template, quindi se cambi un template cambia anche il programma.
 
-**Prima di creare o modificare qualsiasi file in `volantini/_sorgenti/`, leggere [`volantini/DESIGN-SYSTEM.md`](volantini/DESIGN-SYSTEM.md).** È il riferimento autoritativo per font, colori, dimensioni e struttura, vale per qualsiasi agente, non solo per chi ha lavorato alle sessioni precedenti. Se un file esistente diverge da quel documento, è un bug da correggere, non un'eccezione da seguire.
+**Prima di creare o modificare qualsiasi file in `contenuti/sorgenti/`, leggere [`contenuti/DESIGN-SYSTEM.md`](contenuti/DESIGN-SYSTEM.md).** È il riferimento autoritativo per font, colori, dimensioni e struttura, vale per qualsiasi agente, non solo per chi ha lavorato alle sessioni precedenti. Se un file esistente diverge da quel documento, è un bug da correggere, non un'eccezione da seguire.
 
 Il documento è diviso in due famiglie con regole diverse:
 - **Sezioni 1–10**: materiali social (sfondo fotografico scuro, formati Instagram/Facebook/WhatsApp).

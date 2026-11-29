@@ -1,19 +1,19 @@
 ---
-title: "Ritiro in Marocco"
+title: "Ritiro Iyengar a Marrakech"
 date_inizio: "2027-05-29"
 date_fine: "2027-06-03"
-location: "Bab Zouina, Marrakesh (Marocco)"
+location: "Bab Zouina, Marrakech (Marocco)"
 posti_totali: 20
 posti_disponibili: 20
 prezzo: 350
 insegnanti: ["Glenda", "Mattia"]
 foto_hero: "/images/marocco/hero_marocco.webp"
 foto_hero_alt: "Atlante, Valle dell'Ourika · Marrakech"
-descrizione_breve: "Un centro Iyengar immerso nel verde a mezz'ora da Marrakesh. Pratiche mattutine, pomeriggi liberi per esplorare il Marocco."
-wa_testo: "Ciao! Sono interessato al ritiro in Marocco (29 maggio-3 giugno 2027). Vorrei avere più informazioni."
+descrizione_breve: "Un centro Iyengar immerso nel verde a mezz'ora da Marrakech. Pratiche mattutine, pomeriggi liberi per esplorare il Marocco."
+wa_testo: "Ciao! Sono interessato al ritiro Iyengar a Marrakech (29 maggio-3 giugno 2027). Vorrei avere più informazioni."
 descrizione:
-  - "Bab Zouina è un centro interamente dedicato all'Iyengar Yoga, a circa 30 minuti da Marrakesh. Due sale pratica completamente attrezzate, giardini, piscina, hammam, cucina vegetariana e vegana di qualità."
-  - "Sei giorni di pratica con Glenda e Mattia. Le mattinate sono dedicate alla pratica. I pomeriggi sono liberi tra Marrakesh, il deserto e l'hammam. Tutto a portata di mano, tutto prenotabile tramite Bab Zouina. Aperto a tutti i livelli."
+  - "Bab Zouina è un centro interamente dedicato all'Iyengar Yoga, a circa 30 minuti da Marrakech. Due sale pratica completamente attrezzate, giardini, piscina, hammam, cucina vegetariana e vegana di qualità."
+  - "Sei giorni di pratica con Glenda e Mattia. Le mattinate sono dedicate alla pratica. I pomeriggi sono liberi tra Marrakech, il deserto e l'hammam. Tutto a portata di mano, tutto prenotabile tramite Bab Zouina. Aperto a tutti i livelli."
 foto_principale: "/images/marocco/casa_marocco.webp"
 programma:
   - giorno: "Sabato 29 maggio"
@@ -53,8 +53,8 @@ escluso:
 foto_post_programma:
   - "/images/marocco/bolster.webp"
   - "/images/marocco/poszione_marocco.webp"
-struttura_titolo: "Bab Zouina, centro Iyengar a Marrakesh"
-struttura_testo: "Bab Zouina si trova a circa 30 minuti da Marrakesh, immerso nel verde. Il centro offre due sale pratica completamente attrezzate per l'Iyengar Yoga, giardini, piscina, hammam e cucina vegetariana e vegana. Per prenotare l'alloggio: marhaba@babzouina.com. Camere singole e condivise disponibili, prezzi comprendono vitto completo. Il centro offre anche il trasferimento dall'aeroporto di Marrakesh."
+struttura_titolo: "Bab Zouina, centro Iyengar a Marrakech"
+struttura_testo: "Bab Zouina si trova a circa 30 minuti da Marrakech, immerso nel verde. Il centro offre due sale pratica completamente attrezzate per l'Iyengar Yoga, giardini, piscina, hammam e cucina vegetariana e vegana. Per prenotare l'alloggio: marhaba@babzouina.com. Camere singole e condivise disponibili, prezzi comprendono vitto completo. Il centro offre anche il trasferimento dall'aeroporto di Marrakech."
 struttura_link_url: "https://bab-zouina.com"
 struttura_link_label: "Scopri Bab Zouina"
 foto_post_struttura: "/images/marocco/cibo.webp"

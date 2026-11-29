@@ -34,7 +34,7 @@ Prima di toccare il codice di una funzione nuova, rispondi per iscritto a: chi l
 - Migrazione da Bookyway: elenco allievi, crediti residui e scadenze, storico, cosa succede ai pacchetti in corso, periodo in cui girano in parallelo, data di passaggio, comunicazione agli allievi.
 
 ### 2. Regole di business (le più importanti)
-Vedi `riferimenti/regole-di-business.md`. Se mancano: scadenza e congelamento dei pacchetti, no-show, lista d'attesa (promozione automatica? tempo per confermare?), disdetta tardiva, crediti regalo e omaggi, prova gratuita (una sola per persona), rimborsi, minorenni (Teen Yoga), famiglie, sospensione per infortunio, prezzi eventi e private, eventi condivisi tra i due studi.
+Vedi `riferimenti/regole-di-business.md`. Se mancano: scadenza e congelamento dei pacchetti, no-show, lista d'attesa (promozione automatica? tempo per confermare?), disdetta tardiva, crediti regalo e omaggi, prova gratuita (una sola per persona), rimborsi, minorenni, famiglie, sospensione per infortunio, prezzi eventi e private, eventi condivisi tra i due studi.
 
 ### 3. Soldi e fisco
 - Prima versione: si paga solo in studio (contanti o POS), l'app registra "da incassare" e "incassato". Nessun pagamento online. Se un giorno si aggiunge, con Stripe (l'app non vede mai i dati della carta).

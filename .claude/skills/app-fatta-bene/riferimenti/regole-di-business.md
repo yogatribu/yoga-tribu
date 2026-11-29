@@ -9,7 +9,7 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 | Area | Regola |
 |---|---|
 | Studi | Un'app e un database per Yoga Tribù (Cassola) e Pozzo dell'Eternità (Colico). Dati, orari, pacchetti e allievi separati per studio. Nessun allievo frequenta entrambi. |
-| Eventi condivisi | Approfondimenti, ritiri e seminari sono in comune, con un solo numero di posti. Ogni studio vede i nomi di tutti gli iscritti, anche dell'altro studio, con indicato di quale studio sono (decisione del titolare, ottobre 2026). |
+| Eventi condivisi | Approfondimenti, ritiri e seminari sono in comune, con un solo numero di posti. Ogni studio vede i nomi delle iscritte e degli iscritti delle proprie persone; dell'altro studio vede solo il numero dei posti presi, mai nomi né contatti (è così che lavora il database, scelta più prudente per la privacy). Corretto l'8 novembre 2026: prima questa riga diceva che si vedevano anche i nomi dell'altro studio (decisione di ottobre 2026) ma il database non l'ha mai fatto. Se il titolare vuole i nomi anche dell'altro studio, serve una modifica al database e una scelta scritta qui. |
 | Pagamenti | Nella prima versione si paga solo in studio, come oggi (contanti o POS). Nessun pagamento online, nessuna carta nell'app; eventualmente si aggiunge dopo. Dall'app si tocca "Conferma": crediti o posto sono subito attivi e il pagamento risulta "da incassare" in studio. Chi viene per la prima volta non parte dall'app: scrive su WhatsApp, prenota la prova e paga in studio. Nessuno è ancora iscritto all'app. |
 | Rimborsi | Proposta accettata ("non ha molto senso ma si può"): lezione annullata dallo studio = il credito torna. Pacchetto mai usato entro 14 giorni = rimborso gestito dallo studio. Pacchetto già iniziato = nessun rimborso in denaro. Senza pagamenti online il rimborso in denaro lo fa lo studio a mano. |
 | Responsabile e dati personali | Parte pratica: Andrea. Parte legale: ogni studio per i propri allievi. Richieste di accesso o cancellazione dei dati: l'app deve permetterle in automatico dal Profilo (da costruire), quindi di norma non c'è nulla da fare a mano. Con consulente privacy da verificare cosa si deve conservare per legge. |
@@ -17,10 +17,11 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 | Scadenza dei pacchetti | Come scritto nel sito: se c'è un problema serio (infortunio, salute) l'allievo scrive allo studio e ci si accorda. Nessuna estensione automatica. |
 | Ricevute e fatture | Se ne occupa lo studio, fuori dall'app. L'app non emette nulla. |
 | Incasso sugli eventi condivisi | Incassa lo studio che organizza l'evento. |
-| Minorenni | Il Teen Yoga non esiste più. Oggi c'è un solo minorenne, sopra i 14 anni. Nessun percorso speciale per ora. |
+| Minorenni | Oggi c'è un solo minorenne, sopra i 14 anni. Nessun percorso speciale per ora. |
 | Tesseramento, assicurazione, certificato | Non servono. |
 | Famiglie e coppie | Un account per persona, nessun pacchetto condiviso. |
 | Passaggio da Bookyway | Tutti scaricano l'app. Finché non l'hanno tutti si usa ancora Bookyway. Quando tutti ce l'hanno, la migrazione si fa in un weekend. Si importano allievi, crediti residui e scadenze (non lo storico). |
+| Ordine di lancio (novembre 2026) | Prima tutti gli insegnanti dei due studi (non uno solo): imparano l'app e iniziano a usare le funzioni di gestione (Interessati/CRM, Programma, Allievi). Solo dopo si apre agli allievi. Rafforza il pilota della sezione 11 della skill, con più insegnanti insieme da subito invece di uno solo. |
 | Disdetta di una privata confermata | L'allievo può disdire con una conferma in due passi, anche l'insegnante o l'amministrazione. L'altra parte viene avvisata e l'orario torna libero. Nessun credito in gioco (le private si pagano in studio). Resta aperta la regola per le disdette last minute delle private. |
 | Errori e rete | Senza rete: banner "Sei senza rete", si vedono le prenotazioni, non si può prenotare né disdire. Errore: "Qualcosa è andato storto", crediti e prenotazioni al sicuro, un solo pulsante Riprova, nessun WhatsApp. Caricamento: blocchi grigi che brillano piano e fanno intravedere la forma della pagina (titolo, due riquadri, due righe). Niente cerchio che respira né parole "Inspira" ed "Espira": provate e tolte il 1 novembre 2026. |
 | Emergenza (amministrazione) | Pagina con: elenco di oggi salvato sul telefono, restituzione dei crediti agli iscritti di una lezione (una volta per lezione, con conferma), avviso a chi è prenotato, telefono dello studio. Principio: la lezione si fa lo stesso, chi si presenta entra. |
@@ -50,7 +51,7 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 | Telefono e computer | Telefono: solo l'essenziale. Funzioni complesse (ciclo editoriale, contenuti, ricorrenze) solo su computer. Le statistiche ci sono anche sul telefono. |
 | Notifiche | Email sempre, push in aggiunta. Niente messaggi WhatsApp automatici. Se le notifiche sono spente, si spiega come attivarle (non si può aprire le impostazioni dall'app). |
 | Privacy allievi | Un allievo non vede chi altro ha prenotato una lezione, né nomi né cognomi. |
-| Contenuti social | Post, storie e caroselli si generano dai template di `volantini/template`, solo da computer, per Andrea, Glenda e Mattia. |
+| Contenuti social | Post, storie e caroselli si generano dai template di `contenuti/template`, solo da computer, per Andrea, Glenda e Mattia. |
 
 ## Proposte da confermare
 
@@ -66,10 +67,18 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 1. Come si avvisano gli allievi della migrazione da Bookyway (cosa si importa e il metodo sono decisi).
 2. Nessuna persona che sostituisce Andrea (deciso). Resta da decidere a quale email e carta intestare gli account dei servizi, e un accesso di emergenza.
 6. Regola per le disdette last minute delle lezioni private (oggi nessun limite).
-7. Contatti: confermare fasi, giorni del richiamo (2) e motivi di chiusura. Decidere se i contatti si importano da Bookyway o da WhatsApp, e cosa fare con la vecchia fascia "In prova" tra gli allievi e con "Prove da seguire" in Da contattare (oggi coesistono con Interessati).
 3. Tema del mese e ciclo delle stagioni al Pozzo: il titolare ci deve pensare.
 4. Colore della primavera (verde o giallo): rimandato.
 5. Licenza del font Optima del Pozzo: rimandato, da controllare prima del lancio.
+
+## Contatti: fasi, richiamo, importazione (deciso, novembre 2026)
+
+Confermate come proposto, per sbloccare la prima fetta dell'app (CRM Interessati):
+- **Fasi**: Interessato, Prova fissata, Prova fatta, Iscritto, Non prosegue.
+- **Richiamo**: 2 giorni dopo "prova fatta" e dopo ogni messaggio senza risposta; rimandabile a domani, 3 giorni o una settimana.
+- **Motivi di chiusura**: troppo lontano, prezzo, orari non adatti, non risponde, altro.
+- **Importazione**: i contatti non si importano da Bookyway (non li gestisce) né da WhatsApp in automatico (nessuna API collegata all'inizio). Si parte da zero nell'app; i contatti già aperti su WhatsApp li inserisce lo studio a mano nelle prime settimane, quando ha tempo, con l'importazione da elenco/csv già prevista.
+- **Vecchie fasce**: "In prova" tra gli allievi e "Prove da seguire" in Da contattare si chiudono e si spiegano agli insegnanti nella formazione: da ora in poi tutto passa da Interessati.
 
 ## CRM Interessati: promemoria, messaggi, importazione, campi su misura (ottobre 2026)
 
@@ -99,3 +108,29 @@ Aggiornato dal lavoro sul prototipo `src/pages/app-demo.astro`. I valori sono qu
 4. **Testi scritti dalle persone** non si mostrano mai come HTML. Nell'app vera lo garantisce il framework, più una CSP sul server.
 5. **Nota di salute:** arriva allo studio solo dopo il salvataggio con il consenso registrato.
 6. **Pagina del prototipo:** non si pubblica in produzione (`ABILITA_APP_DEMO=1` per un build di prova).
+
+## Percorsi di Sara (novembre 2026, prototipo, da confermare)
+
+Sara Zampierin, ostetrica, tiene a Yoga Tribù serie da 4 incontri, una volta ogni tanto. Sono eventi di tipo `percorso` con un passo: gravidanza, neonatale, post parto, per tutti. Date, orari e testi vengono dai volantini in `contenuti/sorgenti`.
+
+1. **Solo Yoga Tribù.** Il campo `solo: 'tribu'` li nasconde nell'app del Pozzo.
+2. **Posti: 15 per ora, da confermare con Sara.** Il prezzo non c'è sui volantini: ci si iscrive scrivendo a Sara (`suRichiesta: true`). Quando c'è un prezzo si toglie il flag e l'iscrizione passa dal pagamento normale.
+3. **Al completo** significa posti finiti oppure iscrizioni chiuse a mano da Sara o dai responsabili (`evCompleto`). Chi arriva dopo può mettersi in lista; Sara vede quante persone sono in lista.
+4. **La scala dei passi** è: gravidanza, poi neonatale e post parto, poi per tutti, poi le lezioni dello studio. Chi ha finito un passo vede nella Home "E adesso?" con i passi successivi; se non c'è un'edizione aperta può chiedere "Avvisami".
+5. **Sara ha la barra degli altri insegnanti più Percorsi.** Home è su misura per lei (richieste da confermare, persone a cui proporre il passo dopo), il resto è come per gli altri insegnanti: Allievi, Interessati, Programma, Da contattare. I responsabili vedono la stessa scheda Percorsi insieme al resto.
+6. **Il passo successivo si propone a mano.** Sara vede chi ha finito un percorso e un messaggio già scritto da modificare e copiare. Il messaggio parte solo se la persona ha accettato gli avvisi. Niente invii automatici finché non c'è l'API ufficiale di WhatsApp.
+7. **Cosa ti interessa lo sceglie la persona** (Profilo, Notifiche): pavimento pelvico, gravidanza e dopo il parto, massaggio neonatale. Le novità di Sara compaiono solo per i temi scelti. Mai spuntato in anticipo.
+8. **Regola ferma:** l'etichetta "Gravidanza" e le note di salute servono solo all'insegnante per adattare la lezione. Non guidano mai un messaggio promozionale, e non si sceglie nessuno per genere. "Per tutti" vale per tutti: si propone a chi ha scelto il tema.
+9. **Numero di Sara:** 347 109 8694, come sui volantini. È l'unica eccezione al numero dello studio e vale solo per i percorsi.
+10. **Da decidere:** costo dei percorsi, numero di posti per ogni passo, tempo per accettare un posto liberato dalla lista, e quali lezioni dello studio proporre dopo "per tutti".
+
+## Opzione aperta: messaggistica nell'app (novembre 2026, da decidere più avanti)
+
+Non è nel prototipo. Due livelli: avvisi dallo studio all'allievo (app, notifiche, email di ripiego) e chat a due vie. Costo mensile in più stimato quasi nullo (Resend gratuito fino a 3.000 email, messaggi in tempo reale già compresi in Supabase Pro); WhatsApp automatico costerebbe a messaggio e va approvato da Meta. Costi veri: tempo di costruzione, revisione della privacy (messaggi con Sara su gravidanza e salute) e orari di risposta. WhatsApp resta comunque per chi non ha l'app e per i contatti nuovi. Prezzi da riverificare prima di decidere.
+
+## Posti finiti: cosa vedono i responsabili e cosa vede chi si iscrive (novembre 2026)
+
+1. **Per i responsabili (Andrea, Glenda; al Pozzo anche Mattia).** In Home compare "Appena al completo" per ogni evento con i posti finiti o con iscrizioni chiuse a mano: percorsi, workshop, seminari, ritiri. Accanto a Home c'è un numero con quanti ancora non sono stati visti. "Ho visto" lo toglie dal numero, ma l'evento resta nell'elenco "Posti degli eventi" finché non riparte. Ogni riga dice quante persone sono in lista e, per Yoga Tribù, quanti contenuti del planner vanno tolti. Da ogni riga si possono chiudere o riaprire le iscrizioni.
+2. **Nell'app vera** lo stesso evento deve anche mandare un avviso al telefono e un'email ai responsabili nel momento in cui i posti finiscono.
+3. **Percorsi di Sara: richiesta e conferma.** Chi chiede di iscriversi è "In attesa di conferma": il posto è tenuto, ma l'app non dice "iscritto". Sara vede la richiesta in cima a Percorsi (e in Home) e la conferma dopo aver concordato il costo. Quando c'è un prezzo e il pagamento è dall'app, la conferma coincide con il pagamento.
+4. **La scheda di un percorso** mostra giorno e ora, i quattro incontri come date, il luogo, chi lo conduce (con la qualifica dei volantini) e se il posto è libero, tenuto o al completo.

@@ -12,7 +12,6 @@ module.exports = {
         iyengar: '#9c9a66',
         ashtanga: '#7a6b5f',
         flow: '#b8a68e',
-        teen: '#d4b5a0',
         'donna-gravidanza': '#c89797',
 
         'text-main': '#2a2a2a',

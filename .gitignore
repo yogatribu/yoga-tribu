@@ -22,5 +22,6 @@ node_modules/
 .claude/settings.local.json
 __pycache__/
 
-# materiali marketing (volantini/storie/caroselli) — non fanno parte del sito
-volantini/
+# materiali marketing (contenuti/storie/caroselli) — non fanno parte del sito
+contenuti/
+public/guide-video/

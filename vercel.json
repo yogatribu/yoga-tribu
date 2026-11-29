@@ -1,52 +1,111 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), payment=(), usb=()"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     }
   ],
   "redirects": [
     {
       "source": "/privacy-policy",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/privacy",
       "permanent": true
     },
     {
       "source": "/privacy-policy/",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/privacy",
       "permanent": true
     },
     {
       "source": "/cookie-policy",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/cookie",
       "permanent": true
     },
     {
       "source": "/cookie-policy/",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/cookie",
       "permanent": true
     },
     {
       "source": "/dati-generali",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/contatti",
       "permanent": true
     },
     {
       "source": "/dati-generali/",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/contatti",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "^(www\\.)?tribuyoga\\.it$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^(www\\.)?tribuyoga\\.it$"
+        }
+      ],
       "destination": "https://yogatribu.it/",
       "permanent": true
     }

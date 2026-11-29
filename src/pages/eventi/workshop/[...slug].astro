@@ -78,7 +78,7 @@ const eventSchema = {
 ---
 
 <BaseLayout
-  title={`${ws.title} · Yoga Tribù`}
+  title={ws.title.includes('Yoga Tribù') ? ws.title : `${ws.title} · Yoga Tribù`}
   description={ws.descrizione_breve}
   schemaJsonLd={eventSchema}
 >

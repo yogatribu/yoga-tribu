@@ -195,20 +195,40 @@ const eventSchema = {
             <div class="mt-12">
               <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Programma</p>
               <h2 class="font-serif text-h2-mobile md:text-h2 text-[#2a2a2a] mb-6" style="font-family:'New York',serif;">Giorno per giorno.</h2>
-              <div class="space-y-3">
-                {r.programma.map((giorno: { giorno: string; attivita: { ora: string; cosa: string }[] }) => (
-                  <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-3">{giorno.giorno}</p>
-                    <ul class="space-y-1.5">
-                      {giorno.attivita.map((a: { ora: string; cosa: string }) => (
-                        <li class="flex gap-3 text-sm">
-                          <span class="text-[#9c9a66] font-medium min-w-[56px] flex-shrink-0">{a.ora}</span>
-                          <span class="text-[#2a2a2a]">{a.cosa}</span>
-                        </li>
-                      ))}
-                    </ul>
+              <div data-programma-slider class="relative">
+                <div
+                  data-slider-track
+                  class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {r.programma.map((giorno: { giorno: string; attivita: { ora: string; cosa: string }[] }) => (
+                    <div data-slider-card class="snap-start shrink-0 w-[86%] sm:w-[calc(50%-0.5rem)] lg:w-[calc(40%-0.5rem)] bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">{giorno.giorno}</p>
+                      <ul class="space-y-2.5">
+                        {giorno.attivita.map((a: { ora: string; cosa: string }) => (
+                          <li class="flex gap-3 text-sm">
+                            <span class="text-[#9c9a66] font-medium w-[82px] flex-shrink-0">{a.ora}</span>
+                            <span class="text-[#2a2a2a]">{a.cosa}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <div data-slider-controls class="flex items-center justify-between mt-5">
+                  <div data-slider-dots class="flex gap-2">
+                    {r.programma.map((_: unknown, i: number) => (
+                      <button type="button" data-slider-dot={i} aria-label={`Vai al giorno ${i + 1}`} class="h-2 w-2 rounded-full bg-[#e8e4df] transition-all"></button>
+                    ))}
                   </div>
-                ))}
+                  <div class="flex gap-2">
+                    <button type="button" data-slider-prev aria-label="Giorno precedente" class="h-10 w-10 rounded-full border border-[#e8e4df] bg-white text-[#2a2a2a] flex items-center justify-center transition-opacity disabled:opacity-30">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                    </button>
+                    <button type="button" data-slider-next aria-label="Giorno successivo" class="h-10 w-10 rounded-full border border-[#e8e4df] bg-white text-[#2a2a2a] flex items-center justify-center transition-opacity disabled:opacity-30">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
               </div>
               <p class="text-sm text-[#9b9b9b] italic mt-4">
                 Gli orari potranno subire variazioni in base agli orari di arrivo dei partecipanti.
@@ -364,3 +384,48 @@ const eventSchema = {
     linkHref="/eventi"
   />
 </BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-programma-slider]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('[data-slider-track]');
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-slider-card]'));
+      const prev = root.querySelector<HTMLButtonElement>('[data-slider-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-slider-next]');
+      const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-slider-dot]'));
+      const controls = root.querySelector<HTMLElement>('[data-slider-controls]');
+      if (!track || !cards.length || !prev || !next) return;
+
+      const corrente = () => {
+        const x = track.scrollLeft + 1;
+        let idx = 0;
+        cards.forEach((c, i) => { if (c.offsetLeft - track.offsetLeft <= x) idx = i; });
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) idx = cards.length - 1;
+        return idx;
+      };
+      const aggiorna = () => {
+        const scorre = track.scrollWidth > track.clientWidth + 2;
+        controls?.classList.toggle('hidden', !scorre);
+        const idx = corrente();
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        dots.forEach((d, i) => {
+          d.classList.toggle('bg-[#9c9a66]', i === idx);
+          d.classList.toggle('w-6', i === idx);
+          d.classList.toggle('bg-[#e8e4df]', i !== idx);
+          d.classList.toggle('w-2', i !== idx);
+        });
+      };
+      const vai = (i: number) => {
+        const c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+        track.scrollTo({ left: c.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      };
+      prev.addEventListener('click', () => vai(corrente() - 1));
+      next.addEventListener('click', () => vai(corrente() + 1));
+      dots.forEach((d, i) => d.addEventListener('click', () => vai(i)));
+      track.addEventListener('scroll', () => requestAnimationFrame(aggiorna), { passive: true });
+      window.addEventListener('resize', aggiorna);
+      aggiorna();
+    });
+  });
+</script>

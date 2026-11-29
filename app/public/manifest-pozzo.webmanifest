@@ -1,0 +1,31 @@
+{
+  "id": "/?studio=pozzo",
+  "name": "Pozzo dell'Eternità · Studio",
+  "short_name": "Pozzo",
+  "description": "Gestione dello studio per gli insegnanti del Pozzo dell'Eternità.",
+  "lang": "it",
+  "start_url": "/?studio=pozzo",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef1f0",
+  "theme_color": "#eef1f0",
+  "icons": [
+    {
+      "src": "/icons/pozzo-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/pozzo-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/pozzo-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

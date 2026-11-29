@@ -9,7 +9,10 @@ import Container from '../components/ui/Container.astro';
 import Tag from '../components/ui/Tag.astro';
 import Heading from '../components/ui/Heading.astro';
 import Divider from '../components/ui/Divider.astro';
+import ContactForm from '../components/interactive/ContactForm.astro';
 
+// Il modulo di contatto compare solo se il sito ha il collegamento con l'app (variabili PUBLIC_SUPABASE_*): vedi .env.example.
+const conModulo = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 ---
 
 <BaseLayout
@@ -148,6 +151,20 @@ import Divider from '../components/ui/Divider.astro';
       </div>
     </Container>
   </Section>
+
+  <!-- Modulo di contatto: il messaggio arriva in Interessati, nell'app. Compare solo se il sito ha il collegamento (vedi ContactForm). -->
+  {conModulo && <Section background="default">
+    <Container size="narrow">
+      <div class="text-center mb-10">
+        <Tag class="mb-5">Scrivici da qui</Tag>
+        <Heading level={2} class="mb-4">Preferisci scrivere qui?</Heading>
+        <p class="text-text-secondary text-base leading-relaxed max-w-[480px] mx-auto">
+          Lasciaci il tuo nome e un recapito: ti rispondiamo noi. Se hai fretta, WhatsApp resta la via più veloce.
+        </p>
+      </div>
+      <ContactForm studio="tribu" nomeStudio="Yoga Tribù" whatsapp="https://wa.me/393287675966?text=Ciao%2C%20vorrei%20sapere%20di%20più%20su%20Yoga%20Tribù" />
+    </Container>
+  </Section>}
 
   <!-- Canali social -->
   <Section background="default" size="compact">

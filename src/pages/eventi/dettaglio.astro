@@ -1,0 +1,325 @@
+---
+// La pagina di un evento pubblicato nell'app dello studio: testi, programma, cosa è incluso, foto, ospite. Si apre da /eventi/dettaglio?s=indirizzo-dell-evento.
+// I dati arrivano dalla funzione evento_del_sito di Supabase (sola lettura, nessun dato personale) e la pagina si costruisce al momento,
+// quindi un evento pubblicato o corretto nell'app si vede subito, senza rifare il sito. È fuori dai motori di ricerca finché il sito non la prepara in anticipo.
+// Lo stesso file è nel sito del Pozzo (cambiano solo lo studio e il contatto).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const chiave = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
+const attivo = Boolean(url && chiave);
+const studio = 'tribu';
+const nomeStudio = 'Yoga Tribù';
+const contatto = 'https://wa.me/393287675966?text=';
+---
+
+<BaseLayout title={`Evento · ${nomeStudio}`} description="Un evento di Yoga Tribù." noindex>
+  <div id="evento-app" data-url={attivo ? url : ''} data-chiave={attivo ? chiave : ''} data-studio={studio} data-nome={nomeStudio} data-contatto={contatto}>
+    <div id="evento-contenuto">
+      <div class="bg-background pt-32 pb-24">
+        <div class="container-default">
+          <p class="text-text-secondary" id="evento-stato">Carico l'evento…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { chiama, el, euro, luogoBreve, prezzoTesto, quando, stato, STUDIO, TIPO, titoloPagina, urlFoto, linkSicuro, type EventoSito } from '../../lib/eventi-app';
+
+  const radice = document.getElementById('evento-app');
+  const contenuto = document.getElementById('evento-contenuto');
+
+  const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.1em] text-primary';
+  const BTN = 'inline-flex items-center justify-center bg-primary text-white font-semibold text-sm rounded-full px-7 py-3.5';
+
+  function sezione(alt: boolean, compatta = false): { s: HTMLElement; c: HTMLElement } {
+    const s = el('section', `${alt ? 'bg-background-alt' : 'bg-background'} ${compatta ? 'py-12 md:py-16' : 'py-16 md:py-24'}`);
+    const c = el('div', 'container-default');
+    s.append(c);
+    return { s, c };
+  }
+
+  const titolo = (t: string, extra = '') => el('h2', `font-serif text-h2-mobile md:text-h2 text-text-main leading-tight mb-6 ${extra}`, t);
+  const paragrafo = (t: string, extra = '') => el('p', `text-text-secondary text-base leading-[1.7] mb-5 ${extra}`, t);
+
+  function elenco(voci: string[]): HTMLElement {
+    const ul = el('ul', 'space-y-3');
+    for (const v of voci) {
+      const li = el('li', 'flex gap-3 text-text-main text-[15px] leading-relaxed');
+      li.append(el('span', 'mt-[9px] h-[6px] w-[6px] rounded-full bg-primary flex-shrink-0'), el('span', '', v));
+      ul.append(li);
+    }
+    return ul;
+  }
+
+  function foto(percorso: string, alt: string, urlProgetto: string, classe: string): HTMLElement {
+    const src = urlFoto(percorso, urlProgetto);
+    if (!src) return el('span', 'hidden'); // foto non ammessa (non è del sito né dell'archivio dell'app): non si mostra
+    const img = el('img', classe) as HTMLImageElement;
+    img.src = src;
+    img.alt = alt;
+    img.loading = 'lazy';
+    return img;
+  }
+
+  function dato(etichetta: string, valore: string): HTMLElement {
+    const d = el('div', '');
+    d.append(el('p', `${EYEBROW} mb-2`, etichetta), el('p', 'text-text-main text-sm font-medium', valore));
+    return d;
+  }
+
+  function bottone(testo: string, href: string, classe = BTN): HTMLAnchorElement {
+    const a = el('a', classe, testo) as HTMLAnchorElement;
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  function assenza(messaggio: string) {
+    if (!contenuto) return;
+    contenuto.replaceChildren();
+    const { s, c } = sezione(false);
+    s.classList.add('pt-36', 'md:pt-40');
+    c.append(el('h1', 'font-serif text-h1-mobile md:text-h1 text-text-main mb-4', 'Evento non trovato'), paragrafo(messaggio));
+    const a = el('a', BTN, 'Vedi gli eventi') as HTMLAnchorElement;
+    a.href = '/eventi';
+    c.append(a);
+    contenuto.append(s);
+  }
+
+  function costruisci(e: EventoSito, nomeStudio: string, contatto: string, urlProgetto: string) {
+    if (!contenuto) return;
+    const k = e.contenuto ?? {};
+    const f = k.foto ?? {};
+    const st = e.passato ? null : stato(e);
+    const completo = st?.esaurito === true;
+    const msg = k.waTesto ?? `Ciao! Vorrei ${completo ? 'sapere se si libera un posto per' : 'avere informazioni su'} "${e.titolo}" (${quando(e)}).`;
+    const hrefWa = `${contatto}${encodeURIComponent(msg)}`;
+    const etichettaTipo = k.occhiello && e.tipo !== 'ritiro' ? k.occhiello : TIPO[e.tipo] ?? 'Evento';
+    const nodi: HTMLElement[] = [];
+
+    document.title = titoloPagina(e.titolo, nomeStudio);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', e.descrizione ?? e.titolo);
+
+    // Intestazione
+    const intest = el('div', '');
+    const testi = el('div', 'relative container-default pb-16 pt-32');
+    const eyebrow = el('p', `text-[11px] font-semibold uppercase tracking-[0.1em] mb-4 ${f.hero ? 'text-white/70' : 'text-primary'}`, etichettaTipo);
+    const h1 = el('h1', `font-serif text-display-mobile md:text-display leading-tight max-w-3xl mb-4 ${f.hero ? 'text-white' : 'text-text-main'}`, e.titolo);
+    testi.append(eyebrow, h1);
+    if (k.ospite) testi.append(el('p', `font-serif text-[26px] md:text-[32px] mb-6 ${f.hero ? 'text-white/80' : 'text-primary'}`, `con ${k.ospite}`));
+    if (e.descrizione) testi.append(el('p', `text-lg max-w-xl leading-relaxed mb-8 ${f.hero ? 'text-white/80' : 'text-text-secondary'}`, e.descrizione));
+    if (e.passato) testi.append(el('p', `text-sm font-semibold uppercase tracking-[0.1em] ${f.hero ? 'text-white/80' : 'text-text-secondary'}`, 'Questo evento si è concluso'));
+    else testi.append(bottone(completo ? "Chiedi della lista d'attesa" : 'Scrivici su WhatsApp', hrefWa, f.hero ? 'inline-flex items-center justify-center bg-white text-text-main font-semibold text-sm rounded-full px-7 py-3.5' : BTN));
+    if (f.hero) {
+      intest.className = 'relative flex items-end overflow-hidden bg-[#1a1a1a]';
+      intest.style.minHeight = '70vh';
+      intest.setAttribute('data-hero', '');
+      const img = foto(f.hero, f.heroAlt ?? e.titolo, urlProgetto, 'absolute inset-0 w-full h-full object-cover opacity-65');
+      (img as HTMLImageElement).loading = 'eager';
+      const velo = el('div', 'absolute inset-0');
+      velo.style.background = 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)';
+      intest.append(img, velo, testi);
+    } else {
+      intest.className = 'bg-background';
+      intest.append(testi);
+    }
+    nodi.push(intest);
+
+    // Dettagli rapidi
+    {
+      const { s, c } = sezione(true, true);
+      const g = el('div', 'grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10');
+      g.append(dato('Date', quando(e)));
+      const orario = e.orario ?? (e.ora ? `ore ${e.ora}` : null);
+      if (orario) g.append(dato('Orario', orario));
+      g.append(dato('Luogo', luogoBreve(e.luogo)));
+      const prezzo = prezzoTesto(e);
+      if (prezzo) g.append(dato('Quota', prezzo));
+      const con = [...(k.ospite ? [k.ospite] : []), ...e.insegnanti];
+      if (con.length) g.append(dato('Con', con.join(' · ')));
+      if (st) g.append(dato('Posti', st.testo));
+      c.append(g);
+      if (e.studio !== (radice?.dataset.studio ?? '')) c.append(el('p', 'text-text-secondary text-sm mt-6', `Organizzato da ${STUDIO[e.studio] ?? 'un altro studio'}`));
+      nodi.push(s);
+    }
+
+    // Testo, con la foto accanto se c'è
+    if (k.paragrafi?.length || k.titoloSezione) {
+      const { s, c } = sezione(false);
+      const riga = el('div', f.principale ? 'grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start' : 'max-w-[720px]');
+      const col = el('div', '');
+      if (k.titoloSezione) col.append(titolo(k.titoloSezione));
+      for (const p of k.paragrafi ?? []) col.append(paragrafo(p));
+      riga.append(col);
+      if (f.principale) riga.append(foto(f.principale, '', urlProgetto, 'w-full rounded-[22px] object-cover'));
+      c.append(riga);
+      nodi.push(s);
+    }
+
+    // Ospite
+    if (k.bioOspite?.length) {
+      const { s, c } = sezione(true);
+      const riga = el('div', f.secondaria ? 'grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start' : 'max-w-[720px]');
+      const col = el('div', '');
+      col.append(titolo(k.ospite ? `Chi è ${k.ospite}` : "Chi guida l'evento"));
+      for (const p of k.bioOspite) col.append(paragrafo(p));
+      riga.append(col);
+      if (f.secondaria) riga.append(foto(f.secondaria, k.ospite ?? '', urlProgetto, 'w-full rounded-[22px] object-cover'));
+      c.append(riga);
+      nodi.push(s);
+    } else if (f.secondaria && !f.principale) {
+      const { s, c } = sezione(true);
+      c.append(foto(f.secondaria, '', urlProgetto, 'w-full max-w-[720px] rounded-[22px] object-cover'));
+      nodi.push(s);
+    }
+
+    // Programma giorno per giorno, giorni con orario, scaletta
+    if (k.programma?.length || k.giorni?.length || k.scaletta?.length) {
+      const { s, c } = sezione(false);
+      c.append(titolo('Il programma.'));
+      if (k.scalettaIntro) c.append(paragrafo(k.scalettaIntro, 'max-w-[640px]'));
+      if (k.programma?.length) {
+        const gr = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-6');
+        for (const g of k.programma) {
+          const box = el('div', 'bg-background-alt border border-border rounded-[22px] p-6');
+          box.append(el('p', `${EYEBROW} mb-4`, g.giorno));
+          const ul = el('div', 'space-y-3');
+          for (const a of g.attivita) {
+            const r = el('div', 'flex gap-4 text-sm');
+            r.append(el('span', 'w-20 flex-shrink-0 text-text-secondary', a.ora), el('span', 'text-text-main', a.cosa));
+            ul.append(r);
+          }
+          box.append(ul);
+          gr.append(box);
+        }
+        c.append(gr);
+      }
+      if (k.giorni?.length) {
+        const ul = el('div', 'space-y-3 max-w-[560px]');
+        for (const g of k.giorni) {
+          const r = el('div', 'flex justify-between gap-4 border-b border-border pb-3 text-sm');
+          r.append(el('span', 'text-text-main', g.giorno), el('span', 'text-text-secondary', g.orario));
+          ul.append(r);
+        }
+        c.append(ul);
+      }
+      if (k.scaletta?.length) {
+        const ul = el('div', 'space-y-3 max-w-[640px]');
+        for (const x of k.scaletta) {
+          const r = el('div', 'flex gap-4 text-sm border-b border-border pb-3');
+          r.append(el('span', 'w-24 flex-shrink-0 text-text-secondary', x.durata), el('span', 'text-text-main', x.cosa));
+          ul.append(r);
+        }
+        c.append(ul);
+      }
+      nodi.push(s);
+    }
+
+    // Foto dopo il programma
+    if (f.dopoProgramma?.length) {
+      const { s, c } = sezione(false, true);
+      const g = el('div', `grid grid-cols-1 ${f.dopoProgramma.length > 1 ? 'md:grid-cols-2' : ''} gap-6`);
+      for (const p of f.dopoProgramma) g.append(foto(p, '', urlProgetto, 'w-full h-[300px] md:h-[380px] rounded-[22px] object-cover'));
+      c.append(g);
+      nodi.push(s);
+    }
+
+    // Incluso e non incluso
+    if (k.incluso?.length || k.escluso?.length) {
+      const { s, c } = sezione(true);
+      const g = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16');
+      if (k.incluso?.length) { const col = el('div', ''); col.append(titolo('Incluso.', 'text-[26px]'), elenco(k.incluso)); g.append(col); }
+      if (k.escluso?.length) { const col = el('div', ''); col.append(titolo('Non incluso.', 'text-[26px]'), elenco(k.escluso)); g.append(col); }
+      c.append(g);
+      nodi.push(s);
+    }
+
+    // Per chi è e cosa portare
+    if (k.perChi?.length || k.portare?.length) {
+      const { s, c } = sezione(false);
+      const g = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16');
+      if (k.perChi?.length) { const col = el('div', ''); col.append(titolo('Per chi è.', 'text-[26px]'), elenco(k.perChi)); g.append(col); }
+      if (k.portare?.length) { const col = el('div', ''); col.append(titolo('Cosa portare.', 'text-[26px]'), elenco(k.portare)); g.append(col); }
+      c.append(g);
+      nodi.push(s);
+    }
+
+    // Prezzi
+    if (k.prezzi?.length || k.prezzoIscritti !== undefined) {
+      const { s, c } = sezione(true, true);
+      c.append(titolo('Quote.', 'text-[26px]'));
+      const ul = el('div', 'space-y-3 max-w-[480px]');
+      for (const p of k.prezzi ?? []) {
+        const r = el('div', 'flex justify-between gap-4 border-b border-border pb-3 text-sm');
+        r.append(el('span', 'text-text-main', p.label), el('span', 'text-text-main font-medium', euro(p.prezzo)));
+        ul.append(r);
+      }
+      if (k.prezzoIscritti !== undefined) {
+        const r = el('div', 'flex justify-between gap-4 border-b border-border pb-3 text-sm');
+        r.append(el('span', 'text-text-main', 'Per chi è già iscritto allo studio'), el('span', 'text-text-main font-medium', euro(k.prezzoIscritti)));
+        ul.append(r);
+      }
+      c.append(ul);
+      nodi.push(s);
+    }
+
+    // Il luogo
+    if (k.struttura?.titolo || k.struttura?.testo) {
+      const { s, c } = sezione(false);
+      const riga = el('div', f.dopoStruttura ? 'grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start' : 'max-w-[720px]');
+      const col = el('div', '');
+      if (k.struttura.titolo) col.append(titolo(k.struttura.titolo));
+      if (k.struttura.testo) col.append(paragrafo(k.struttura.testo));
+      if (linkSicuro(k.struttura.linkUrl)) col.append(bottone(k.struttura.linkLabel ?? 'Scopri di più', linkSicuro(k.struttura.linkUrl), 'inline-flex items-center justify-center border border-primary text-primary font-semibold text-sm rounded-full px-6 py-3'));
+      riga.append(col);
+      if (f.dopoStruttura) riga.append(foto(f.dopoStruttura, f.dopoStrutturaAlt ?? '', urlProgetto, 'w-full rounded-[22px] object-cover'));
+      c.append(riga);
+      nodi.push(s);
+    }
+
+    // Nota
+    if (k.nota) {
+      const { s, c } = sezione(true, true);
+      const box = el('div', 'max-w-[720px] border-l-2 border-primary pl-6');
+      box.append(el('p', 'text-text-main text-[15px] leading-relaxed', k.nota));
+      c.append(box);
+      nodi.push(s);
+    }
+
+    // Per iscriversi
+    if (!e.passato) {
+      const { s, c } = sezione(false);
+      const box = el('div', 'max-w-[640px]');
+      box.append(titolo(completo ? 'Il posto non c\'è, ma si libera.' : 'Come iscriversi.'), paragrafo(completo ? "Scrivici e ti mettiamo in lista d'attesa: se si libera un posto ti avvisiamo noi." : 'Scrivici su WhatsApp: ti rispondiamo noi, appena possibile, e ti diciamo come confermare il posto.'));
+      const az = el('div', 'flex flex-wrap items-center gap-4');
+      az.append(bottone(completo ? "Chiedi della lista d'attesa" : 'Scrivici su WhatsApp', hrefWa));
+      if (k.telefono) {
+        const t = el('a', 'text-text-secondary text-sm underline', `Oppure chiama il ${k.telefono}`) as HTMLAnchorElement;
+        t.href = `tel:${k.telefono.replace(/[^0-9+]/g, '')}`;
+        az.append(t);
+      }
+      box.append(az);
+      c.append(box);
+      nodi.push(s);
+    }
+
+    contenuto.replaceChildren(...nodi);
+  }
+
+  async function carica() {
+    if (!radice || !contenuto) return;
+    const slug = new URLSearchParams(location.search).get('s') ?? '';
+    const url = radice.dataset.url ?? '';
+    const chiave = radice.dataset.chiave ?? '';
+    if (!url || !chiave || !slug) return assenza("L'indirizzo non è giusto. Dalla pagina degli eventi trovi tutti quelli in programma.");
+    const e = await chiama<EventoSito | null>({ url, chiave }, 'evento_del_sito', { p_studio: radice.dataset.studio ?? '', p_slug: slug });
+    if (!e) return assenza('Questo evento non c\'è più, oppure non è pubblicato. Dalla pagina degli eventi trovi quelli in programma.');
+    costruisci(e, radice.dataset.nome ?? '', radice.dataset.contatto ?? '', url);
+  }
+
+  void carica();
+</script>

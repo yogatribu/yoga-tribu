@@ -1,0 +1,42 @@
+/* Finestre di scelta e di conferma (design/Modale.tsx). Computer: al centro di ciò che si vede. Telefono: foglio che sale dal basso.
+   La finestra non è dentro la pagina che anima, così lo sfondo copre sempre tutto lo schermo. Caricato dopo prototipo.css: le regole con due classi
+   (.smodal.mdl, .mdl .smodal-card) prevalgono su quelle del prototipo senza toccarle. */
+
+.smodal.mdl {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(var(--t-ink-rgb), .4);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+  animation: mdl-sfondo .2s ease backwards;
+}
+.mdl .smodal-card {
+  position: relative; width: 100%; max-width: 440px; max-height: calc(100dvh - 48px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 30px 28px 28px; border-radius: 28px; background: var(--t-bg); outline: none;
+  box-shadow: 0 30px 80px -24px rgba(var(--t-ink-rgb), .45), 0 2px 10px rgba(var(--t-ink-rgb), .08);
+  animation: mdl-entra .26s cubic-bezier(.25, .8, .3, 1) backwards;
+}
+.mdl .smodal-card h3 { max-width: none; padding-right: 40px; margin-bottom: 12px; }
+.mdl .mdl-testo { margin: 0; }
+.mdl-azioni { display: grid; gap: 10px; margin-top: 24px; }
+.mdl-azioni .btn, .mdl-azioni .btn-del {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 48px; margin: 0; padding: 0 18px; font-size: 15px; font-weight: 500;
+}
+.mdl-azioni .btn-del { background: #fff; transition: background-color .15s ease, transform .12s ease; }
+.mdl-azioni .btn-del:active { transform: scale(.98); background: rgba(201, 90, 74, .08); }
+
+@media (max-width: 760px) {
+  .smodal.mdl { padding: 0; place-items: end center; }
+  .mdl .smodal-card {
+    max-width: none; max-height: 92dvh; border-radius: 28px 28px 0 0;
+    padding: 34px 22px calc(24px + env(safe-area-inset-bottom));
+    animation-name: mdl-sale; animation-duration: .3s;
+  }
+  /* maniglia: dice che il foglio si può chiudere */
+  .mdl .smodal-card::before { content: ''; position: absolute; top: 10px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 4px; background: rgba(var(--t-ink-rgb), .16); }
+  .mdl .smodal-card .x { top: 16px; right: 16px; width: 36px; height: 36px; }
+}
+
+@keyframes mdl-sfondo { from { opacity: 0; } }
+@keyframes mdl-entra { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes mdl-sale { from { transform: translateY(100%); } }

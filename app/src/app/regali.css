@@ -1,0 +1,81 @@
+/* Biglietti dei regali e apertura della scatola. Copiati dal prototipo (src/pages/app-demo.astro): se cambia là, cambia qui. */
+/* Biglietti dei regali: la forma cambia con il regalo (aereo, cinema, ingresso, tagliando, tessera, biglietto aperto) */
+.tk-w { position: relative; margin: 0 0 14px; filter: drop-shadow(0 8px 16px rgba(0,0,0,.14)); }
+.tk { position: relative; overflow: hidden; background: #fff; color: var(--t-ink); border-radius: 18px; }
+.tk small { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.tk-riga { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 14px; }
+.tk-tit { display: block; font-size: 24px; line-height: 1.12; font-weight: 400; margin-bottom: 12px; overflow-wrap: anywhere; }
+.tk-sotto { font-size: 13px; line-height: 1.45; color: var(--t-mut); margin: 0 0 14px; overflow-wrap: anywhere; }
+.tk-griglia { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-bottom: 14px; } .tk-griglia b { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; }
+.tk-cod b { display: block; font-size: 19px; font-weight: 600; letter-spacing: .1em; white-space: nowrap; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.tk-corpo .tk-cod, .tk-coupon .tk-cod, .tk-tessera .tk-cod { padding: 10px 12px; border: 1.5px dashed var(--c); border-radius: 12px; background: rgba(255,255,255,.7); }
+.tk-aereo { --r: 11px; --stub: 104px; -webkit-mask: radial-gradient(circle var(--r) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle var(--r) at 0 calc(100% - var(--stub)), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% calc(100% - var(--stub)), #0000 98%, #000) right / 51% 100% no-repeat; }
+.tk-aereo .tk-rotta { gap: 8px; } .tk-aereo .tk-rotta b { font-size: 16px; letter-spacing: .03em; } .tk-aereo .tk-dx.lungo b { font-size: 14px; } .tk-aereo .tk-griglia b { font-size: 15px; } .tk-aereo .tk-stub { --stub: 120px; } .tk-aereo { --stub: 120px; } .tk-aereo .tk-barre { height: 34px; }
+.tk-top { position: relative; display: flex; min-height: 385px; padding: 22px 22px 8px; background: #fff; color: var(--t-ink); overflow: hidden; }
+.tk-in { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; }
+.tk-in .tk-riga { margin-bottom: auto; } .tk-top.con-foto .tk-riga { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.tk-fotobox { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(176deg, #000 0%, #000 32%, rgba(0,0,0,.93) 40%, rgba(0,0,0,.8) 47%, rgba(0,0,0,.62) 54%, rgba(0,0,0,.42) 61%, rgba(0,0,0,.25) 68%, rgba(0,0,0,.12) 76%, rgba(0,0,0,.04) 83%, transparent 90%); mask-image: linear-gradient(176deg, #000 0%, #000 32%, rgba(0,0,0,.93) 40%, rgba(0,0,0,.8) 47%, rgba(0,0,0,.62) 54%, rgba(0,0,0,.42) 61%, rgba(0,0,0,.25) 68%, rgba(0,0,0,.12) 76%, rgba(0,0,0,.04) 83%, transparent 90%); }
+.tk-foto { position: absolute; inset: 0; background-size: cover; background-position: center; filter: saturate(1.3) contrast(1.06); }
+.tk-top.con-foto::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 0; background: linear-gradient(180deg, rgba(14,14,12,.42) 0%, rgba(14,14,12,.16) 55%, rgba(14,14,12,0) 100%); }
+.tk-top.senza-foto { min-height: 240px; }
+.tk-top.senza-foto::before { content: ''; position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 115% 62% at 0% 0%, var(--c) 0%, rgba(255,255,255,0) 74%); opacity: .5; }
+.tk-aereo .tk-in small { opacity: 1; color: var(--t-mut); } .tk-aereo .tk-top.con-foto .tk-riga small { color: #fff; }
+.tk-aereo .tk-tit { font-size: 27px; margin-bottom: 14px; color: var(--t-ink); } .tk-top.con-foto .tk-tit { color: #151513; text-shadow: 0 0 16px rgba(255,255,255,.95), 0 0 5px rgba(255,255,255,.8); } .tk-aereo .tk-griglia { margin-top: 0; } .tk-top.con-foto .tk-griglia { text-shadow: 0 0 10px rgba(255,255,255,.95), 0 0 3px rgba(255,255,255,.8); }
+.tk-aereo .tk-pl { fill: var(--t-ink); }
+.tk-rotta { display: flex; align-items: center; gap: 10px; margin: 6px 0 20px; } .tk-rotta > div { min-width: 0; } .tk-rotta b { display: block; white-space: nowrap; font-size: 16px; font-weight: 600; letter-spacing: .04em; margin-top: 2px; } .tk-rotta .tk-dx { margin-left: auto; text-align: right; } .tk-dx.lungo b { font-size: 14px; letter-spacing: .02em; }
+.tk-pl { width: 22px; height: 22px; fill: currentColor; transform: rotate(90deg); flex: none; opacity: .9; } .tk-pl svg { width: 100%; height: 100%; display: block; }
+.tk-stub { display: flex; flex-direction: column; justify-content: center; gap: 10px; height: var(--stub); padding: 0 20px; border-top: 2px dashed rgba(0,0,0,.2); background: #fff; }
+.tk-barre { width: 100%; height: 28px; fill: #1b1b18; display: block; }
+.tk-cinema { --r: 10px; --sw: 74px; display: grid; grid-template-columns: 74px 1fr; -webkit-mask: radial-gradient(circle var(--r) at var(--sw) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--r) at var(--sw) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle var(--r) at var(--sw) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--r) at var(--sw) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.tk-st { background: var(--t-dark); color: #fff; display: flex; align-items: center; justify-content: center; border-right: 2px dashed rgba(255,255,255,.4); } .tk-st span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.tk-cinema .tk-corpo { padding: 18px 18px 16px; border-top: 5px solid var(--c); min-width: 0; }
+.tk-ingresso { display: grid; grid-template-columns: 1fr 34px; background: var(--t-tint); -webkit-mask: radial-gradient(circle 5px at 0 10px, #0000 98%, #000) left / 51% 20px repeat-y, radial-gradient(circle 5px at 100% 10px, #0000 98%, #000) right / 51% 20px repeat-y; mask: radial-gradient(circle 5px at 0 10px, #0000 98%, #000) left / 51% 20px repeat-y, radial-gradient(circle 5px at 100% 10px, #0000 98%, #000) right / 51% 20px repeat-y; }
+.tk-ingresso .tk-corpo { padding: 18px 16px 16px 22px; min-width: 0; } .tk-lato { border-left: 2px dashed rgba(0,0,0,.22); background: var(--c); color: var(--t-dark); display: flex; align-items: center; justify-content: center; } .tk-lato span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; }
+.tk-coupon { padding: 26px 20px 20px; -webkit-mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) top left / 51% 51% no-repeat, radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top right / 51% 51% no-repeat, radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom right / 51% 51% no-repeat; mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) top left / 51% 51% no-repeat, radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top right / 51% 51% no-repeat, radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom left / 51% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom right / 51% 51% no-repeat; }
+.tk-coupon::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--c); }
+.tk-tessera { padding: 20px; background: linear-gradient(160deg, var(--t-tint), #fff); border: 1px solid var(--t-line2); }
+.tk-fori { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 8px; margin: 0 0 16px; } .tk-fori i { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed var(--c); display: grid; place-items: center; font-style: normal; font-size: 11px; color: var(--t-mut); }
+.tk-timbro { position: absolute; right: 14px; top: 26%; transform: rotate(-12deg); border: 3px solid #b94c3c; color: #b94c3c; padding: 6px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; background: rgba(255,255,255,.72); pointer-events: none; }
+.tk-msg { margin: 0 0 14px; padding: 14px 16px; background: var(--t-tint); border-radius: 16px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; } .tk-msg small { display: block; margin-top: 6px; font-size: 12px; color: var(--t-mut); }
+/* Ricezione del regalo: messaggio, scatola che si apre, biglietto che esce */
+.rc-tt { position: relative; min-height: 112px; margin: 18px 0 6px; } .rc-t1, .rc-t2 { position: absolute; inset: 0; } .rc-tt h2 { font-family: var(--t-serif); font-weight: 400; font-size: 30px; line-height: 1.1; margin-top: 2px; }
+.rc-t2 { opacity: 0; } .rc-stage { position: relative; display: grid; } .rc-stage > * { grid-area: 1 / 1; }
+.rc-box { justify-self: center; align-self: center; width: 210px; background: none; border: 0; cursor: pointer; animation: rcPulsa 2.6s ease-in-out infinite; z-index: 2; -webkit-tap-highlight-color: transparent; }
+.rc-svg { width: 100%; display: block; filter: drop-shadow(0 14px 18px rgba(0,0,0,.18)); } .rc-svg .b1 { fill: var(--t-p); } .rc-svg .b2 { fill: var(--t-pd); } .rc-svg .nastro { fill: rgba(255,255,255,.62); } .rc-svg .fiocco { fill: rgba(255,255,255,.78); } .rc-svg .nodo { fill: #fff; }
+.rc-luce { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 68%); opacity: 0; pointer-events: none; z-index: 1; }
+.rc-ticket { opacity: 0; transform: translateY(170px) scale(.76); pointer-events: none; z-index: 3; }
+.rc-hint { text-align: center; margin-top: 10px; } .rc-az { margin-top: 6px; opacity: 0; pointer-events: none; display: grid; gap: 10px; } .rc-az .small { text-align: center; }
+.aperta .rc-box { animation: rcScuoti .45s ease-in-out 1, rcVia .7s .95s ease-in forwards; pointer-events: none; }
+.aperta .rc-lid { transform-origin: 100px 80px; animation: rcCoperchio .75s .4s cubic-bezier(.3,.7,.3,1) forwards; }
+.aperta .rc-luce { animation: rcLuce 1.5s .45s ease-out forwards; }
+.aperta .rc-ticket { animation: rcBiglietto 1.2s .85s cubic-bezier(.18,.75,.22,1) forwards; pointer-events: auto; }
+.aperta .rc-t1 { animation: rcSvanisce .5s .5s forwards; } .aperta .rc-t2 { animation: rcCompare .7s 1.6s forwards; }
+.aperta .rc-hint { display: none; } .aperta .rc-az { animation: rcCompare .7s 2.3s forwards; pointer-events: auto; }
+@keyframes rcPulsa { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes rcScuoti { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+@keyframes rcVia { to { transform: translateY(80px) scale(.84); opacity: 0; } }
+@keyframes rcCoperchio { to { transform: translateY(-46px) rotate(-14deg); opacity: 0; } }
+@keyframes rcLuce { 0% { opacity: 0; transform: scale(.4); } 35% { opacity: .95; } 100% { opacity: 0; transform: scale(2.3); } }
+@keyframes rcBiglietto { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rcSvanisce { to { opacity: 0; } } @keyframes rcCompare { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rc-ok { width: 72px; height: 72px; border-radius: 50%; background: var(--t-p); color: #fff; display: grid; place-items: center; font-size: 34px; animation: rcTimbro .6s cubic-bezier(.2,.9,.3,1.3) both; } .rc-ok.no { background: #b94c3c; } @keyframes rcTimbro { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rc-box { animation: none !important; } .aperta .rc-box, .aperta .rc-lid, .aperta .rc-luce, .aperta .rc-ticket, .aperta .rc-t1, .aperta .rc-t2, .aperta .rc-az, .rcv, .rc-ok { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+/* Pagina pubblica del biglietto: si apre dal link, senza accesso */
+.rg-pagina { min-height: 100vh; min-height: 100dvh; padding: 18px 16px 48px; background: linear-gradient(180deg, var(--t-bg) 0%, var(--t-tint) 100%); display: flex; justify-content: center; }
+.rg-colonna { width: 100%; max-width: 420px; }
+.rg-marchio { display: flex; justify-content: center; padding: 8px 0 0; } .rg-marchio img { height: 56px; width: auto; }
+.rg-avviso { margin-top: 56px; text-align: center; display: grid; justify-items: center; gap: 12px; } .rg-avviso h2 { font-family: var(--t-serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.rg-nota { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #f7f3ea; font-size: 13px; line-height: 1.5; color: var(--t-mut); text-align: center; }
+.rc-sc { padding-bottom: 8px; } .rc-az .btn { text-decoration: none; display: flex; align-items: center; justify-content: center; }
+/* Schermata dello studio */
+.rg-barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+.rg-codice-in { display: flex; gap: 10px; align-items: center; } .rg-codice-in input { flex: 1; min-width: 0; font: inherit; font-size: 16px; text-transform: uppercase; letter-spacing: .08em; padding: 11px 14px; border: 1px solid var(--t-line2); border-radius: 14px; background: var(--t-paper); outline: none; color: var(--t-ink); } .rg-codice-in input:focus { border-color: var(--t-p); }
+.rg-voce { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--t-line); } .rg-voce:first-of-type { border-top: 0; } .rg-voce b { font-size: 14.5px; } .rg-voce small { font-size: 12.5px; color: var(--t-mut); overflow-wrap: anywhere; }
+.rg-voce .chips { margin-top: 8px; }
+.rg-stato { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--t-tint); color: var(--t-mut2); } .rg-stato.usato { background: #e8eee6; color: #4d6a47; } .rg-stato.annullato, .rg-stato.scaduto { background: #f3e1de; color: #a43f31; }
+.rg-campo { display: block; font-size: 12px; color: var(--t-mut); margin: 14px 0 0; } .rg-campo input, .rg-campo textarea, .rg-campo select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid var(--t-line2); border-radius: 14px; background: var(--t-paper); outline: none; color: var(--t-ink); resize: none; } .rg-campo input:focus, .rg-campo textarea:focus, .rg-campo select:focus { border-color: var(--t-p); }
+.rg-conta { text-align: right; font-size: 11px; color: var(--t-mut2); margin-top: 4px; }
+.rg-anteprima { margin-top: 18px; }
+.tk-tit { font-family: var(--t-serif); }
+.rg-titolo { font-family: var(--t-serif); font-weight: 400; font-size: 30px; line-height: 1.1; }

@@ -11,6 +11,8 @@ import Section from '../components/ui/Section.astro';
 import Container from '../components/ui/Container.astro';
 import Tag from '../components/ui/Tag.astro';
 import Heading from '../components/ui/Heading.astro';
+import CalendarioEventi, { type VoceCalendario } from '../components/content/CalendarioEventi.astro';
+import { getCollection } from 'astro:content';
 import { PRATICHE_ATTIVE } from '../config/visibilita.js';
 
 // Mappa stile interno → slug in visibilita.js
@@ -18,46 +20,56 @@ const STILE_TO_SLUG: Record<string, string> = {
   'iyengar': 'iyengar',
   'ashtanga': 'ashtanga',
   'flow': 'vinyasa',
-  'teen': 'teen-yoga',
   'workshop': 'workshop',
   'kundalini': 'kundalini',
 };
 
-// Allineato al volantino orari (da settembre 2026). Flow e Teen Yoga non
-// sono nel volantino (copre solo Iyengar/Ashtanga/Approfondimenti): restano
-// come prima, sono comunque nascosti finché non sono in PRATICHE_ATTIVE.
+// Allineato al volantino orari (da settembre 2026). Flow non è nel volantino
+// (copre solo Iyengar/Ashtanga/Approfondimenti): resta come prima, ed è
+// comunque nascosto finché non è in PRATICHE_ATTIVE.
 const tutteLeLezioni = [
   // LUNEDÌ
-  { giorno: 'lun', ora: '7:00',  stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'lun', ora: '8:45',  stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'lun', ora: '17:45', stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'lun', ora: '19:15', stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '~75 min' },
+  { giorno: 'lun', ora: '7:00',  stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'lun', ora: '8:45',  stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'lun', ora: '17:45', stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'lun', ora: '19:15', stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '75 min' },
   // MARTEDÌ
-  { giorno: 'mar', ora: '8:45',  stile: 'iyengar',  tipo: 'Restorative',           insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'mar', ora: '13:00', stile: 'iyengar',  tipo: 'Avanzato · Flessibilità', insegnante: 'Glenda', durata: '~75 min' },
+  { giorno: 'mar', ora: '8:45',  stile: 'iyengar',  tipo: 'Restorative',           insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'mar', ora: '13:00', stile: 'iyengar',  tipo: 'Avanzato · Flessibilità', insegnante: 'Glenda', durata: '75 min' },
   { giorno: 'mar', ora: '17:30', stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
-  { giorno: 'mar', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '~75 min' },
+  { giorno: 'mar', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '75 min' },
   // MERCOLEDÌ
-  { giorno: 'mer', ora: '7:30',  stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '~60 min' },
-  { giorno: 'mer', ora: '8:45',  stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'mer', ora: '17:45', stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'mer', ora: '19:15', stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '~75 min' },
+  { giorno: 'mer', ora: '7:15',  stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '60 min' },
+  { giorno: 'mer', ora: '8:45',  stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'mer', ora: '17:45', stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'mer', ora: '19:15', stile: 'iyengar',  tipo: 'Forza', insegnante: 'Glenda', durata: '75 min' },
   // GIOVEDÌ
-  { giorno: 'gio', ora: '7:00',  stile: 'ashtanga', tipo: 'Respiro & Movimento', insegnante: 'Daniela', durata: '~60 min' },
-  { giorno: 'gio', ora: '8:45',  stile: 'iyengar',  tipo: 'SOS Dolori',    insegnante: 'Glenda', durata: '~75 min' },
-  { giorno: 'gio', ora: '13:00', stile: 'iyengar',  tipo: 'Avanzato · Forza',  insegnante: 'Glenda', durata: '~75 min' },
+  { giorno: 'gio', ora: '7:00',  stile: 'ashtanga', tipo: 'Respiro & Movimento', insegnante: 'Daniela', durata: '60 min' },
+  { giorno: 'gio', ora: '8:45',  stile: 'iyengar',  tipo: 'SOS Dolori',    insegnante: 'Glenda', durata: '75 min' },
+  { giorno: 'gio', ora: '13:00', stile: 'iyengar',  tipo: 'Avanzato · Forza',  insegnante: 'Glenda', durata: '75 min' },
   { giorno: 'gio', ora: '17:30', stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
-  { giorno: 'gio', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '~75 min' },
+  { giorno: 'gio', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '75 min' },
   // VENERDÌ
   { giorno: 'ven', ora: '7:00',  stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
-  { giorno: 'ven', ora: '17:00', stile: 'teen',     tipo: 'Teen Yoga', insegnante: 'Asia',   durata: '~60 min' },
   // SABATO
   { giorno: 'sab', ora: '8:30',  stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
-  { giorno: 'sab', ora: '10:30', stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '~60 min' },
+  { giorno: 'sab', ora: '10:00', stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '60 min' },
   { giorno: 'sab', ora: '17:00', stile: 'kundalini', tipo: 'Meditazione e Respiro', insegnante: 'Giorgia', durata: '1 ora' },
-  // DOMENICA
-  { giorno: 'dom', ora: '9:00',  stile: 'workshop', tipo: 'Approfondimenti', insegnante: 'Glenda e Mattia', durata: '2h 30min' },
-  { giorno: 'dom', ora: '17:30', stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '~60 min' },
+  // DOMENICA (gli approfondimenti non sono una lezione fissa: hanno le loro date e stanno nel calendario degli eventi, sotto)
+];
+
+// Gli eventi con le loro date: approfondimenti, ritiri, seminari, incontri. Ogni evento porta alla sua pagina.
+const [ritiri, workshops, seminari, incontri] = await Promise.all([
+  getCollection('ritiri'),
+  getCollection('workshops', ({ data }) => data.draft !== true),
+  getCollection('seminari', ({ data }) => data.draft !== true),
+  getCollection('incontri', ({ data }) => data.draft !== true),
+]);
+const eventiCalendario: VoceCalendario[] = [
+  ...ritiri.map((r): VoceCalendario => ({ slug: r.slug, tipo: 'ritiro', titolo: r.data.title, da: r.data.date_inizio, a: r.data.date_fine, luogo: r.data.location, href: `/eventi/ritiri/${r.slug}`, liberi: r.data.posti_disponibili })),
+  ...workshops.map((w): VoceCalendario => ({ slug: w.slug, tipo: 'workshop', titolo: w.data.title, da: w.data.data, luogo: w.data.luogo, href: `/eventi/workshop/${w.slug}`, liberi: w.data.posti_disponibili ?? null })),
+  ...seminari.map((s): VoceCalendario => ({ slug: s.slug, tipo: 'seminario', titolo: s.data.title, da: s.data.data_inizio, a: s.data.data_fine, luogo: s.data.luogo, href: `/eventi/seminari/${s.slug}` })),
+  ...incontri.map((i): VoceCalendario => ({ slug: i.slug, tipo: 'incontro', titolo: i.data.title, da: i.data.data, luogo: i.data.luogo, href: i.data.pagina_dettaglio ? `/eventi/incontri/${i.slug}` : '/eventi' })),
 ];
 
 const lezioni = tutteLeLezioni.filter(l => PRATICHE_ATTIVE.includes(STILE_TO_SLUG[l.stile] ?? l.stile));
@@ -67,8 +79,6 @@ const tuttiStiliLegenda = [
   { stile: 'iyengar', label: 'Iyengar',   color: '#9c9a66' },
   { stile: 'ashtanga', label: 'Ashtanga', color: '#7a6b5f' },
   { stile: 'flow',     label: 'Vinyasa',  color: '#b8a68e' },
-  { stile: 'teen',     label: 'Teen Yoga', color: '#d4b5a0' },
-  { stile: 'workshop', label: 'Approfondimenti', color: '#bf9d70' },
   { stile: 'kundalini', label: 'Kundalini', color: '#8c7ba0' },
 ];
 const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STILE_TO_SLUG[s.stile] ?? s.stile));
@@ -90,6 +100,9 @@ const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STI
       </p>
     </Container>
   </Section>
+
+  <!-- Eventi con le loro date -->
+  <CalendarioEventi studio="tribu" items={eventiCalendario} />
 
   <div class="relative">
     <!-- Filtri -->

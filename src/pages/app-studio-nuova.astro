@@ -1,0 +1,955 @@
+---
+// NOTA DI DESIGN · App dello studio ridisegnata da zero (prototipo, dati finti, martedì 24 novembre ore 16:10)
+// Principi: una domanda per schermata ("cosa faccio adesso?"), righe che si toccano al posto di pile di pulsanti,
+// al massimo un pulsante pieno per schermata (sempre in alto a destra o primo nel suo blocco), ogni persona compare
+// una volta sola per elenco, salute sempre in cima, scelte importanti con un secondo passo, gesti leggeri con "Annulla" nel toast.
+// Navigazione: 4 voci in basso, sempre le stesse per tutti i ruoli (cambia solo il contenuto).
+//   Oggi: lezioni di oggi + "Da fare" (cose che scadono oggi) + "Se hai un momento" (a chi scrivere). È la casa.
+//   Persone: allievi e contatti in un solo elenco con ricerca e filtri. Un contatto è una persona non ancora iscritta,
+//     con la stessa scheda: cambia solo il "prossimo passo" in cima (fissa la prova, prova fatta, iscrivi).
+//   Settimana: il programma come calendario della settimana; si apre su una lista, non su un modulo.
+//   Studio: gli strumenti rari, in righe raggruppate (private, incassi, richieste, disdette, regali, avvisi, emergenza,
+//     statistiche solo per il titolare). Niente contatori qui: le cose urgenti arrivano già in "Da fare".
+// Tolto o spostato rispetto all'app attuale:
+//   Interessati e Da contattare non sono più voci: i contatti stanno in Persone, i richiami e i suggerimenti in Oggi.
+//   Le card in Home (Prove e contatti, Da vedere, Altro) diventano due elenchi soli; gli strumenti vanno in Studio.
+//   La scheda persona non ha più 3 pulsanti in testa e 7 card: in cima salute e prossimo passo, poi righe di fatti.
+//   I crediti non hanno più − e + nella scheda: si toccano e si correggono in un foglio con motivo e Salva.
+//   Nella lezione le persone con qualcosa da sapere salgono in cima con la nota scritta sotto il nome (niente blocco
+//     "Note di salute" ripetuto sotto). Le azioni sulla lezione sono righe in fondo, il blocco è rosso con conferma.
+//   Il selettore di ruolo in alto è solo del prototipo. Insegnante = Victor, Responsabile = Glenda, Titolare = Andrea.
+if (import.meta.env.PROD) return Astro.redirect('/', 302);
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <title>Yoga Tribù · Studio (prototipo)</title>
+<style is:global>
+@font-face { font-family: 'New York'; src: url('/fonts/NewYork.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-latin.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; src: url('/fonts/Inter-latin-ext.woff2') format('woff2'); font-weight: 400 600; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+:root {
+  --t-p: #9c9a66; --t-pd: #7c7a4d; --t-pdd: #6a683b; --t-bg: #f9f5f0; --t-tint: #f3ecdf; --t-tint2: #efe9df; --t-paper: #ffffff;
+  --t-line: #e8e4df; --t-line2: #e0d9cc; --t-ink: #2a2a2a; --t-mut: #6b6b6b; --t-mut2: #8f8a80; --t-acc: #bf9d70; --t-earth: #7a6b5f; --t-dark: #2f2c27;
+  --t-serif: 'New York', Georgia, 'Cormorant Garamond', serif; --t-sans: Inter, system-ui, -apple-system, sans-serif;
+  --rischio: #a5483a; --rischio-l: #d8a79d; --salute: #f6eee2;
+  --r-s: 12px; --r: 18px; --dur: 280ms; --ease: cubic-bezier(.2, .7, .2, 1);
+  --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px; --sp5: 24px; --sp6: 36px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--t-tint2); color: var(--t-ink); font-family: var(--t-sans); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--t-pd); outline-offset: 2px; border-radius: 8px; }
+
+/* Barra del prototipo: non fa parte dell'app */
+#proto { position: sticky; top: 0; z-index: 40; background: var(--t-dark); color: #efe9df; }
+#proto .pin { max-width: 430px; margin: 0 auto; padding: 8px 12px; display: flex; align-items: center; gap: 10px; }
+#proto span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; white-space: nowrap; }
+#proto .seg { display: flex; flex: 1; background: rgba(255,255,255,.08); border-radius: 999px; padding: 3px; }
+#proto .seg button { flex: 1; text-align: center; font-size: 13px; padding: 7px 4px; border-radius: 999px; color: #d8d2c4; min-height: 34px; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+#proto .seg button.on { background: #f9f5f0; color: var(--t-ink); font-weight: 600; }
+
+#app { max-width: 430px; margin: 0 auto; min-height: calc(100vh - 50px); background: var(--t-bg); padding-bottom: 110px; overflow-x: clip; position: relative; }
+@media (min-width: 700px) { #app { box-shadow: 0 0 0 1px var(--t-line), 0 30px 60px -30px rgba(60,50,30,.25); } }
+.scr { padding: 0 20px; }
+.push { animation: entra var(--dur) var(--ease) backwards; }
+@keyframes entra { from { opacity: 0; transform: translateX(18px); } }
+.fade { animation: sfuma 220ms ease backwards; }
+@keyframes sfuma { from { opacity: 0; } }
+
+/* Testate */
+.hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 30px 0 4px; }
+.kick { font-size: 14px; color: var(--t-mut); margin-bottom: 4px; }
+h1 { font-family: var(--t-serif); font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -.01em; }
+h2 { font-family: var(--t-serif); font-weight: 400; font-size: 28px; line-height: 1.15; }
+.meta { color: var(--t-mut); font-size: 15px; margin-top: 6px; }
+.topnav { display: flex; align-items: center; gap: 4px; height: 52px; margin: 0 -8px; }
+.topnav button { display: flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 8px; color: var(--t-pd); font-size: 16px; font-weight: 500; }
+.topnav svg { width: 22px; height: 22px; }
+
+/* Sezioni ed elenchi */
+.sec { margin-top: var(--sp6); }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sec-h h3 { font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--t-mut); }
+.sec-h small { font-size: 14px; color: var(--t-mut2); }
+.list { background: var(--t-paper); border: 1px solid var(--t-line); border-radius: var(--r); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 13px 16px; border-top: 1px solid var(--t-line); transition: background 200ms ease; }
+.row:first-child { border-top: 0; }
+button.row:active { background: var(--t-tint); }
+.row .m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row .m b { font-weight: 500; font-size: 16px; }
+.row .m small { font-size: 14px; color: var(--t-mut); }
+.row .m .fl { font-style: normal; font-size: 13.5px; color: var(--t-earth); margin-top: 2px; }
+.row .x { color: var(--t-mut2); flex: none; display: flex; }
+.row .x svg { width: 18px; height: 18px; }
+.row .v { color: var(--t-mut); font-size: 15px; text-align: right; flex: none; max-width: 55%; }
+.row .v.strong { color: var(--t-ink); font-weight: 500; }
+.row .t { width: 54px; flex: none; display: flex; flex-direction: column; align-self: flex-start; padding-top: 1px; }
+.row .t b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.row .t small { font-size: 12px; color: var(--t-pd); font-weight: 600; line-height: 1.25; margin-top: 2px; }
+.row.next { background: linear-gradient(90deg, rgba(156,154,102,.10), rgba(156,154,102,0) 70%); }
+.row.off .m b { color: var(--t-mut); text-decoration: line-through; text-decoration-color: var(--t-mut2); }
+.row.quiet { min-height: 52px; color: var(--t-mut); font-size: 15px; }
+.row.quiet .m b { font-size: 15px; color: var(--t-mut); font-weight: 400; }
+.row.danger .m b { color: var(--rischio); }
+.row .ic { width: 36px; height: 36px; border-radius: 50%; background: var(--t-tint); color: var(--t-earth); display: grid; place-items: center; flex: none; }
+.row .ic svg { width: 18px; height: 18px; }
+.av { width: 40px; height: 40px; border-radius: 50%; background: var(--t-tint); color: var(--t-earth); display: grid; place-items: center; font-family: var(--t-serif); font-size: 18px; flex: none; }
+.av.c { background: transparent; border: 1px dashed var(--t-acc); }
+.av.big { width: 60px; height: 60px; font-size: 26px; }
+.muted { color: var(--t-mut); }
+.small { font-size: 14px; }
+.empty { padding: 22px 16px; color: var(--t-mut); font-size: 15px; }
+.divider { font-size: 13px; color: var(--t-mut2); padding: 14px 16px 6px; border-top: 1px solid var(--t-line); background: var(--t-bg); }
+
+/* Pulsanti */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 0 22px; border-radius: 999px; background: var(--t-p); color: #fff; font-weight: 600; font-size: 16px; transition: background 200ms ease, opacity 200ms ease; text-align: center; }
+.btn:active { background: var(--t-pd); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+.btn.o { background: var(--t-paper); color: var(--t-ink); border: 1px solid var(--t-line2); font-weight: 500; }
+.btn.o:active { background: var(--t-tint); }
+.btn.del { background: var(--t-paper); color: var(--rischio); border: 1px solid var(--rischio-l); font-weight: 500; }
+.btn.w { width: 100%; }
+.btn-s { min-height: 44px; padding: 0 16px; font-size: 15px; flex: none; }
+.btns { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.btns.two { flex-direction: row; } .btns.two .btn { flex: 1; padding: 0 12px; }
+.link { color: var(--t-pd); font-weight: 500; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+
+/* Chip: solo per scegliere */
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+.chip { flex: none; min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--t-line2); background: var(--t-paper); font-size: 15px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 200ms ease, border-color 200ms ease; }
+.chip small { color: var(--t-mut2); font-size: 13px; }
+.chip.on { background: var(--t-tint); border-color: var(--t-p); color: var(--t-pdd); font-weight: 600; }
+.chip.on small { color: var(--t-pd); }
+
+/* Campi */
+.f { display: block; margin-top: 16px; }
+.f > span { display: block; font-size: 14px; color: var(--t-mut); margin-bottom: 6px; }
+.in { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--t-line2); border-radius: var(--r-s); background: var(--t-paper); font-size: 16px; }
+textarea.in { resize: vertical; line-height: 1.45; }
+.in:focus { outline: none; border-color: var(--t-p); box-shadow: 0 0 0 3px rgba(156,154,102,.18); }
+.search { position: relative; margin-top: 18px; }
+.search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--t-mut2); }
+.search .in { padding-left: 42px; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; min-height: 44px; width: 100%; }
+.check i { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--t-line2); background: #fff; flex: none; display: grid; place-items: center; margin-top: 1px; }
+.check.on i { background: var(--t-p); border-color: var(--t-p); }
+.check.on i::after { content: ''; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+.check span b { display: block; font-weight: 500; } .check span small { color: var(--t-mut); font-size: 14px; }
+.stepper { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 18px 0 6px; }
+.stepper button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--t-line2); background: #fff; font-size: 24px; text-align: center; }
+.stepper b { font-family: var(--t-serif); font-weight: 400; font-size: 44px; min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; }
+.sw { width: 50px; height: 30px; border-radius: 999px; background: var(--t-line2); position: relative; flex: none; transition: background var(--dur) var(--ease); }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform var(--dur) var(--ease); }
+.sw.on { background: var(--t-p); } .sw.on::after { transform: translateX(20px); }
+
+/* Blocchi speciali */
+.box { background: var(--t-paper); border: 1px solid var(--t-line); border-radius: var(--r); padding: 18px; }
+.step { margin-top: var(--sp5); }
+.step .lbl, .salute .lbl { font-size: 13px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--t-pd); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.step p.big { font-size: 17px; line-height: 1.4; }
+.salute { margin-top: var(--sp5); background: var(--salute); border-radius: var(--r); padding: 16px 18px; }
+.salute .lbl { color: var(--t-earth); }
+.salute .lbl svg { width: 15px; height: 15px; }
+.salute p { font-size: 16px; }
+.salute small { display: block; color: var(--t-mut); font-size: 13px; margin-top: 6px; }
+.note { font-size: 14px; color: var(--t-mut); margin-top: 12px; line-height: 1.45; }
+.warn { background: var(--salute); border-radius: var(--r-s); padding: 12px 14px; font-size: 15px; margin-top: 14px; }
+.blocked { margin-top: var(--sp5); border: 1px solid var(--rischio-l); background: #fbf3f1; border-radius: var(--r); padding: 16px 18px; }
+.blocked b { color: var(--rischio); font-weight: 600; }
+.pers-h { display: flex; align-items: center; gap: 16px; padding-top: 8px; }
+.pers-h .meta { margin-top: 4px; }
+.occ { display: flex; align-items: baseline; gap: 10px; margin-top: 22px; }
+.occ b { font-family: var(--t-serif); font-weight: 400; font-size: 40px; line-height: 1; }
+.occ span { color: var(--t-mut); }
+.bar { height: 4px; border-radius: 4px; background: var(--t-line); margin-top: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--t-p); border-radius: 4px; transition: width var(--dur) var(--ease); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13.5px; padding: 4px 10px; border-radius: 999px; background: var(--t-tint); color: var(--t-earth); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 18px; }
+.day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 10px; border-radius: 14px; min-height: 64px; transition: background 200ms ease; }
+.day small { font-size: 12px; color: var(--t-mut); text-transform: uppercase; letter-spacing: .04em; }
+.day b { font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.day i { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+.day i.has { background: var(--t-acc); }
+.day.today b { color: var(--t-pd); font-weight: 600; }
+.day.on { background: var(--t-paper); box-shadow: 0 0 0 1px var(--t-line2); }
+.weeknav { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.weeknav span { color: var(--t-mut); font-size: 15px; }
+.weeknav div { display: flex; gap: 4px; }
+.weeknav button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--t-pd); }
+.weeknav button[disabled] { opacity: .3; }
+.weeknav svg { width: 20px; height: 20px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kpi { background: var(--t-paper); border: 1px solid var(--t-line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 4px; min-height: 112px; }
+.kpi b { font-family: var(--t-serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.kpi span { font-size: 14px; color: var(--t-mut); }
+.kpi em { font-style: normal; font-size: 13px; color: var(--t-pd); font-weight: 600; margin-top: auto; }
+.kpi em.giu { color: var(--t-earth); }
+.hb { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.hb .l { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+.hb .l span { color: var(--t-mut); }
+.hb .bar { margin-top: 0; }
+
+/* Barra in basso */
+#nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(430px, 100%); z-index: 30; background: rgba(249,245,240,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--t-line); display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); }
+#nav button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 54px; justify-content: center; color: var(--t-mut2); font-size: 12px; font-weight: 500; text-align: center; transition: color 200ms ease; }
+#nav svg { width: 24px; height: 24px; }
+#nav button.on { color: var(--t-pdd); font-weight: 600; }
+
+/* Foglio dal basso */
+#sheet { position: fixed; inset: 0; z-index: 60; display: none; }
+#sheet.open { display: block; }
+#sheet .scrim { position: absolute; inset: 0; background: rgba(40,34,26,.38); animation: sfuma var(--dur) ease backwards; }
+#sheet .card { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(430px, 100%); max-height: 90vh; overflow-y: auto; background: var(--t-bg); border-radius: 22px 22px 0 0; padding: 10px 20px calc(26px + env(safe-area-inset-bottom)); animation: sale 320ms var(--ease) backwards; }
+@keyframes sale { from { transform: translate(-50%, 40px); opacity: 0; } }
+#sheet .grab { width: 38px; height: 5px; border-radius: 4px; background: var(--t-line2); margin: 0 auto 14px; }
+#sheet h2 { font-size: 26px; padding-right: 36px; }
+#sheet .close { position: absolute; top: 14px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--t-mut); border-radius: 50%; }
+#sheet .close svg { width: 20px; height: 20px; }
+#sheet .lblx { font-size: 14px; color: var(--t-mut); margin: 18px 0 8px; }
+
+/* Avviso in basso */
+#toast { position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 10px); width: min(398px, calc(100% - 32px)); z-index: 70; background: var(--t-dark); color: #f4efe6; border-radius: 14px; padding: 12px 14px 12px 16px; display: flex; align-items: center; gap: 12px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+#toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#toast span { flex: 1; }
+#toast button { color: #e6dcc0; font-weight: 600; min-height: 36px; padding: 0 4px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div id="proto"><div class="pin"><span>Prototipo</span><div class="seg" role="group" aria-label="Ruolo">
+    <button data-a="ruolo" data-v="ins">Insegnante</button><button data-a="ruolo" data-v="resp">Responsabile</button><button data-a="ruolo" data-v="tit">Titolare</button>
+  </div></div></div>
+  <main id="app"></main>
+  <nav id="nav" aria-label="Sezioni"></nav>
+  <div id="sheet" aria-hidden="true"><div class="scrim" data-a="chiudiFoglio"></div><div class="card" role="dialog" aria-modal="true" id="sheet-card"></div></div>
+  <div id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button id="toast-u" hidden>Annulla</button></div>
+
+<script is:inline>
+(() => {
+  /* ---------- Tempo finto: martedì 24 novembre 2026, ore 16:10 ---------- */
+  const OGGI = new Date(2026, 10, 24), ORA = 16 * 60 + 10;
+  const GG = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+  const GGB = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const giorno = (off) => addD(OGGI, off);
+  const fData = (d) => GG[d.getDay()] + ' ' + d.getDate() + ' ' + MESI[d.getMonth()];
+  const fBreve = (off) => off === 0 ? 'oggi' : off === 1 ? 'domani' : off === -1 ? 'ieri' : (off < 0 && off > -7 ? GG[giorno(off).getDay()] + ' scorso' : GG[giorno(off).getDay()] + ' ' + giorno(off).getDate());
+  const fRel = (off) => off === 0 ? 'oggi' : off === -1 ? 'ieri' : off > -14 ? (-off) + ' giorni fa' : off > -60 ? Math.round(-off / 7) + ' settimane fa' : Math.round(-off / 30) + ' mesi fa';
+  const mins = (o) => { const [h, m] = o.split(':').map(Number); return h * 60 + m; };
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const pl = (n, uno, molti) => n + ' ' + (n === 1 ? uno : molti);
+
+  /* ---------- Icone (una famiglia, tratto 1.6) ---------- */
+  const I = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICO = {
+    oggi: I('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+    persone: I('<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.2 0 3.7 1.3 4.2 3.8"/>'),
+    sett: I('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>'),
+    studio: I('<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>'),
+    back: I('<path d="M15 5l-7 7 7 7"/>'), go: I('<path d="M9 5l7 7-7 7"/>'), x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
+    cerca: I('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+    chat: I('<path d="M4.5 18.5l1.2-3.6A7.5 7.5 0 1 1 9 18.2z"/>'),
+    euro: I('<path d="M17.5 6.5A6.5 6.5 0 1 0 17.5 17.5M4 10.5h9M4 13.5h9"/>'),
+    cal: I('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>'),
+    user: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-5.5 7-5.5s6.2 1.7 7 5.5"/>'),
+    prova: I('<path d="M12 21c-4.5-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-2.5 7.5-7 10z"/><path d="M12 8v6M9 11h6"/>'),
+    regalo: I('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z"/>'),
+    torna: I('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/>'),
+    bell: I('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>'),
+    aiuto: I('<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4M12 16.6v.1"/>'),
+    sos: I('<path d="M12 3.5l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/>'),
+    chart: I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    cuore: I('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
+    privata: I('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-5.5 7-5.5s6.2 1.7 7 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/>'),
+    disd: I('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+    tel: I('<path d="M5 4h3.5l1.5 4-2 1.5a10 10 0 0 0 6.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>'),
+  };
+
+  /* ---------- Ruoli ---------- */
+  const RUOLI = { ins: { nome: 'Victor', lab: 'Insegnante' }, resp: { nome: 'Glenda', lab: 'Responsabile' }, tit: { nome: 'Andrea', lab: 'Titolare' } };
+  const st = { ruolo: 'resp', tab: 'oggi', stack: [], filtro: 'tutti', q: '', sett: 0, giorno: OGGI.getDay(), finite: false, altri: false, chiusi: false, f: {}, anim: false, fade: true, stat: 'mese', avv: { sel: [], tipo: 'novita', titolo: '', testo: '' }, reg: '' };
+  const isIns = () => st.ruolo === 'ins';
+  const isTit = () => st.ruolo === 'tit';
+  const io = () => RUOLI[st.ruolo].nome;
+
+  /* ---------- Programma settimanale (orari veri di Yoga Tribù) ---------- */
+  const PROG0 = [
+    [1, '7:00', 'Iyengar Flessibilità', 'Glenda'], [1, '8:45', 'Iyengar Flessibilità', 'Glenda'], [1, '17:45', 'Iyengar Flessibilità', 'Glenda'], [1, '19:15', 'Iyengar Flessibilità', 'Glenda'],
+    [2, '8:45', 'Iyengar Restorative', 'Glenda'], [2, '13:00', 'Iyengar Avanzato · Flessibilità', 'Glenda'], [2, '17:30', 'Ashtanga Mysore', 'Victor'], [2, '19:00', 'Ashtanga Guidata', 'Victor'],
+    [3, '7:15', 'Vinyasa', 'Giulia'], [3, '8:45', 'Iyengar Forza', 'Glenda'], [3, '17:45', 'Iyengar Forza', 'Glenda'], [3, '19:15', 'Iyengar Forza', 'Glenda'],
+    [4, '7:00', 'Ashtanga Respiro & Movimento', 'Daniela'], [4, '8:45', 'Iyengar SOS Dolori', 'Glenda'], [4, '13:00', 'Iyengar Avanzato · Forza', 'Glenda'], [4, '17:30', 'Ashtanga Mysore', 'Victor'], [4, '19:00', 'Ashtanga Guidata', 'Victor'],
+    [5, '7:00', 'Ashtanga Mysore', 'Victor'],
+    [6, '8:30', 'Ashtanga Mysore', 'Victor'], [6, '10:00', 'Vinyasa', 'Giulia'], [6, '17:00', 'Meditazione e Respiro', 'Giorgia'],
+    [0, '9:00', 'Approfondimento', 'Glenda e Mattia'],
+  ];
+  const capDi = (n) => n.startsWith('Ashtanga') ? 14 : n === 'Approfondimento' ? 20 : n.includes('Avanzato') ? 10 : n === 'Meditazione e Respiro' ? 10 : 12;
+  const durDi = (n) => n === 'Approfondimento' ? 150 : n === 'Vinyasa' || n === 'Meditazione e Respiro' ? 60 : 90;
+  const fDur = (m) => { const h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (r ? ' ' + r + ' min' : ''); };
+  const fineOra = (o, d) => { const t = mins(o) + d; return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+
+  /* ---------- Dati finti (tutto ciò che cambia sta in D, così "Annulla" ripristina) ---------- */
+  const A = (id, nome, g, o) => ({ id, nome, g, tipo: 'allievo', tel: '3' + (40 + hash(id) % 50) + ' ' + (100 + hash(id + 'a') % 900) + ' ' + (1000 + hash(id + 'b') % 9000), email: nome.toLowerCase().replace(/ /g, '.').replace(/[^a-z.]/g, '') + '@gmail.com', nascita: '1984-0' + (1 + hash(id) % 9) + '-1' + (hash(id) % 9), iscr: '2024-0' + (1 + hash(id + 'i') % 9) + '-15', cred: 4 + hash(id) % 9, scad: 30 + hash(id) % 60, ultima: 1 + hash(id) % 8, tot: 10 + hash(id) % 80, tag: [], salute: null, note: [], privacy: true, foto: true, com: hash(id) % 5 !== 0, ins: ['Victor'], msg: [], ...o });
+  const C = (id, nome, g, o) => ({ id, nome, g, tipo: 'contatto', tel: '3' + (40 + hash(id) % 50) + ' ' + (100 + hash(id + 'a') % 900) + ' ' + (1000 + hash(id + 'b') % 9000), fonte: 'Instagram', cerca: '', creato: -3, prova: null, richiamo: 0, msg: [], ...o });
+  let D = {
+    prog: PROG0.map(([g, ora, nome, ins], i) => ({ id: 'l' + i, g, ora, nome, ins, cap: capDi(nome), dur: durDi(nome) })),
+    P: [
+      A('p1', 'Marco Rossi', 'm', { nascita: '1979-03-12', iscr: '2023-09-18', cred: 7, scad: 57, ultima: 2, tot: 84, tag: ['Schiena'], salute: { txt: 'Ernia L4-L5: niente torsioni profonde, piegamenti in avanti con le ginocchia morbide.', d: -52 } }),
+      A('p2', 'Paolo Greco', 'm', { iscr: '2026-06-10', cred: 9, scad: 88, ultima: 3, tot: 12 }),
+      A('p3', 'Silvia Marino', 'f', { ins: ['Victor', 'Glenda'], tag: ['Gravidanza'], salute: { txt: 'Gravidanza, 20ª settimana: niente addominali intensi né inversioni.', d: -9 }, cred: 5, scad: 30, ultima: 6, tot: 46 }),
+      A('p4', 'Luca Costa', 'm', { foto: false, cred: 12, scad: 70, ultima: 5, tot: 31 }),
+      A('p5', 'Giulia Conti', 'f', { ins: ['Victor', 'Giulia'], cred: 3, scad: 4, ultima: 4, tot: 58 }),
+      A('p6', 'Sara Moretti', 'f', { ins: ['Glenda'], cred: 1, scad: 40, ultima: 0, tot: 22 }),
+      A('p7', 'Matteo Marino', 'm', { cred: 4, scad: 20, ultima: 36, tot: 19 }),
+      A('p8', 'Laura Fontana', 'f', { ins: ['Glenda'], nascita: '1985-11-24', iscr: '2021-10-04', cred: 8, scad: 61, ultima: 0, tot: 140 }),
+      A('p9', 'Roberto Gallo', 'm', { ins: ['Glenda'], cred: 2, scad: 25, ultima: 7, tot: 27 }),
+      A('p10', 'Francesca Bruno', 'f', { ins: ['Glenda', 'Victor'], cred: 6, scad: 33, ultima: 1, tot: 64 }),
+      A('p11', 'Anna Ricci', 'f', { cred: 10, scad: 80, ultima: 2, tot: 17 }),
+      A('p12', 'Chiara Bianchi', 'f', { ins: ['Glenda', 'Victor'], tag: ['Cervicali'], salute: { txt: 'Cervicale delicata: niente candela, sempre il supporto sotto le spalle.', d: -120 }, ultima: 0 }),
+      A('p13', 'Davide Ferrari', 'm', {}), A('p14', 'Martina Serra', 'f', { ins: ['Glenda', 'Victor'], ultima: 0 }), A('p15', 'Andrea Villa', 'm', {}),
+      A('p16', 'Silvia Longo', 'f', { ins: ['Glenda', 'Victor'], ultima: 0 }), A('p17', 'Elena Rinaldi', 'f', { ins: ['Glenda', 'Victor'], ultima: 0 }), A('p18', 'Giorgio Bassi', 'm', {}),
+      A('p19', 'Federica Zanin', 'f', { ins: ['Glenda', 'Victor'], nascita: null, privacy: false, ultima: 0 }), A('p20', 'Nicola Battaglia', 'm', {}),
+      A('p21', 'Valentina Dal Moro', 'f', { ins: ['Glenda', 'Victor'], ultima: 0 }), A('p22', 'Stefano Pegoraro', 'm', {}), A('p23', 'Irene Bordignon', 'f', { ins: ['Glenda', 'Victor'], ultima: 0 }),
+      A('p24', 'Giovanni Tonin', 'm', { ins: ['Glenda'], cred: 6, scad: 50, ultima: 44, tot: 38 }),
+      C('c1', 'Elena Fontana', 'f', { fase: 'prova', fonte: 'Instagram', cerca: 'Ha fatto Ashtanga anni fa, vuole riprendere', creato: -5, prova: { d: 0, ora: '17:30', lez: 'Ashtanga Mysore', ins: 'Victor' }, msg: [{ d: -5, chi: 'lei', txt: 'Ha chiesto della lezione di prova' }, { d: -4, chi: 'noi', txt: 'Prova fissata' }] }),
+      C('c2', 'Chiara Bonato', 'f', { fase: 'prova', fonte: 'Passaparola', cerca: 'Dolori alla schiena, preferisce la mattina', creato: -6, prova: { d: 1, ora: '8:45', lez: 'Iyengar Forza', ins: 'Glenda' } }),
+      C('c3', 'Davide Favero', 'm', { fase: 'fatta', fonte: 'Google', cerca: 'Corre, vuole più mobilità', creato: -10, prova: { d: -3, ora: '8:30', lez: 'Ashtanga Mysore', ins: 'Victor' } }),
+      C('c4', 'Martina Baggio', 'f', { fase: 'nuovo', fonte: 'Instagram', cerca: 'Mal di schiena, cerca orari serali', creato: -1, msg: [{ d: -1, chi: 'lei', txt: 'Ha scritto su WhatsApp' }] }),
+      C('c5', 'Lucia Bresolin', 'f', { fase: 'prova', fonte: 'Sito', cerca: 'Principiante assoluta', creato: -4, prova: { d: 3, ora: '7:00', lez: 'Ashtanga Mysore', ins: 'Victor' } }),
+      C('c6', 'Giorgia Tonin', 'f', { fase: 'nuovo', fonte: 'Passaparola', creato: -6, richiamo: 2, msg: [{ d: -3, chi: 'noi', txt: 'Le hai scritto, senza risposta' }] }),
+      C('c7', 'Paola Ceccato', 'f', { fase: 'perso', motivo: 'Orari non adatti', fonte: 'Instagram', creato: -30 }),
+    ],
+    pren: {
+      '2026-11-24|8:45': ['p8', 'p6', 'p12', 'p14', 'p19', 'p23', 'p17', 'p21', 'p16'],
+      '2026-11-24|13:00': ['p10', 'p3', 'p12', 'p16', 'p21', 'p17'],
+      '2026-11-24|17:30': ['p1', 'c1', 'p5', 'p4', 'p13', 'p15', 'p18', 'p20', 'p22', 'p19', 'p23'],
+      '2026-11-24|19:00': ['p2', 'p3', 'p4', 'p15', 'p13', 'p18', 'p20', 'p21', 'p14', 'p17', 'p16', 'p10', 'p22', 'p1'],
+    },
+    attesa: { '2026-11-24|19:00': ['p12', 'p11'] },
+    inc: [{ id: 'i1', pid: 'p2', desc: '10 lezioni', imp: 150, d: -3, ok: false }, { id: 'i2', pid: 'c3', desc: 'Lezione di prova', imp: 10, d: -3, ok: false }, { id: 'i3', pid: 'p20', desc: 'Lezione singola', imp: 20, d: -7, ok: false }],
+    incOk: [{ pid: 'p13', desc: '20 lezioni', imp: 240, d: -1, come: 'POS' }, { pid: 'p23', desc: '10 lezioni', imp: 150, d: -2, come: 'Contanti' }],
+    priv: [{ id: 'r1', pid: 'p11', ins: 'Victor', d: 2, ora: '10:00', tipo: 'Ashtanga, individuale', stato: 'attesa' }, { id: 'r2', pid: 'p17', ins: 'Glenda', d: 4, ora: '11:00', tipo: 'Iyengar, in due', stato: 'attesa' }],
+    disp: { Victor: [['Martedì', '10:00 – 12:00'], ['Giovedì', '10:00 – 13:00']], Glenda: [['Lunedì', '10:30 – 12:30'], ['Sabato', '11:00 – 13:00']], auto: { Victor: true, Glenda: false } },
+    disd: [{ id: 'd1', pid: 'p9', key: '2026-11-24|8:45', lez: 'Iyengar Restorative', ins: 'Glenda', min: 35, stato: 'persa' }],
+    rich: [{ id: 'q1', pid: 'p10', d: 0, ora: '11:42', txt: 'Ciao! A dicembre sono fuori per lavoro due settimane: si può sospendere il pacchetto?', reply: null }],
+    regali: [{ cod: 'YT-7KQ2', da: 'Marta', per: 'Irene Bordignon', cosa: '1 lezione', scade: '31 gennaio 2027', stato: 'attivo' }, { cod: 'YT-3MF8', da: 'Luca', per: 'Chiara Bianchi', cosa: '10 lezioni', scade: '28 febbraio 2027', stato: 'attivo' }, { cod: 'YT-9PL4', da: 'Sofia', per: 'Anna Ricci', cosa: '1 lezione', scade: '15 gennaio 2027', stato: 'usato' }],
+    blocchi: {}, mod: {}, done: {}, snooze: {}, inviati: [], emFatti: {},
+  };
+  const TAGS = ['Schiena', 'Cervicali', 'Gravidanza', 'Infortunio', 'Principiante', 'Mattina', 'Sera'];
+  const PACCHETTI = [['Lezione singola', 1, 20], ['10 lezioni', 10, 150], ['20 lezioni', 20, 240], ['25 lezioni', 25, 250]];
+
+  const per = (id) => D.P.find((p) => p.id === id);
+  const nome1 = (p) => p.nome.split(' ')[0];
+  const fem = (p) => p.g === 'f';
+  const daInc = (p) => D.inc.filter((x) => x.pid === p.id && !x.ok);
+  const sommaInc = (p) => daInc(p).reduce((a, x) => a + x.imp, 0);
+  const compleanno = (p) => p.nascita && p.nascita.slice(5) === ymd(OGGI).slice(5);
+  const eta = (p) => p.nascita ? OGGI.getFullYear() - +p.nascita.slice(0, 4) - (p.nascita.slice(5) > ymd(OGGI).slice(5) ? 1 : 0) : null;
+  const fNascita = (s) => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MESI[m - 1] + ' ' + y; };
+  const conNoi = (p) => { const [y, m] = p.iscr.split('-').map(Number); const mesi = (OGGI.getFullYear() - y) * 12 + OGGI.getMonth() + 1 - m; return mesi < 12 ? pl(Math.max(1, mesi), 'mese', 'mesi') : pl(Math.floor(mesi / 12), 'anno', 'anni'); };
+  const datiMancanti = (p) => [!p.nascita && 'data di nascita', !p.privacy && 'informativa privacy'].filter(Boolean);
+  const vedoPersona = (p) => !isIns() || (p.tipo === 'contatto' ? (!p.prova || p.prova.ins === io()) : p.ins.includes(io()));
+  const FASE = { nuovo: 'Da fissare la prova', prova: 'Prova fissata', fatta: 'Prova fatta', perso: 'Non prosegue' };
+
+  /* ---------- Lezioni di un giorno ---------- */
+  function lezioni(off) {
+    const d = giorno(off), k0 = ymd(d);
+    return D.prog.filter((l) => l.g === d.getDay()).map((l) => {
+      const key = k0 + '|' + l.ora, m = D.mod[key] || {};
+      return { ...l, ...m, key, off, d, blocco: D.blocchi[key] || null };
+    }).filter((l) => !isIns() || l.ins.includes(io())).sort((a, b) => mins(a.ora) - mins(b.ora));
+  }
+  function trovaLez(key) { const [ds] = key.split('|'); const off = Math.round((new Date(ds + 'T00:00') - OGGI) / 864e5); const tutte = D.prog.filter((l) => l.g === giorno(off).getDay()).map((l) => { const k = ds + '|' + l.ora; return { ...l, ...(D.mod[k] || {}), key: k, off, d: giorno(off), blocco: D.blocchi[k] || null }; }); return tutte.find((l) => l.key === key); }
+  function prenotati(l) {
+    if (D.pren[l.key]) return D.pren[l.key];
+    const all = D.P.filter((p) => p.tipo === 'allievo'), mio = all.filter((p) => p.ins.some((i) => l.ins.includes(i))), pool = mio.length >= 6 ? mio : all;
+    const n = Math.min(pool.length, 3 + hash(l.key) % (l.cap - 2));
+    const out = [...pool].sort((a, b) => hash(l.key + a.id) - hash(l.key + b.id)).slice(0, n).map((p) => p.id);
+    D.P.filter((c) => c.tipo === 'contatto' && c.fase === 'prova' && c.prova && ymd(giorno(c.prova.d)) + '|' + c.prova.ora === l.key).forEach((c) => out.unshift(c.id));
+    return out;
+  }
+  const attesa = (l) => D.attesa[l.key] || [];
+  const finita = (l) => l.off < 0 || (l.off === 0 && mins(l.ora) + l.dur <= ORA);
+  const puoGestire = (l) => !isIns() || l.ins.includes(io());
+  function segnali(l) {
+    const ps = prenotati(l).map(per).filter(Boolean), s = [];
+    const sal = ps.filter((p) => p.salute).length, prima = ps.filter((p) => p.tipo === 'contatto').length, euro = ps.reduce((a, p) => a + sommaInc(p), 0), nf = ps.filter((p) => p.tipo === 'contatto' || !p.foto).length;
+    if (sal) s.push(pl(sal, 'nota di salute', 'note di salute'));
+    if (prima) s.push(pl(prima, 'prima volta', 'prime volte'));
+    if (euro) s.push(euro + '€ da incassare');
+    if (nf && l.off === 0) s.push(nf + ' senza foto');
+    return s.join(' · ');
+  }
+
+  /* ---------- Da fare e suggerimenti: ogni persona una volta sola ---------- */
+  function daFare() {
+    const fare = [], momento = [], visti = new Set();
+    const add = (arr, it) => { if (D.done[it.k]) return; if (it.pid) { if (visti.has(it.pid)) return; visti.add(it.pid); } arr.push(it); };
+    const contatti = D.P.filter((p) => p.tipo === 'contatto' && vedoPersona(p));
+    contatti.filter((c) => c.fase === 'prova' && c.prova.d === 0).forEach((c) => add(fare, { k: 'prova|' + c.id, pid: c.id, ico: 'prova', tit: c.nome, sub: 'Prova oggi alle ' + c.prova.ora + ' · ' + c.prova.lez }));
+    D.priv.filter((r) => r.stato === 'attesa' && (!isIns() || r.ins === io())).forEach((r) => add(fare, { k: 'priv|' + r.id, tool: 'private', ico: 'privata', tit: 'Privata da confermare', sub: per(r.pid).nome + ' · ' + fBreve(r.d) + ' alle ' + r.ora + (isIns() ? '' : ' · ' + r.ins) }));
+    D.disd.filter((x) => x.stato === 'persa' && (!isIns() || x.ins === io())).forEach((x) => add(fare, { k: 'disd|' + x.id, tool: 'disdette', ico: 'disd', tit: 'Disdetta all’ultimo', sub: per(x.pid).nome + ' · ' + x.lez + ' di stamattina, ' + x.min + ' minuti prima' }));
+    if (!isIns()) D.rich.filter((r) => !r.reply).forEach((r) => add(fare, { k: 'rich|' + r.id, tool: 'richieste', ico: 'aiuto', tit: 'Richiesta di ' + per(r.pid).nome, sub: '«' + r.txt.slice(0, 48) + '…»' }));
+    contatti.filter((c) => c.fase === 'prova' && c.prova.d === 1).forEach((c) => add(fare, { k: 'avvisa|' + c.id, pid: c.id, ico: 'chat', tit: c.nome, sub: 'Prova domani alle ' + c.prova.ora + ': mandale il promemoria' }));
+    contatti.filter((c) => c.fase === 'nuovo' && c.richiamo <= 0).forEach((c) => add(fare, { k: 'nuovo|' + c.id, pid: c.id, ico: 'chat', tit: c.nome, sub: 'Ha scritto ' + fRel(c.creato) + ': tocca a te' }));
+    contatti.filter((c) => c.fase === 'fatta' && c.richiamo <= 0).forEach((c) => add(fare, { k: 'dopo|' + c.id, pid: c.id, ico: 'chat', tit: c.nome, sub: 'Prova fatta ' + fBreve(c.prova.d) + ': chiedi com’è andata' }));
+    if (!isIns()) { const da = D.inc.filter((x) => !x.ok); if (da.length && !D.done['inc']) fare.push({ k: 'inc', tool: 'incassi', ico: 'euro', tit: 'Da incassare', sub: pl(new Set(da.map((x) => x.pid)).size, 'persona', 'persone') + ' · ' + da.reduce((a, x) => a + x.imp, 0) + '€' }); }
+    const allievi = D.P.filter((p) => p.tipo === 'allievo' && vedoPersona(p) && !D.snooze[p.id]);
+    allievi.filter(compleanno).forEach((p) => add(momento, { k: 'comp|' + p.id, pid: p.id, m: 'compleanno', ico: 'regalo', tit: p.nome, sub: 'Compie ' + eta(p) + ' anni oggi' }));
+    allievi.filter((p) => p.scad <= 7 || p.cred <= 1).forEach((p) => add(momento, { k: 'scad|' + p.id, pid: p.id, m: 'scadenza', ico: 'cal', tit: p.nome, sub: p.cred <= 1 ? (p.cred === 1 ? 'Resta 1 lezione' : 'Nessuna lezione rimasta') : 'Il pacchetto scade tra ' + p.scad + ' giorni, ' + pl(p.cred, 'lezione rimasta', 'lezioni rimaste') }));
+    allievi.filter((p) => p.ultima >= 21).forEach((p) => add(momento, { k: 'risc|' + p.id, pid: p.id, m: 'rischio', ico: 'torna', tit: p.nome, sub: 'Non viene da ' + Math.round(p.ultima / 7) + ' settimane' }));
+    return { fare, momento };
+  }
+
+  /* ---------- Pezzi comuni ---------- */
+  const chev = `<span class="x">${ICO.go}</span>`;
+  const topnav = (lab) => `<div class="topnav"><button data-a="back">${ICO.back}${esc(lab)}</button></div>`;
+  const sec = (tit, corpo, dx = '') => `<section class="sec"><div class="sec-h"><h3>${tit}</h3>${dx}</div>${corpo}</section>`;
+  const avatar = (p) => `<span class="av ${p.tipo === 'contatto' ? 'c' : ''}">${p.nome.charAt(0)}</span>`;
+  const indietroLab = () => { const prev = st.stack[st.stack.length - 2]; if (!prev) return { oggi: 'Oggi', persone: 'Persone', sett: 'Settimana', studio: 'Studio' }[st.tab]; return prev.k === 'lez' ? 'Lezione' : prev.k === 'pers' ? nome1(per(prev.id)) : TOOLS[prev.id].t; };
+
+  function rigaLezione(l, next, conSegnali = true) {
+    const n = prenotati(l).length, s = l.blocco || !conSegnali ? '' : segnali(l);
+    const fra = next ? mins(l.ora) - ORA : 0, fraT = next ? (fra < 60 ? 'tra ' + fra + ' min' : 'tra ' + Math.floor(fra / 60) + ' h' + (fra % 60 ? ' ' + fra % 60 : '')) : '';
+    const sub = l.blocco ? 'Bloccata · ' + esc(l.blocco.motivo) : (n >= l.cap ? 'Al completo' + (attesa(l).length ? ', ' + attesa(l).length + ' in attesa' : '') : n + ' su ' + l.cap) + (isIns() ? '' : ' · ' + l.ins);
+    return `<button class="row ${next ? 'next' : ''} ${l.blocco ? 'off' : ''}" data-a="lez" data-v="${l.key}"><span class="t"><b>${l.ora}</b>${fraT ? `<small>${fraT}</small>` : ''}</span><span class="m"><b>${esc(l.nome)}</b><small>${sub}</small>${!l.blocco && s ? `<em class="fl">${s}</em>` : ''}</span>${chev}</button>`;
+  }
+  const rigaItem = (it) => `<button class="row" data-a="item" data-v="${it.k}"><span class="ic">${ICO[it.ico]}</span><span class="m"><b>${esc(it.tit)}</b><small>${esc(it.sub)}</small></span>${chev}</button>`;
+
+  /* ---------- OGGI ---------- */
+  function vOggi() {
+    const ls = lezioni(0), fin = ls.filter(finita), prossime = ls.filter((l) => !finita(l)), next = prossime.find((l) => !l.blocco);
+    let lez;
+    if (!ls.length) lez = `<div class="list"><p class="empty">${isIns() ? 'Oggi non hai lezioni.' : 'Oggi non ci sono lezioni.'}</p></div>`;
+    else lez = `<div class="list">${prossime.map((l) => rigaLezione(l, l === next)).join('')}${fin.length ? `<button class="row quiet" data-a="finite"><span class="m"><b>${fin.length === 1 ? '1 lezione finita' : fin.length + ' lezioni finite'}</b></span><span class="v">${st.finite ? 'Nascondi' : 'Mostra'}</span></button>${st.finite ? fin.map((l) => rigaLezione(l, false)).join('') : ''}` : ''}</div>`;
+    const { fare, momento } = daFare();
+    const N = 5, vis = st.altri ? fare : fare.slice(0, N);
+    const listaFare = fare.length ? `<div class="list">${vis.map(rigaItem).join('')}${fare.length > N ? `<button class="row quiet" data-a="altri"><span class="m"><b>${st.altri ? 'Mostra meno' : 'Altre ' + (fare.length - N)}</b></span></button>` : ''}</div>` : `<div class="list"><p class="empty">Niente da fare per ora.</p></div>`;
+    const listaMom = momento.length ? `<div class="list">${momento.map(rigaItem).join('')}</div>` : '';
+    return `<div class="scr ${st.fade ? 'fade' : ''}"><header class="hd"><div><p class="kick">${cap1(fData(OGGI))}</p><h1>Ciao ${io()}</h1></div><button class="btn btn-s" data-a="nuovo">+ Contatto</button></header>
+      ${sec(isIns() ? 'Le tue lezioni' : 'Lezioni di oggi', lez)}
+      ${sec('Da fare', listaFare, fare.length ? `<small>${fare.length}</small>` : '')}
+      ${momento.length ? sec('Se hai un momento', listaMom, '<small>a chi scrivere</small>') : ''}</div>`;
+  }
+
+  /* ---------- LEZIONE ---------- */
+  function vLezione(key) {
+    const l = trovaLez(key); if (!l) return '';
+    const ps = prenotati(l).map(per).filter(Boolean), n = ps.length, wait = attesa(l).map(per);
+    const nota = (p) => { const r = []; if (p.salute) r.push('<span>Salute: ' + esc(p.salute.txt) + '</span>'); if (p.tipo === 'contatto') r.push('Prima volta, è qui per la prova · paga 10€ in studio'); if (sommaInc(p)) r.push(sommaInc(p) + '€ da incassare'); if (p.tipo === 'contatto' || !p.foto) r.push('Senza foto né video'); return r; };
+    const conNote = ps.filter((p) => nota(p).length), altri = ps.filter((p) => !nota(p).length).sort((a, b) => a.nome.localeCompare(b.nome));
+    const rigaP = (p, extra) => `<button class="row" data-a="pers" data-v="${p.id}">${avatar(p)}<span class="m"><b>${esc(p.nome)}</b>${extra}</span>${chev}</button>`;
+    const elenco = n ? `<div class="list">${conNote.map((p) => rigaP(p, `<em class="fl">${nota(p).join('<br>')}</em>`)).join('')}${conNote.length && altri.length ? '<div class="divider">Tutti gli altri</div>' : ''}${altri.map((p) => rigaP(p, '')).join('')}</div>` : '<div class="list"><p class="empty">Nessuna prenotazione.</p></div>';
+    const azioni = puoGestire(l) ? (l.blocco ? `<div class="list"><button class="row" data-a="riattiva" data-v="${l.key}"><span class="m"><b>Riattiva la lezione</b><small>Chi era prenotato riceve un avviso</small></span>${chev}</button></div>`
+      : `<div class="list"><button class="row" data-a="modifica" data-v="${l.key}"><span class="m"><b>Cambia orario o posti</b></span>${chev}</button><button class="row" data-a="demo" data-v="Qui scegli la persona da aggiungere (prototipo)."><span class="m"><b>Aggiungi una persona</b></span>${chev}</button><button class="row danger" data-a="blocca" data-v="${l.key}"><span class="m"><b>Blocca la lezione</b><small>Avvisa i prenotati e restituisce il credito</small></span></button></div>`) : '';
+    return `<div class="scr ${st.anim ? 'push' : ''}">${topnav(indietroLab())}
+      <h2>${esc(l.nome)}</h2><p class="meta">${cap1(fData(l.d))} · ${l.ora} – ${fineOra(l.ora, l.dur)}${isIns() ? '' : ' · ' + l.ins}</p>
+      ${l.blocco ? `<div class="blocked"><b>Lezione bloccata</b><p class="small" style="margin-top:4px">${esc(l.blocco.motivo)}. Le persone prenotate sono state avvisate e il credito è tornato.</p></div>` : `
+      <div class="occ"><b>${n}</b><span>prenotati su ${l.cap}${wait.length ? ' · ' + wait.length + ' in lista d’attesa' : ''}</span></div><div class="bar"><i style="width:${Math.min(100, n / l.cap * 100)}%"></i></div>`}
+      ${l.blocco ? '' : sec('Prenotati', elenco)}
+      ${wait.length && !l.blocco ? sec('Lista d’attesa', `<div class="list">${wait.map((p, i) => `<button class="row" data-a="pers" data-v="${p.id}"><span class="av">${i + 1}</span><span class="m"><b>${esc(p.nome)}</b><small>Entra da sola se si libera un posto</small></span>${chev}</button>`).join('')}</div>`) : ''}
+      ${azioni ? sec('Lezione', azioni) : ''}</div>`;
+  }
+
+  /* ---------- PERSONA (allievo o contatto, stessa scheda) ---------- */
+  function motivoAllievo(p, m) {
+    if (m) return m;
+    if (!isIns() && sommaInc(p)) return 'incasso';
+    if (compleanno(p)) return 'compleanno';
+    if (p.scad <= 7 || p.cred <= 1) return 'scadenza';
+    if (p.ultima >= 21) return 'rischio';
+    return null;
+  }
+  function passo(p, m) {
+    const N = nome1(p), lei = fem(p) ? 'le' : 'gli', A_ = (a, v, t, cls = '') => `<button class="btn ${cls} w" data-a="${a}" data-v="${v}">${t}</button>`;
+    if (p.tipo === 'contatto') {
+      const pr = p.prova;
+      if (p.fase === 'nuovo') return { t: p.richiamo > 0 ? 'Hai scritto a ' + N + ', senza risposta. Te lo ricordo ' + fBreve(p.richiamo) + '.' : (p.msg.some((x) => x.chi === 'lei') ? N + ' ha scritto ' + fRel(p.creato) + ': tocca a te.' : 'Nessuna prova ancora fissata.'), b: A_('fissa', p.id, 'Fissa la prova') + A_('scrivi', p.id + '|risposta', 'Scrivi su WhatsApp', 'o') };
+      if (p.fase === 'prova' && pr.d === 0) return { t: 'Prova oggi alle ' + pr.ora + ', ' + pr.lez + ' con ' + pr.ins + '.', b: A_('provaFatta', p.id, 'Prova fatta') + A_('nonVenuto', p.id, fem(p) ? 'Non è venuta' : 'Non è venuto', 'o') };
+      if (p.fase === 'prova' && pr.d === 1 && !D.done['avvisa|' + p.id]) return { t: 'Prova domani alle ' + pr.ora + ', ' + pr.lez + ' con ' + pr.ins + '. Manda' + lei + ' il promemoria.', b: A_('scrivi', p.id + '|promemoria', 'Scrivi il promemoria') + A_('fissa', p.id, 'Sposta la prova', 'o') };
+      if (p.fase === 'prova') return { t: 'Prova ' + fBreve(pr.d) + ' alle ' + pr.ora + ', ' + pr.lez + ' con ' + pr.ins + '.', b: A_('fissa', p.id, 'Sposta la prova', 'o') };
+      if (p.fase === 'fatta') return p.richiamo > 0 ? { t: 'Prova fatta ' + fBreve(pr.d) + '. Te lo ricordo di nuovo ' + fBreve(p.richiamo) + '.', b: A_('iscrivi', p.id, 'Iscrivi') + A_('scrivi', p.id + '|dopoProva', 'Scrivi su WhatsApp', 'o') } : { t: 'Prova fatta ' + fBreve(pr.d) + ' (' + pr.lez + '). Chiedi' + lei + ' com’è andata.', b: A_('scrivi', p.id + '|dopoProva', 'Scrivi su WhatsApp') + A_('iscrivi', p.id, 'Iscrivi', 'o') };
+      if (p.fase === 'perso') return { t: 'Non prosegue: ' + p.motivo.toLowerCase() + '.', b: A_('riapri', p.id, 'Riapri il contatto', 'o') };
+    }
+    const mm = motivoAllievo(p, m); if (!mm) return null;
+    if (mm === 'incasso') return { t: sommaInc(p) + '€ da incassare: ' + daInc(p).map((x) => x.desc.toLowerCase() + ', ' + fBreve(x.d)).join('; ') + '.', b: A_('incassa', daInc(p)[0].id, 'Segna incassato') };
+    if (mm === 'compleanno') return { t: 'Oggi compie ' + eta(p) + ' anni.', b: A_('scrivi', p.id + '|compleanno', 'Fai gli auguri') };
+    if (mm === 'scadenza') return { t: p.cred <= 1 ? (p.cred === 1 ? 'Resta 1 lezione' : 'Nessuna lezione rimasta') + '.' : 'Il pacchetto scade tra ' + p.scad + ' giorni e ' + (p.cred === 1 ? 'resta 1 lezione' : 'restano ' + p.cred + ' lezioni') + '.', b: A_('scrivi', p.id + '|scadenza', 'Scrivi su WhatsApp') };
+    if (mm === 'rischio') return { t: 'Non viene da ' + Math.round(p.ultima / 7) + ' settimane.', b: A_('scrivi', p.id + '|rischio', 'Scrivi su WhatsApp') };
+    return null;
+  }
+  function vPersona(id, m) {
+    const p = per(id); if (!p) return '';
+    const ps = passo(p, m), isC = p.tipo === 'contatto';
+    const sub = isC ? 'Contatto · ' + FASE[p.fase] : (p.iscr === ymd(OGGI) ? (fem(p) ? 'Iscritta oggi' : 'Iscritto oggi') : (fem(p) ? 'Allieva' : 'Allievo') + ' da ' + conNoi(p) + ' · ' + pl(p.tot, 'lezione', 'lezioni'));
+    const r = (lab, val, a = '', v = '', cls = '') => a ? `<button class="row" data-a="${a}" data-v="${v}"><span class="m"><b>${lab}</b></span><span class="v ${cls}">${val}</span>${chev}</button>` : `<div class="row"><span class="m"><b>${lab}</b></span><span class="v ${cls}">${val}</span></div>`;
+    const incPasso = ps && motivoAllievo(p, m) === 'incasso';
+    let corpo = '';
+    if (isC) {
+      corpo += sec('Contatto', `<div class="list">${r('WhatsApp', p.tel, 'scrivi', p.id + '|libero', 'strong')}${r('Ci ha trovato da', p.fonte)}${p.cerca ? `<div class="row"><span class="m"><b>Cosa cerca</b><small>${esc(p.cerca)}</small></span></div>` : ''}${r('Primo contatto', fRel(p.creato))}</div>`);
+      if (p.msg.length) corpo += sec('Messaggi', `<div class="list">${p.msg.slice().reverse().map((x) => `<div class="row"><span class="m"><b>${esc(x.txt)}</b><small>${cap1(fRel(x.d))}</small></span></div>`).join('')}</div>`);
+    } else {
+      const crediti = r('Crediti', pl(p.cred, 'lezione', 'lezioni'), isIns() ? '' : 'crediti', p.id, 'strong');
+      const scad = r('Scadenza', 'tra ' + p.scad + ' giorni');
+      const ultima = r('Ultima lezione', fRel(-p.ultima));
+      const incRow = sommaInc(p) && !incPasso ? r('Da incassare', sommaInc(p) + '€' + (isIns() ? '' : ''), isIns() ? '' : 'incassa', daInc(p)[0] && daInc(p)[0].id, 'strong') : '';
+      corpo += sec('Lezioni', `<div class="list">${crediti}${scad}${ultima}${incRow}</div>`);
+      corpo += sec('Contatti', `<div class="list">${r('WhatsApp', p.tel, 'scrivi', p.id + '|libero', 'strong')}${r('Email', p.email)}${r('Data di nascita', p.nascita ? fNascita(p.nascita) + ' · ' + eta(p) + ' anni' : 'Manca', p.nascita ? '' : 'scrivi', p.id + '|dati')}</div>`);
+      corpo += sec('Iscrizione e privacy', `<div class="list">${r('Iscritto dal', fNascita(p.iscr))}${r('Informativa privacy', p.privacy ? 'Firmata' : 'Da far firmare', p.privacy ? '' : 'privacy', p.id)}${r('Foto e video', p.foto ? 'Sì' : 'No, non inquadrare')}${r('Novità dello studio', p.com ? 'Sì' : 'No')}</div>`);
+      corpo += sec('Tag', `<div class="list"><button class="row" data-a="tag" data-v="${p.id}"><span class="m">${p.tag.length ? `<span class="tags">${p.tag.map((t) => `<span class="tag">${t}</span>`).join('')}</span>` : '<b>Nessun tag</b>'}</span><span class="v">Modifica</span>${chev}</button></div>`);
+      corpo += sec('Note', `<div class="list">${p.note.map((x) => `<div class="row"><span class="m"><b>${esc(x.txt)}</b><small>${cap1(fRel(x.d))} · ${x.chi}</small></span></div>`).join('')}<button class="row" data-a="nota" data-v="${p.id}"><span class="m"><b style="color:var(--t-pd)">Aggiungi una nota</b></span></button></div>`);
+    }
+    const piede = isC && p.fase !== 'perso' ? `<div class="links" style="margin-top:28px">${p.fase !== 'prova' || p.prova.d !== 0 ? `<button class="link" data-a="rimanda" data-v="${p.id}">Rimanda</button>` : ''}<button class="link" data-a="chiudiC" data-v="${p.id}" style="color:var(--rischio)">Chiudi il contatto</button></div>`
+      : (!isC && ps && m ? `<div class="links" style="margin-top:28px"><button class="link" data-a="nonOra" data-v="${p.id}">Non ora, togli dai suggerimenti</button></div>` : '');
+    return `<div class="scr ${st.anim ? 'push' : ''}">${topnav(indietroLab())}
+      <div class="pers-h"><span class="av big ${isC ? 'c' : ''}">${p.nome.charAt(0)}</span><div><h2>${esc(p.nome)}</h2><p class="meta">${sub}</p></div></div>
+      ${!isC && p.salute ? `<div class="salute"><p class="lbl">${ICO.cuore}Salute</p><p>${esc(p.salute.txt)}</p><small>Scritta ${fRel(p.salute.d)} · la vedono solo gli insegnanti</small></div>` : ''}
+      ${!isC && datiMancanti(p).length ? `<p class="warn">Mancano: ${datiMancanti(p).join(' e ')}.</p>` : ''}
+      ${ps ? `<div class="box step"><p class="lbl">Adesso</p><p class="big">${esc(ps.t)}</p><div class="btns">${ps.b}</div></div>` : ''}
+      ${corpo}${piede}</div>`;
+  }
+
+  /* ---------- PERSONE ---------- */
+  const FILTRI = [['tutti', 'Tutti'], ['contatti', 'Contatti'], ['scadenza', 'In scadenza'], ['rischio', 'Non vengono'], ['incassare', 'Da incassare'], ['salute', 'Con note di salute'], ['nofoto', 'Senza foto']];
+  function filtra(k) {
+    const vis = D.P.filter(vedoPersona), all = vis.filter((p) => p.tipo === 'allievo');
+    return { tutti: vis.filter((p) => p.tipo === 'allievo' || p.fase !== 'perso'), contatti: vis.filter((p) => p.tipo === 'contatto' && (st.chiusi || p.fase !== 'perso')), scadenza: all.filter((p) => p.scad <= 7 || p.cred <= 1), rischio: all.filter((p) => p.ultima >= 21), incassare: vis.filter((p) => sommaInc(p) > 0), salute: all.filter((p) => p.salute), nofoto: all.filter((p) => !p.foto) }[k];
+  }
+  function stato1(p) {
+    if (p.tipo === 'contatto') return p.fase === 'prova' ? 'Prova ' + fBreve(p.prova.d) + ' alle ' + p.prova.ora : p.fase === 'fatta' ? 'Prova fatta ' + fBreve(p.prova.d) : p.fase === 'perso' ? 'Non prosegue' : 'Contatto, prova da fissare';
+    if (sommaInc(p) && !isIns()) return sommaInc(p) + '€ da incassare';
+    if (p.cred <= 1) return (p.cred === 1 ? 'Resta 1 lezione' : 'Nessuna lezione rimasta');
+    if (p.scad <= 7) return 'Scade tra ' + p.scad + ' giorni';
+    if (p.ultima >= 21) return 'Ultima lezione ' + fRel(-p.ultima);
+    return pl(p.cred, 'lezione', 'lezioni') + ' · scade tra ' + p.scad + ' giorni';
+  }
+  const ordC = (p) => p.fase === 'prova' ? p.prova.d : p.fase === 'fatta' ? 10 : p.fase === 'nuovo' ? 20 + Math.max(0, p.richiamo) : 99;
+  function listaPersone() {
+    const q = st.q.trim().toLowerCase(), l = filtra(st.filtro).filter((p) => !q || p.nome.toLowerCase().includes(q)).sort((a, b) => st.filtro === 'contatti' ? ordC(a) - ordC(b) || a.nome.localeCompare(b.nome) : a.nome.localeCompare(b.nome));
+    const extra = st.filtro === 'contatti' ? `<button class="row quiet" data-a="chiusi"><span class="m"><b>${st.chiusi ? 'Nascondi i contatti chiusi' : 'Mostra anche i contatti chiusi'}</b></span></button>` : '';
+    return `<div class="list">${l.map((p) => `<button class="row" data-a="pers" data-v="${p.id}">${avatar(p)}<span class="m"><b>${esc(p.nome)}</b><small>${stato1(p)}</small></span>${chev}</button>`).join('') || `<p class="empty">${q ? 'Nessuno si chiama così.' : 'Nessuno qui.'}</p>`}${extra}</div>`;
+  }
+  function vPersone() {
+    const vis = D.P.filter(vedoPersona), na = vis.filter((p) => p.tipo === 'allievo').length, nc = vis.filter((p) => p.tipo === 'contatto' && p.fase !== 'perso').length;
+    const filtri = FILTRI.filter(([k]) => !(k === 'incassare' && isIns()));
+    return `<div class="scr ${st.fade ? 'fade' : ''}"><header class="hd"><div><h1>Persone</h1><p class="meta">${pl(na, 'allievo', 'allievi')} · ${pl(nc, 'contatto', 'contatti')}${isIns() ? ' · solo delle tue lezioni' : ''}</p></div><button class="btn btn-s" data-a="nuovo">+ Aggiungi</button></header>
+      <div class="search">${ICO.cerca}<input class="in" id="q" type="search" placeholder="Cerca per nome" value="${esc(st.q)}" autocomplete="off" /></div>
+      <div class="chips" style="margin-top:14px">${filtri.map(([k, t]) => `<button class="chip ${st.filtro === k ? 'on' : ''}" data-a="filtro" data-v="${k}">${t} <small>${filtra(k).length}</small></button>`).join('')}</div>
+      <div id="lp" style="margin-top:18px">${listaPersone()}</div></div>`;
+  }
+
+  /* ---------- SETTIMANA ---------- */
+  function vSett() {
+    const lun = addD(OGGI, -((OGGI.getDay() + 6) % 7) + st.sett * 7), dom = addD(lun, 6);
+    const giorni = [...Array(7)].map((_, i) => addD(lun, i));
+    const sel = giorni.find((d) => d.getDay() === st.giorno) || giorni[0], off = Math.round((sel - OGGI) / 864e5), ls = lezioni(off);
+    const rng = lun.getMonth() === dom.getMonth() ? lun.getDate() + ' – ' + dom.getDate() + ' ' + MESI[dom.getMonth()] : lun.getDate() + ' ' + MESI[lun.getMonth()] + ' – ' + dom.getDate() + ' ' + MESI[dom.getMonth()];
+    return `<div class="scr ${st.fade ? 'fade' : ''}"><header class="hd"><div><h1>Settimana</h1></div><button class="btn btn-s" data-a="aggiungi">+ Lezione</button></header>
+      <div class="weeknav"><span>${st.sett === 0 ? 'Questa settimana · ' : st.sett === 1 ? 'Prossima settimana · ' : ''}${rng}</span><div><button data-a="sett" data-v="-1" aria-label="Settimana prima" ${st.sett <= 0 ? 'disabled' : ''}>${ICO.back}</button><button data-a="sett" data-v="1" aria-label="Settimana dopo" ${st.sett >= 3 ? 'disabled' : ''}>${ICO.go}</button></div></div>
+      <div class="days">${giorni.map((d) => { const o = Math.round((d - OGGI) / 864e5); return `<button class="day ${d.getDay() === sel.getDay() ? 'on' : ''} ${o === 0 ? 'today' : ''}" data-a="giorno" data-v="${d.getDay()}" aria-label="${fData(d)}"><small>${GGB[d.getDay()]}</small><b>${d.getDate()}</b><i class="${lezioni(o).length ? 'has' : ''}"></i></button>`; }).join('')}</div>
+      ${sec(cap1(fData(sel)), ls.length ? `<div class="list">${ls.map((l) => rigaLezione(l, false, false)).join('')}</div>` : `<div class="list"><p class="empty">${isIns() ? 'Nessuna tua lezione in questo giorno.' : 'Nessuna lezione in questo giorno.'}</p></div>`)}
+      ${sec('Assenze e chiusure', `<div class="list"><button class="row" data-a="chiusura"><span class="m"><b>${isIns() ? 'Blocca le tue lezioni per più giorni' : 'Chiudi lo studio o blocca più giorni'}</b><small>Ferie, ritiri, malattia</small></span>${chev}</button></div>`)}</div>`;
+  }
+
+  /* ---------- STUDIO (strumenti rari) ---------- */
+  const TOOLS = {
+    stat: { t: 'Statistiche', s: 'Come sta andando lo studio', ico: 'chart', chi: 'tit' },
+    private: { t: 'Lezioni private', s: 'Richieste e disponibilità', ico: 'privata' },
+    disdette: { t: 'Disdette all’ultimo', s: 'Meno di 2 ore prima: decidi tu sul credito', ico: 'disd' },
+    incassi: { t: 'Incassi', s: 'Da incassare e incassati', ico: 'euro', chi: 'resp' },
+    regali: { t: 'Regali', s: 'Cerca un codice', ico: 'regalo' },
+    avvisi: { t: 'Avvisi a un gruppo', s: 'Una notifica a chi scegli tu', ico: 'bell' },
+    richieste: { t: 'Richieste degli allievi', s: 'Messaggi arrivati dall’app', ico: 'aiuto', chi: 'resp' },
+    emergenza: { t: 'Emergenza', s: 'Se l’app sbaglia prima di una lezione', ico: 'sos', chi: 'resp' },
+  };
+  const puoTool = (k) => { const c = TOOLS[k].chi; return !c || (c === 'resp' ? !isIns() : isTit()); };
+  function vStudio() {
+    const g = (tit, ks) => { const r = ks.filter(puoTool); return r.length ? sec(tit, `<div class="list">${r.map((k) => `<button class="row" data-a="tool" data-v="${k}"><span class="ic">${ICO[TOOLS[k].ico]}</span><span class="m"><b>${TOOLS[k].t}</b><small>${TOOLS[k].s}</small></span>${chev}</button>`).join('')}</div>`) : ''; };
+    return `<div class="scr ${st.fade ? 'fade' : ''}"><header class="hd"><div><h1>Studio</h1><p class="meta">Yoga Tribù · Cassola</p></div></header>
+      ${g('Andamento', ['stat'])}${g('Lezioni', ['private', 'disdette'])}${g('Soldi', ['incassi', 'regali'])}${g('Comunicare', ['avvisi', 'richieste'])}${g('Se qualcosa va storto', ['emergenza'])}</div>`;
+  }
+  function vTool(id) {
+    const T = TOOLS[id], head = `<div class="scr ${st.anim ? 'push' : ''}">${topnav(indietroLab())}<h2>${T.t}</h2>`;
+    const f = { private: tPrivate, disdette: tDisdette, incassi: tIncassi, regali: tRegali, avvisi: tAvvisi, richieste: tRichieste, emergenza: tEmergenza, stat: tStat }[id];
+    return head + f() + '</div>';
+  }
+  function tPrivate() {
+    const mie = D.priv.filter((r) => !isIns() || r.ins === io()), att = mie.filter((r) => r.stato === 'attesa'), conf = mie.filter((r) => r.stato === 'ok');
+    const chi = isIns() ? [io()] : ['Victor', 'Glenda'];
+    return sec('Da confermare', att.length ? `<div class="list">${att.map((r) => `<button class="row" data-a="priv" data-v="${r.id}">${avatar(per(r.pid))}<span class="m"><b>${per(r.pid).nome}</b><small>${cap1(fBreve(r.d))} alle ${r.ora} · ${r.tipo}${isIns() ? '' : ' · ' + r.ins}</small></span>${chev}</button>`).join('')}</div>` : '<div class="list"><p class="empty">Nessuna richiesta da confermare.</p></div>')
+      + (conf.length ? sec('Confermate', `<div class="list">${conf.map((r) => `<div class="row">${avatar(per(r.pid))}<span class="m"><b>${per(r.pid).nome}</b><small>${cap1(fBreve(r.d))} alle ${r.ora} · ${r.tipo}</small></span></div>`).join('')}</div>`) : '')
+      + chi.map((n) => sec(isIns() ? 'Quando sei disponibile' : 'Disponibilità di ' + n, `<div class="list">${D.disp[n].map(([g, o]) => `<div class="row"><span class="m"><b>${g}</b></span><span class="v">${o}</span></div>`).join('')}<button class="row" data-a="autoConf" data-v="${n}"><span class="m"><b>Conferma da sola</b><small>${D.disp.auto[n] ? 'Le richieste in questi orari si confermano senza di te' : 'Ogni richiesta aspetta la tua conferma'}</small></span><span class="sw ${D.disp.auto[n] ? 'on' : ''}" role="switch" aria-checked="${D.disp.auto[n]}"></span></button><button class="row" data-a="demo" data-v="Qui aggiungi un giorno e un orario (prototipo)."><span class="m"><b style="color:var(--t-pd)">Aggiungi un orario</b></span></button></div>`)).join('');
+  }
+  function tDisdette() {
+    const l = D.disd.filter((x) => !isIns() || x.ins === io());
+    return `<p class="meta">Arrivate a meno di 2 ore dalla lezione. Il credito non torna da solo: se l’imprevisto è vero, puoi restituirlo.</p>` + sec('Ultimi giorni', l.length ? `<div class="list">${l.map((x) => `<button class="row" data-a="disd" data-v="${x.id}" ${x.stato !== 'persa' ? 'disabled' : ''}>${avatar(per(x.pid))}<span class="m"><b>${per(x.pid).nome}</b><small>${x.lez} di oggi · ${x.min} minuti prima</small></span><span class="v">${x.stato === 'persa' ? 'Credito perso' : 'Restituito'}</span>${x.stato === 'persa' ? chev : ''}</button>`).join('')}</div>` : '<div class="list"><p class="empty">Nessuna disdetta all’ultimo.</p></div>');
+  }
+  function tIncassi() {
+    const da = D.inc.filter((x) => !x.ok), tot = da.reduce((a, x) => a + x.imp, 0);
+    return `<div class="occ"><b>${tot}€</b><span>da incassare in studio</span></div>`
+      + sec('Da incassare', da.length ? `<div class="list">${da.map((x) => `<button class="row" data-a="incassa" data-v="${x.id}">${avatar(per(x.pid))}<span class="m"><b>${per(x.pid).nome}</b><small>${x.desc} · ${fBreve(x.d)}</small></span><span class="v strong">${x.imp}€</span>${chev}</button>`).join('')}</div>` : '<div class="list"><p class="empty">Tutto incassato.</p></div>')
+      + sec('Incassati di recente', `<div class="list">${D.incOk.map((x) => `<div class="row"><span class="m"><b>${per(x.pid).nome}</b><small>${x.desc} · ${x.come} · ${fBreve(x.d)}</small></span><span class="v">${x.imp}€</span></div>`).join('')}</div>`);
+  }
+  function tRegali() {
+    const q = st.reg.trim().toUpperCase(), trovato = q ? D.regali.find((r) => r.cod === q) : null;
+    const ris = !q ? '' : trovato ? `<div class="box" style="margin-top:16px"><p class="lbl" style="font-size:13px;font-weight:600;letter-spacing:.07em;color:var(--t-pd)">${trovato.cod}</p><p class="big" style="font-size:17px;margin-top:4px">${trovato.cosa} per ${trovato.per}</p><p class="meta">Regalo di ${trovato.da} · valido fino al ${trovato.scade}</p>${trovato.stato === 'attivo' ? `<div class="btns"><button class="btn w" data-a="regUsa" data-v="${trovato.cod}">Segna come usato</button></div>` : '<p class="warn">Già usato.</p>'}</div>` : `<p class="warn">Nessun regalo con il codice ${esc(q)}. Controlla le lettere, per esempio YT-7KQ2.</p>`;
+    return `<label class="f"><span>Codice del regalo</span><input class="in" id="regq" placeholder="Per esempio YT-7KQ2" value="${esc(st.reg)}" autocomplete="off" autocapitalize="characters" /></label><div class="btns"><button class="btn w" data-a="regCerca">Cerca</button></div>${ris}`
+      + sec('Da usare', `<div class="list">${D.regali.filter((r) => r.stato === 'attivo').map((r) => `<div class="row"><span class="m"><b>${r.per}</b><small>${r.cosa} · regalo di ${r.da} · ${r.cod}</small></span></div>`).join('') || '<p class="empty">Nessun regalo da usare.</p>'}</div>`);
+  }
+  function gruppiAvviso() {
+    const all = D.P.filter((p) => p.tipo === 'allievo' && vedoPersona(p)), g = [];
+    if (!isIns()) g.push(['tutti', 'Tutti gli allievi', all]);
+    const lez = [...new Set(D.prog.filter((l) => !isIns() || l.ins.includes(io())).map((l) => l.nome))].filter((n) => n.startsWith('Ashtanga M') || n.startsWith('Ashtanga G') || n === 'Iyengar Forza' || n === 'Iyengar Flessibilità');
+    lez.forEach((n) => { const ins = D.prog.find((l) => l.nome === n).ins; g.push(['lez|' + n, 'Chi viene a ' + n, all.filter((p) => p.ins.includes(ins) && hash(p.id + n) % 3)]); });
+    TAGS.slice(0, 2).forEach((t) => { const l = all.filter((p) => p.tag.includes(t)); if (l.length) g.push(['tag|' + t, 'Tag ' + t, l]); });
+    g.push(['scad', 'Pacchetto in scadenza', all.filter((p) => p.scad <= 7 || p.cred <= 1)]);
+    return g;
+  }
+  function destinatari() {
+    const set = new Map(); gruppiAvviso().filter(([k]) => st.avv.sel.includes(k)).forEach(([, , l]) => l.forEach((p) => set.set(p.id, p)));
+    const tutti = [...set.values()], ok = tutti.filter((p) => st.avv.tipo === 'importante' || p.com);
+    return { tutti, ok, fuori: tutti.length - ok.length };
+  }
+  function tAvvisi() {
+    const A_ = st.avv, R = destinatari(), pronto = R.ok.length && A_.titolo.trim() && A_.testo.trim();
+    return `<p class="lblx" style="margin-top:20px">A chi arriva</p><div class="chips wrap">${gruppiAvviso().map(([k, t, l]) => `<button class="chip ${A_.sel.includes(k) ? 'on' : ''}" data-a="avvSel" data-v="${esc(k)}">${t} <small>${l.length}</small></button>`).join('')}</div>
+      <p class="lblx">Che tipo di avviso</p><div class="chips wrap"><button class="chip ${A_.tipo === 'novita' ? 'on' : ''}" data-a="avvTipo" data-v="novita">Novità e proposte</button><button class="chip ${A_.tipo === 'importante' ? 'on' : ''}" data-a="avvTipo" data-v="importante">Avviso importante</button></div>
+      <p class="note">${A_.tipo === 'novita' ? 'Arriva solo a chi ha accettato le novità dello studio.' : 'Arriva a tutto il gruppo. Solo per cambi di orario e cose da sapere, mai per promuovere.'}</p>
+      <label class="f"><span>Titolo</span><input class="in" data-f="avvTitolo" value="${esc(A_.titolo)}" placeholder="Per esempio: Cambio di orario giovedì" /></label>
+      <label class="f"><span>Testo</span><textarea class="in" rows="3" data-f="avvTesto" placeholder="Poche parole, chiare">${esc(A_.testo)}</textarea></label>
+      <p class="note" id="avv-n">${R.tutti.length ? 'Arriva a ' + pl(R.ok.length, 'persona', 'persone') + (R.fuori ? '. ' + R.fuori + ' non hanno accettato le novità e restano fuori.' : '.') : 'Scegli almeno un gruppo.'} Non scrivere mai la condizione di salute di qualcuno.</p>
+      <div class="btns"><button class="btn w" data-a="avvPrepara" id="avv-b" ${pronto ? '' : 'disabled'}>Controlla e invia</button></div>
+      ${D.inviati.length ? sec('Inviati', `<div class="list">${D.inviati.map((x) => `<div class="row"><span class="m"><b>${esc(x.titolo)}</b><small>Oggi · ${pl(x.n, 'persona', 'persone')}</small></span></div>`).join('')}</div>`) : ''}`;
+  }
+  function tRichieste() {
+    return sec('Senza risposta', `<div class="list">${D.rich.filter((r) => !r.reply).map((r) => `<button class="row" data-a="rich" data-v="${r.id}">${avatar(per(r.pid))}<span class="m"><b>${per(r.pid).nome}</b><small>${esc(r.txt)}</small></span>${chev}</button>`).join('') || '<p class="empty">Hai risposto a tutti.</p>'}</div>`)
+      + (D.rich.some((r) => r.reply) ? sec('Risposte', `<div class="list">${D.rich.filter((r) => r.reply).map((r) => `<div class="row"><span class="m"><b>${per(r.pid).nome}</b><small>Tu: ${esc(r.reply)}</small></span></div>`).join('')}</div>`) : '');
+  }
+  function tEmergenza() {
+    const ls = lezioni(0).filter((l) => !finita(l));
+    return `<p class="meta">La lezione si fa lo stesso: chi si presenta entra. Poi sistemi i crediti da qui.</p>
+      ${sec('Subito', `<div class="list"><a class="row" href="tel:+393287675966" style="text-decoration:none;color:inherit"><span class="ic">${ICO.tel}</span><span class="m"><b>Chiama lo studio</b><small>328 767 5966</small></span>${chev}</a><button class="row" data-a="demo" data-v="L’elenco di oggi è salvato sul telefono: si apre anche senza rete (prototipo)."><span class="ic">${ICO.persone}</span><span class="m"><b>Elenco di oggi sul telefono</b><small>Salvato alle 15:00, si apre anche senza rete</small></span>${chev}</button></div>`)}
+      ${sec('Restituisci i crediti di una lezione', ls.length ? `<div class="list">${ls.map((l) => `<button class="row" data-a="emRest" data-v="${l.key}" ${D.emFatti[l.key] ? 'disabled' : ''}><span class="t"><b>${l.ora}</b></span><span class="m"><b>${l.nome}</b><small>${D.emFatti[l.key] ? 'Crediti restituiti e persone avvisate' : pl(prenotati(l).length, 'persona', 'persone')}</small></span>${D.emFatti[l.key] ? '' : chev}</button>`).join('')}</div>` : '<div class="list"><p class="empty">Le lezioni di oggi sono finite.</p></div>')}`;
+  }
+  function tStat() {
+    const P_ = { mese: ['Novembre', 'rispetto a ottobre'], tre: ['Ultimi 3 mesi', 'rispetto ai 3 mesi prima'], anno: ['Ultimo anno', 'rispetto all’anno prima'] }[st.stat];
+    const v = { mese: [21, '+2', 46, '+5%', '58%', '+6 punti', 3, '−1'], tre: [21, '+4', 44, '+3%', '54%', '+2 punti', 9, '−2'], anno: [21, '+7', 41, '+11%', '51%', '+9 punti', 34, '+3'] }[st.stat];
+    const top = [['Ashtanga Guidata · mar 19:00', 98], ['Iyengar Flessibilità · lun 19:15', 94], ['Ashtanga Mysore · sab 8:30', 88], ['Iyengar Forza · mer 17:45', 81], ['Vinyasa · mer 7:15', 52]];
+    const fonti = [['Passaparola', 46], ['Instagram', 31], ['Google', 15], ['Altro', 8]];
+    const bar = (t, n, s = '%') => `<div class="row"><div class="hb"><div class="l"><b style="font-weight:500">${t}</b><span>${n}${s}</span></div><div class="bar"><i style="width:${n}%"></i></div></div></div>`;
+    return `<div class="chips" style="margin-top:16px">${[['mese', 'Questo mese'], ['tre', '3 mesi'], ['anno', 'Anno']].map(([k, t]) => `<button class="chip ${st.stat === k ? 'on' : ''}" data-a="statP" data-v="${k}">${t}</button>`).join('')}</div>
+      <p class="meta" style="margin-top:12px">${P_[0]}, ${P_[1]}</p>
+      <div class="kpis" style="margin-top:16px">
+        <button class="kpi" data-a="demo" data-v="Si apre lo storico completo degli allievi attivi (prototipo)."><b>${v[0]}</b><span>allievi attivi</span><em>${v[1]}</em></button>
+        <button class="kpi" data-a="demo" data-v="Si apre lo storico delle prenotazioni (prototipo)."><b>${v[2]}</b><span>prenotazioni a settimana</span><em>${v[3]}</em></button>
+        <button class="kpi" data-a="demo" data-v="Si apre il percorso dei contatti, fase per fase (prototipo)."><b>${v[4]}</b><span>dopo la prova si iscrive</span><em>${v[5]}</em></button>
+        <button class="kpi" data-a="demo" data-v="Si apre l’elenco delle disdette all’ultimo (prototipo)."><b>${v[6]}</b><span>disdette all’ultimo</span><em class="giu">${v[7]}</em></button></div>
+      ${sec('Lezioni più piene', `<div class="list">${top.map(([t, n]) => bar(t, n)).join('')}</div>`)}
+      ${sec('Da dove arrivano gli iscritti', `<div class="list">${fonti.map(([t, n]) => bar(t, n)).join('')}</div>`)}
+      <div class="links" style="margin-top:22px"><button class="link" data-a="demo" data-v="Scarica il rapporto del mese senza nomi (prototipo).">Esporta il rapporto del mese</button></div>`;
+  }
+
+  /* ---------- Fogli dal basso ---------- */
+  const sheet = document.getElementById('sheet'), card = document.getElementById('sheet-card');
+  let sheetFn = null;
+  function apriFoglio(fn) { sheetFn = fn; st.f = {}; card.innerHTML = '<div class="grab"></div><button class="close" data-a="chiudiFoglio" aria-label="Chiudi">' + ICO.x + '</button>' + fn(); sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false'); card.scrollTop = 0; }
+  function aggiornaFoglio() { if (!sheetFn) return; const y = card.scrollTop; card.innerHTML = '<div class="grab"></div><button class="close" data-a="chiudiFoglio" aria-label="Chiudi">' + ICO.x + '</button>' + sheetFn(); card.scrollTop = y; card.style.animation = 'none'; }
+  function chiudiFoglio() { sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); sheetFn = null; card.style.animation = ''; }
+  const chipF = (k, v, t, sub = '') => `<button class="chip ${st.f[k] === v ? 'on' : ''}" data-a="fset" data-k="${k}" data-v="${esc(v)}">${t}${sub ? ' <small>' + sub + '</small>' : ''}</button>`;
+  const checkF = (k, b, s = '') => `<button class="check ${st.f[k] ? 'on' : ''}" data-a="ftog" data-k="${k}"><i></i><span><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span></button>`;
+
+  const TPL = {
+    risposta: (p) => `Ciao ${nome1(p)}, grazie per averci scritto! Ti va di venire a provare? La lezione di prova costa 10€ e il tappetino te lo diamo noi. Dimmi che giorni ti sono comodi.`,
+    promemoria: (p) => `Ciao ${nome1(p)}! Ti ricordo la lezione di prova domani alle ${p.prova.ora}, ${p.prova.lez}. Vieni 10 minuti prima con abiti comodi. A domani!`,
+    dopoProva: (p) => `Ciao ${nome1(p)}! Com'è andata la lezione di prova? Se ti va ti aiuto a scegliere la lezione e il pacchetto giusti per te.`,
+    conferma: (p) => `Ciao ${nome1(p)}, ti aspettiamo ${fBreve(p.prova.d)} alle ${p.prova.ora} per la lezione di prova di ${p.prova.lez}. Studio Yoga Tribù, San Giuseppe di Cassola.`,
+    scadenza: (p) => p.cred <= 1 ? `Ciao ${nome1(p)}, ti resta ${p.cred === 1 ? 'una lezione' : 'nessuna lezione'} nel pacchetto. Quando passi in studio lo rinnoviamo insieme. Ti aspettiamo sul tappetino!` : `Ciao ${nome1(p)}, il tuo pacchetto scade tra ${p.scad} giorni e ti restano ${p.cred} lezioni. Ti aspettiamo sul tappetino!`,
+    rischio: (p) => `Ciao ${nome1(p)}, è un po' che non ti vediamo. Tutto bene? Ti aspettiamo in studio quando vuoi.`,
+    compleanno: (p) => `Auguri ${nome1(p)}! Tutta la tribù ti abbraccia.`,
+    dati: (p) => `Ciao ${nome1(p)}! Ci manca ancora la tua data di nascita: la trovi in Profilo, Modifica profilo. Ti bastano 30 secondi.`,
+    libero: () => '',
+  };
+  function fScrivi(id, tpl) {
+    const p = per(id); if (st.f.msg === undefined) st.f.msg = TPL[tpl](p);
+    return `<h2>A ${esc(p.nome)}</h2><p class="meta">WhatsApp · ${p.tel}</p><label class="f"><span>Messaggio</span><textarea class="in" rows="5" data-f="msg">${esc(st.f.msg)}</textarea></label><p class="note">Si apre WhatsApp con il testo già scritto: lo invii tu. Nel prototipo non parte niente.</p>
+      <div class="btns"><button class="btn w" data-a="invia" data-v="${id}|${tpl}">Apri WhatsApp</button><button class="btn o w" data-a="chiudiFoglio">Annulla</button></div>`;
+  }
+  function fFissa(id) {
+    const p = per(id); if (st.f.d === undefined) { st.f.d = p.prova ? String(Math.max(0, p.prova.d)) : '1'; st.f.o = p.prova && p.prova.d >= 0 ? p.prova.ora : ''; }
+    const giorni = [0, 1, 2, 3, 4, 5, 6].filter((o) => D.prog.some((l) => l.g === giorno(o).getDay()));
+    const ls = D.prog.filter((l) => l.g === giorno(+st.f.d).getDay() && (+st.f.d > 0 || mins(l.ora) > ORA) && l.nome !== 'Approfondimento').sort((a, b) => mins(a.ora) - mins(b.ora));
+    return `<h2>Prova di ${esc(nome1(p))}</h2><p class="lblx">Giorno</p><div class="chips">${giorni.map((o) => chipF('d', String(o), cap1(fBreve(o)))).join('')}</div>
+      <p class="lblx">Lezione</p>${ls.length ? `<div class="list">${ls.map((l) => `<button class="row" data-a="fset" data-k="o" data-v="${l.ora}"><span class="t"><b>${l.ora}</b></span><span class="m"><b>${l.nome}</b><small>${l.ins}</small></span><span class="check ${st.f.o === l.ora ? 'on' : ''}" style="width:auto;padding:0;min-height:0"><i></i></span></button>`).join('')}</div>` : '<p class="muted">Nessuna lezione libera in questo giorno.</p>'}
+      <div class="btns"><button class="btn w" data-a="fissaOk" data-v="${id}" ${st.f.o && ls.some((l) => l.ora === st.f.o) ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  function fRimanda(id) {
+    const p = per(id);
+    return `<h2>Rimanda ${esc(nome1(p))}</h2><p class="meta">Sparisce da Oggi e torna quando scegli tu.</p><div class="chips wrap" style="margin-top:16px">${chipF('r', '1', 'Domani')}${chipF('r', '3', 'Tra 3 giorni')}${chipF('r', '7', 'Tra una settimana')}</div>
+      <div class="btns"><button class="btn w" data-a="rimandaOk" data-v="${id}" ${st.f.r ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  function fChiudiC(id) {
+    const p = per(id);
+    return `<h2>Chiudere ${esc(nome1(p))}?</h2><p class="meta">Non comparirà più tra i contatti da seguire. Puoi riaprirlo quando vuoi.</p><p class="lblx">Perché non prosegue</p><div class="chips wrap">${['Troppo lontano', 'Prezzo', 'Orari non adatti', 'Non risponde', 'Altro'].map((m) => chipF('m', m, m)).join('')}</div>
+      <div class="btns two"><button class="btn o" data-a="chiudiFoglio">Annulla</button><button class="btn del" data-a="chiudiCOk" data-v="${id}" ${st.f.m ? '' : 'disabled'}>Chiudi il contatto</button></div>`;
+  }
+  function fIscrivi(id) {
+    const p = per(id); if (st.f.nome === undefined) { st.f.nome = p.nome; st.f.tel = p.tel; }
+    return `<h2>Iscrivi ${esc(nome1(p))}</h2><label class="f"><span>Nome e cognome</span><input class="in" data-f="nome" value="${esc(st.f.nome)}" /></label><label class="f"><span>Telefono</span><input class="in" data-f="tel" value="${esc(st.f.tel)}" inputmode="tel" /></label>
+      <p class="lblx">Pacchetto</p><div class="chips wrap">${PACCHETTI.map(([n, , e]) => chipF('pac', n, n, e + '€')).join('')}</div>
+      <div style="margin-top:10px">${checkF('priv', 'Ha ricevuto l’informativa privacy', 'Obbligatorio')}${checkF('nov', 'Vuole ricevere le novità dello studio', 'Facoltativo, chiedilo a voce')}</div>
+      <p class="note">La data di nascita la inserisce ${fem(p) ? 'lei' : 'lui'} al primo accesso all’app. Il pacchetto risulta da incassare in studio.</p>
+      <div class="btns"><button class="btn w" data-a="iscriviOk" data-v="${id}" ${st.f.pac && st.f.priv && (st.f.nome || '').trim() ? '' : 'disabled'}>Iscrivi</button></div>`;
+  }
+  function fNuovo() {
+    if (!st.f.tipo) st.f.tipo = 'contatto';
+    const c = st.f.tipo === 'contatto';
+    return `<h2>${c ? 'Nuovo contatto' : 'Nuovo allievo'}</h2><div class="chips wrap" style="margin-top:14px">${chipF('tipo', 'contatto', 'Non è ancora iscritto')}${chipF('tipo', 'allievo', 'Si iscrive adesso')}</div>
+      <label class="f"><span>Nome e cognome</span><input class="in" data-f="nome" value="${esc(st.f.nome || '')}" placeholder="Basta il nome" /></label><label class="f"><span>Telefono</span><input class="in" data-f="tel" value="${esc(st.f.tel || '')}" inputmode="tel" placeholder="Facoltativo" /></label>
+      ${c ? `<p class="lblx">Ci ha trovato da</p><div class="chips wrap">${['Instagram', 'Passaparola', 'Google', 'Sito', 'Passava di qui'].map((x) => chipF('fonte', x, x)).join('')}</div><label class="f"><span>Cosa cerca</span><input class="in" data-f="cerca" value="${esc(st.f.cerca || '')}" placeholder="Facoltativo" /></label>`
+        : `<p class="lblx">Pacchetto</p><div class="chips wrap">${PACCHETTI.map(([n, , e]) => chipF('pac', n, n, e + '€')).join('')}</div><div style="margin-top:10px">${checkF('priv', 'Ha ricevuto l’informativa privacy', 'Obbligatorio')}</div>`}
+      <div class="btns"><button class="btn w" data-a="nuovoOk" ${(st.f.nome || '').trim() && (c || (st.f.pac && st.f.priv)) ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  function fCrediti(id) {
+    const p = per(id); if (st.f.n === undefined) st.f.n = p.cred;
+    const diff = st.f.n - p.cred;
+    return `<h2>Crediti di ${esc(nome1(p))}</h2><div class="stepper"><button data-a="credD" data-v="-1" aria-label="Uno in meno">−</button><b>${st.f.n}</b><button data-a="credD" data-v="1" aria-label="Uno in più">+</button></div>
+      <p class="meta" style="text-align:center">${diff ? 'Da ' + p.cred + ' a ' + st.f.n + ' crediti' : 'Oggi ha ' + pl(p.cred, 'credito', 'crediti')}</p>
+      <p class="lblx">Perché</p><div class="chips wrap">${['Lezione in omaggio', 'Correzione di un errore', 'Lezione recuperata'].map((m) => chipF('m', m, m)).join('')}</div>
+      <p class="note">Ogni cambio resta scritto nella storia dei crediti, con il tuo nome.</p>
+      <div class="btns"><button class="btn w" data-a="credOk" data-v="${id}" ${diff && st.f.m ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  function fIncassa(iid) {
+    const x = D.inc.find((y) => y.id === iid), p = per(x.pid);
+    return `<h2>${x.imp}€ da ${esc(p.nome)}</h2><p class="meta">${x.desc} · ${fBreve(x.d)}</p><p class="lblx">Come ha pagato</p><div class="chips wrap">${chipF('come', 'Contanti', 'Contanti')}${chipF('come', 'POS', 'POS')}</div>
+      <div class="btns"><button class="btn w" data-a="incassaOk" data-v="${iid}" ${st.f.come ? '' : 'disabled'}>Segna incassato</button></div>`;
+  }
+  function fNota(id) {
+    return `<h2>Nota su ${esc(nome1(per(id)))}</h2><label class="f"><span>Cosa vuoi ricordare</span><textarea class="in" rows="4" data-f="txt">${esc(st.f.txt || '')}</textarea></label>${checkF('sal', 'È una nota di salute', 'Va in cima alla scheda e la vedono solo gli insegnanti')}
+      <div class="btns"><button class="btn w" data-a="notaOk" data-v="${id}" ${(st.f.txt || '').trim() ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  function fTag(id) {
+    const p = per(id);
+    return `<h2>Tag di ${esc(nome1(p))}</h2><p class="meta">Servono a trovare le persone e a scegliere a chi mandare un avviso.</p><div class="chips wrap" style="margin-top:16px">${TAGS.map((t) => `<button class="chip ${p.tag.includes(t) ? 'on' : ''}" data-a="tagT" data-v="${id}|${t}">${t}</button>`).join('')}</div><div class="btns"><button class="btn o w" data-a="chiudiFoglio">Fatto</button></div>`;
+  }
+  function fBlocca(key) {
+    const l = trovaLez(key), n = prenotati(l).length;
+    return `<h2>Bloccare ${esc(l.nome)}?</h2><p class="meta">${cap1(fData(l.d))} alle ${l.ora}</p><p class="lblx">Motivo, lo leggono gli allievi</p><div class="chips wrap">${[l.ins.split(' ')[0] + ' non sta bene', 'Imprevisto in studio', l.ins.split(' ')[0] + ' ha un impegno'].map((m) => chipF('m', m, m)).join('')}</div>
+      <p class="warn">${n ? pl(n, 'persona prenotata riceve', 'persone prenotate ricevono') + ' un avviso e il credito torna a tutte.' : 'Nessuno è prenotato.'}</p>
+      <div class="btns two"><button class="btn o" data-a="chiudiFoglio">Annulla</button><button class="btn del" data-a="bloccaOk" data-v="${key}" ${st.f.m ? '' : 'disabled'}>Blocca la lezione</button></div>`;
+  }
+  function fModifica(key) {
+    const l = trovaLez(key); if (st.f.cap === undefined) { st.f.cap = l.cap; st.f.ora = l.ora; st.f.scope = 'una'; }
+    return `<h2>${esc(l.nome)}</h2><p class="lblx">Vale per</p><div class="chips wrap">${chipF('scope', 'una', 'Solo ' + fBreve(l.off))}${chipF('scope', 'sett', 'Ogni ' + GG[l.d.getDay()])}</div>
+      <label class="f"><span>Orario</span><input class="in" data-f="ora" value="${esc(st.f.ora)}" inputmode="numeric" /></label>
+      <p class="lblx">Posti</p><div class="stepper" style="margin-top:4px"><button data-a="capD" data-v="-1" aria-label="Un posto in meno">−</button><b>${st.f.cap}</b><button data-a="capD" data-v="1" aria-label="Un posto in più">+</button></div>
+      <p class="note">Chi è già prenotato riceve un avviso del cambio e può disdire anche all’ultimo, con il credito che torna.</p>
+      <div class="btns"><button class="btn w" data-a="modOk" data-v="${key}">Salva</button></div>`;
+  }
+  function fAggiungi() {
+    if (!st.f.cap) { st.f.cap = 12; st.f.g = String(st.giorno); st.f.ins = isIns() ? io() : ''; }
+    const ok = st.f.nome && st.f.ora && /^\d{1,2}:\d{2}$/.test(st.f.ora.trim()) && st.f.ins;
+    return `<h2>Nuova lezione</h2><p class="lblx">Quale</p><div class="chips wrap">${['Iyengar Flessibilità', 'Iyengar Forza', 'Ashtanga Mysore', 'Ashtanga Guidata', 'Vinyasa'].map((n) => chipF('nome', n, n)).join('')}</div>
+      <p class="lblx">Ogni settimana, il</p><div class="chips wrap">${[1, 2, 3, 4, 5, 6, 0].map((g) => chipF('g', String(g), GGB[g])).join('')}</div>
+      <label class="f"><span>Orario</span><input class="in" data-f="ora" value="${esc(st.f.ora || '')}" placeholder="Per esempio 18:30" inputmode="numeric" /></label>
+      ${isIns() ? '' : `<p class="lblx">Insegnante</p><div class="chips wrap">${['Glenda', 'Victor', 'Giulia', 'Daniela', 'Giorgia'].map((n) => chipF('ins', n, n)).join('')}</div>`}
+      <p class="lblx">Posti</p><div class="stepper" style="margin-top:4px"><button data-a="capD" data-v="-1" aria-label="Un posto in meno">−</button><b>${st.f.cap}</b><button data-a="capD" data-v="1" aria-label="Un posto in più">+</button></div>
+      <div class="btns"><button class="btn w" data-a="aggOk" ${ok ? '' : 'disabled'}>Salva</button></div>`;
+  }
+  const CHIUSURE = [['dom', 'Solo domani', 1, 1], ['we', 'Questo fine settimana', 4, 5], ['nat', 'Dal 24 al 31 dicembre', 30, 37]];
+  function contaChiusura(k) { const c = CHIUSURE.find((x) => x[0] === k); let lz = 0, pp = 0; for (let o = c[2]; o <= c[3]; o++) lezioni(o).forEach((l) => { lz++; pp += prenotati(l).length; }); return [lz, pp, c]; }
+  function fChiusura() {
+    const sel = st.f.c ? contaChiusura(st.f.c) : null;
+    return `<h2>${isIns() ? 'Blocca le tue lezioni' : 'Chiudi lo studio'}</h2><p class="lblx">Quando</p><div class="chips wrap">${CHIUSURE.map(([k, t]) => chipF('c', k, t)).join('')}</div>
+      <p class="lblx">Motivo, lo leggono gli allievi</p><div class="chips wrap">${['Ferie', 'Ritiro', 'Malattia', 'Altro'].map((m) => chipF('m', m, m)).join('')}</div>
+      ${sel ? `<p class="warn">${pl(sel[0], 'lezione bloccata', 'lezioni bloccate')}${sel[1] ? ': ' + pl(sel[1], 'persona prenotata riceve', 'persone prenotate ricevono') + ' un avviso e il credito torna.' : '.'}</p>` : ''}
+      <div class="btns two"><button class="btn o" data-a="chiudiFoglio">Annulla</button><button class="btn del" data-a="chiusuraOk" ${st.f.c && st.f.m ? '' : 'disabled'}>Blocca</button></div>`;
+  }
+  function fPriv(rid) {
+    const r = D.priv.find((x) => x.id === rid), p = per(r.pid);
+    return `<h2>Privata con ${esc(p.nome)}</h2><p class="meta">${cap1(fBreve(r.d))} alle ${r.ora} · ${r.tipo} · ${r.ins}</p><p class="note">Le private si pagano in studio e non usano i crediti del pacchetto. ${nome1(p)} riceve un avviso in entrambi i casi.</p>
+      <div class="btns"><button class="btn w" data-a="privOk" data-v="${rid}">Conferma</button><button class="btn del w" data-a="privNo" data-v="${rid}">Rifiuta</button></div>`;
+  }
+  function fDisd(did) {
+    const x = D.disd.find((y) => y.id === did), p = per(x.pid);
+    return `<h2>Restituire il credito a ${esc(nome1(p))}?</h2><p class="meta">Ha disdetto ${x.lez} ${x.min} minuti prima. Fallo solo se l’imprevisto è vero.</p>
+      <div class="btns"><button class="btn w" data-a="disdOk" data-v="${did}">Restituisci il credito</button><button class="btn o w" data-a="chiudiFoglio">Annulla</button></div>`;
+  }
+  function fRich(qid) {
+    const r = D.rich.find((x) => x.id === qid), p = per(r.pid);
+    return `<h2>${esc(p.nome)}</h2><p class="meta">Oggi alle ${r.ora}</p><div class="box" style="margin-top:14px"><p>${esc(r.txt)}</p></div><label class="f"><span>La tua risposta</span><textarea class="in" rows="4" data-f="rep">${esc(st.f.rep || '')}</textarea></label>
+      <div class="btns"><button class="btn w" data-a="richOk" data-v="${qid}" ${(st.f.rep || '').trim() ? '' : 'disabled'}>Invia risposta</button></div>`;
+  }
+  const fConferma = (tit, txt, ok, azione, v, del = false) => () => `<h2>${tit}</h2><p class="meta">${txt}</p>${del ? `<div class="btns two"><button class="btn o" data-a="chiudiFoglio">Annulla</button><button class="btn del" data-a="${azione}" data-v="${v}">${ok}</button></div>` : `<div class="btns"><button class="btn w" data-a="${azione}" data-v="${v}">${ok}</button><button class="btn o w" data-a="chiudiFoglio">Annulla</button></div>`}`;
+
+  /* ---------- Avviso in basso con Annulla ---------- */
+  const toastEl = document.getElementById('toast'), toastT = document.getElementById('toast-t'), toastU = document.getElementById('toast-u');
+  let toastTimer = null, undoSnap = null;
+  function toast(msg, undo) {
+    toastT.textContent = msg; toastU.hidden = !undo; undoSnap = undo || null;
+    toastEl.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('on'), undo ? 5000 : 3200);
+  }
+  toastU.addEventListener('click', () => { if (undoSnap) { D = undoSnap; undoSnap = null; toastEl.classList.remove('on'); render(); } });
+  const snap = () => structuredClone(D);
+
+  /* ---------- Disegno ---------- */
+  const app = document.getElementById('app'), nav = document.getElementById('nav');
+  function render(scrollTop) {
+    const y = window.scrollY, top = st.stack[st.stack.length - 1];
+    app.innerHTML = top ? (top.k === 'lez' ? vLezione(top.id) : top.k === 'pers' ? vPersona(top.id, top.m) : vTool(top.id)) : { oggi: vOggi, persone: vPersone, sett: vSett, studio: vStudio }[st.tab]();
+    nav.innerHTML = [['oggi', 'Oggi'], ['persone', 'Persone'], ['sett', 'Settimana'], ['studio', 'Studio']].map(([k, t]) => `<button class="${st.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" ${st.tab === k ? 'aria-current="page"' : ''}>${ICO[k]}<span>${t}</span></button>`).join('');
+    document.querySelectorAll('#proto .seg button').forEach((b) => b.classList.toggle('on', b.dataset.v === st.ruolo));
+    st.anim = false; st.fade = false;
+    window.scrollTo(0, scrollTop ? 0 : y);
+  }
+  const vai = (v) => { st.stack.push(v); st.anim = true; render(true); };
+
+  /* ---------- Azioni ---------- */
+  const fatto = (k) => { D.done[k] = true; };
+  const AZ = {
+    ruolo: (v) => { st.ruolo = v; st.stack = []; st.tab = 'oggi'; st.fade = true; st.altri = false; st.filtro = 'tutti'; st.q = ''; st.avv = { sel: [], tipo: 'novita', titolo: '', testo: '' }; render(true); toast('Ora vedi l’app come ' + RUOLI[v].lab.toLowerCase() + ' (' + RUOLI[v].nome + ').'); },
+    tab: (v) => { if (st.tab === v && !st.stack.length) return window.scrollTo({ top: 0, behavior: 'smooth' }); st.tab = v; st.stack = []; st.fade = true; render(true); },
+    back: () => { st.stack.pop(); render(true); },
+    lez: (v) => vai({ k: 'lez', id: v }),
+    pers: (v) => vai({ k: 'pers', id: v }),
+    tool: (v) => vai({ k: 'tool', id: v }),
+    item: (v) => {
+      const { fare, momento } = daFare(), it = [...fare, ...momento].find((x) => x.k === v); if (!it) return;
+      if (it.tool) { vai({ k: 'tool', id: it.tool }); const r = v.split('|')[1]; if (it.tool === 'private') apriFoglio(() => fPriv(r)); if (it.tool === 'disdette') apriFoglio(() => fDisd(r)); if (it.tool === 'richieste') apriFoglio(() => fRich(r)); }
+      else vai({ k: 'pers', id: it.pid, m: it.m });
+    },
+    finite: () => { st.finite = !st.finite; render(); },
+    altri: () => { st.altri = !st.altri; render(); },
+    chiusi: () => { st.chiusi = !st.chiusi; document.getElementById('lp').innerHTML = listaPersone(); },
+    filtro: (v) => { st.filtro = v; render(); },
+    giorno: (v) => { st.giorno = +v; render(); },
+    sett: (v) => { st.sett = Math.max(0, st.sett + +v); render(); },
+    statP: (v) => { st.stat = v; render(); },
+    demo: (v) => toast(v),
+    chiudiFoglio: () => chiudiFoglio(),
+    fset: (v, el) => { st.f[el.dataset.k] = v; aggiornaFoglio(); },
+    ftog: (v, el) => { st.f[el.dataset.k] = !st.f[el.dataset.k]; aggiornaFoglio(); },
+    nuovo: () => apriFoglio(fNuovo),
+    nuovoOk: () => {
+      const s = snap(), id = (st.f.tipo === 'contatto' ? 'c' : 'p') + Date.now(), nome = st.f.nome.trim().replace(/\b\w/g, (c) => c.toUpperCase());
+      if (st.f.tipo === 'contatto') D.P.push(C(id, nome, nome.split(' ')[0].endsWith('a') ? 'f' : 'm', { fase: 'nuovo', tel: st.f.tel || '—', fonte: st.f.fonte || 'Non segnato', cerca: st.f.cerca || '', creato: 0, msg: [{ d: 0, chi: 'noi', txt: 'Contatto segnato da ' + io() }] }));
+      else { const pk = PACCHETTI.find((x) => x[0] === st.f.pac); D.P.push(A(id, nome, 'f', { tel: st.f.tel || '—', iscr: ymd(OGGI), cred: pk[1], scad: 90, ultima: 0, tot: 0, nascita: null, ins: [isIns() ? io() : 'Glenda'] })); D.inc.push({ id: 'i' + Date.now(), pid: id, desc: pk[0], imp: pk[2], d: 0, ok: false }); }
+      const tipo = st.f.tipo; chiudiFoglio(); render(); toast(nome + (tipo === 'contatto' ? ' è tra i contatti.' : ' è tra gli allievi.'), s);
+    },
+    scrivi: (v) => { const [id, tpl] = v.split('|'); apriFoglio(() => fScrivi(id, tpl)); },
+    invia: (v) => {
+      const [id, tpl] = v.split('|'), p = per(id), s = snap();
+      p.msg.push({ d: 0, chi: 'noi', txt: { promemoria: 'Promemoria della prova', dopoProva: 'Le hai scritto dopo la prova', risposta: 'Le hai risposto', scadenza: 'Messaggio sulla scadenza', rischio: 'Messaggio per sapere come sta', compleanno: 'Auguri di compleanno', dati: 'Chiesti i dati mancanti' }[tpl] || 'Messaggio su WhatsApp' });
+      if (p.tipo === 'contatto' && tpl !== 'promemoria') p.richiamo = 2;
+      ['dopo', 'nuovo', 'comp', 'scad', 'risc', ...(tpl === 'promemoria' ? ['avvisa'] : [])].forEach((k) => fatto(k + '|' + id));
+      chiudiFoglio(); render(); toast(p.tipo === 'contatto' && tpl !== 'promemoria' ? 'Fatto. Se non risponde te lo ricordo ' + fBreve(2) + '.' : 'Fatto. ' + nome1(p) + ' non è più tra le cose di oggi.', s);
+    },
+    provaFatta: (v) => { const p = per(v), s = snap(); p.fase = 'fatta'; p.richiamo = 2; p.msg.push({ d: 0, chi: 'noi', txt: 'Prova fatta' }); D.inc.push({ id: 'i' + Date.now(), pid: p.id, desc: 'Lezione di prova', imp: 10, d: 0, ok: false }); render(); toast('Prova segnata. Ti ricordo di scriver' + (fem(p) ? 'le ' : 'gli ') + fBreve(2) + '.', s); },
+    nonVenuto: (v) => { const p = per(v), s = snap(); p.fase = 'nuovo'; p.richiamo = 1; p.msg.push({ d: 0, chi: 'noi', txt: 'Non è venut' + (fem(p) ? 'a' : 'o') + ' alla prova' }); p.prova = null; render(); toast('Segnato. La prova torna da fissare, te lo ricordo domani.', s); },
+    fissa: (v) => apriFoglio(() => fFissa(v)),
+    fissaOk: (v) => {
+      const p = per(v), s = snap(), d = +st.f.d, l = D.prog.find((x) => x.g === giorno(d).getDay() && x.ora === st.f.o);
+      p.fase = 'prova'; p.prova = { d, ora: l.ora, lez: l.nome, ins: l.ins.split(' ')[0] }; p.richiamo = 0; p.msg.push({ d: 0, chi: 'noi', txt: 'Prova fissata' }); fatto('nuovo|' + v);
+      chiudiFoglio(); render(); toast('Prova fissata ' + fBreve(d) + ' alle ' + l.ora + '.', s);
+    },
+    rimanda: (v) => apriFoglio(() => fRimanda(v)),
+    rimandaOk: (v) => { const p = per(v), s = snap(); p.richiamo = +st.f.r; chiudiFoglio(); render(); toast('Te lo ricordo ' + fBreve(p.richiamo) + '.', s); },
+    chiudiC: (v) => apriFoglio(() => fChiudiC(v)),
+    chiudiCOk: (v) => { const p = per(v), s = snap(); p.fase = 'perso'; p.motivo = st.f.m; chiudiFoglio(); st.stack.pop(); render(true); toast(p.nome + ': contatto chiuso.', s); },
+    riapri: (v) => { const p = per(v), s = snap(); p.fase = 'nuovo'; p.richiamo = 0; p.prova = null; render(); toast('Contatto riaperto.', s); },
+    iscrivi: (v) => apriFoglio(() => fIscrivi(v)),
+    iscriviOk: (v) => {
+      const p = per(v), s = snap(), pk = PACCHETTI.find((x) => x[0] === st.f.pac), i = D.P.indexOf(p);
+      D.P[i] = A('p' + Date.now(), st.f.nome.trim(), p.g, { tel: st.f.tel, iscr: ymd(OGGI), cred: pk[1], scad: 90, ultima: p.prova ? -p.prova.d : 0, tot: 1, nascita: null, com: !!st.f.nov, ins: [p.prova ? p.prova.ins : 'Glenda'], msg: p.msg });
+      D.inc.forEach((x) => { if (x.pid === p.id) x.pid = D.P[i].id; });
+      D.inc.push({ id: 'i' + Date.now(), pid: D.P[i].id, desc: pk[0], imp: pk[2], d: 0, ok: false }); fatto('dopo|' + v);
+      st.stack[st.stack.length - 1] = { k: 'pers', id: D.P[i].id }; chiudiFoglio(); render(); toast(nome1(D.P[i]) + ' è iscritt' + (fem(p) ? 'a' : 'o') + '. ' + pk[2] + '€ da incassare in studio.', s);
+    },
+    nonOra: (v) => { const s = snap(); D.snooze[v] = true; st.stack.pop(); render(true); toast('Tolto dai suggerimenti di oggi.', s); },
+    crediti: (v) => apriFoglio(() => fCrediti(v)),
+    credD: (v) => { st.f.n = Math.max(0, st.f.n + +v); aggiornaFoglio(); },
+    credOk: (v) => { const p = per(v), s = snap(), da = p.cred; p.cred = st.f.n; p.note.unshift({ d: 0, chi: io(), txt: 'Crediti da ' + da + ' a ' + p.cred + ': ' + st.f.m.toLowerCase() }); chiudiFoglio(); render(); toast('Crediti aggiornati: ' + p.cred + '.', s); },
+    incassa: (v) => apriFoglio(() => fIncassa(v)),
+    incassaOk: (v) => { const x = D.inc.find((y) => y.id === v), s = snap(); x.ok = true; D.incOk.unshift({ pid: x.pid, desc: x.desc, imp: x.imp, d: 0, come: st.f.come }); chiudiFoglio(); render(); toast(x.imp + '€ incassati da ' + nome1(per(x.pid)) + '.', s); },
+    nota: (v) => apriFoglio(() => fNota(v)),
+    notaOk: (v) => { const p = per(v), s = snap(); if (st.f.sal) p.salute = { txt: st.f.txt.trim(), d: 0 }; else p.note.unshift({ d: 0, chi: io(), txt: st.f.txt.trim() }); chiudiFoglio(); render(); toast(st.f.sal ? 'Nota di salute salvata.' : 'Nota salvata.', s); },
+    privacy: (v) => apriFoglio(fConferma('Informativa firmata?', 'Segna che ' + nome1(per(v)) + ' ha ricevuto e firmato l’informativa privacy in studio.', 'Sì, è firmata', 'privacyOk', v)),
+    privacyOk: (v) => { const s = snap(); per(v).privacy = true; chiudiFoglio(); render(); toast('Informativa segnata come firmata.', s); },
+    tag: (v) => apriFoglio(() => fTag(v)),
+    tagT: (v) => { const [id, t] = v.split('|'), p = per(id); p.tag = p.tag.includes(t) ? p.tag.filter((x) => x !== t) : [...p.tag, t]; aggiornaFoglio(); render(); },
+    blocca: (v) => apriFoglio(() => fBlocca(v)),
+    bloccaOk: (v) => { const s = snap(), n = prenotati(trovaLez(v)).length; D.blocchi[v] = { motivo: st.f.m }; chiudiFoglio(); render(); toast('Lezione bloccata. ' + (n ? pl(n, 'persona avvisata', 'persone avvisate') + ', crediti restituiti.' : ''), s); },
+    riattiva: (v) => apriFoglio(fConferma('Riattivare la lezione?', 'Torna prenotabile. Chi era prenotato riceve un avviso e può prenotarsi di nuovo.', 'Riattiva', 'riattivaOk', v)),
+    riattivaOk: (v) => { const s = snap(); delete D.blocchi[v]; chiudiFoglio(); render(); toast('Lezione riattivata.', s); },
+    modifica: (v) => apriFoglio(() => fModifica(v)),
+    capD: (v) => { st.f.cap = Math.max(1, Math.min(30, st.f.cap + +v)); aggiornaFoglio(); },
+    modOk: (v) => {
+      const s = snap(), l = trovaLez(v), ora = (st.f.ora || l.ora).trim();
+      if (!/^\d{1,2}:\d{2}$/.test(ora)) return toast('Scrivi l’orario come 18:30.');
+      if (st.f.scope === 'una') D.mod[v] = { ...(D.mod[v] || {}), cap: st.f.cap, ora }; else { const b = D.prog.find((x) => x.id === l.id); b.cap = st.f.cap; b.ora = ora; }
+      chiudiFoglio(); if (ora !== l.ora && st.f.scope !== 'una') { st.stack.pop(); } render(); toast('Lezione modificata. I prenotati sono stati avvisati.', s);
+    },
+    aggiungi: () => apriFoglio(fAggiungi),
+    aggOk: () => { const s = snap(), ora = st.f.ora.trim(); D.prog.push({ id: 'n' + Date.now(), g: +st.f.g, ora, nome: st.f.nome, ins: st.f.ins, cap: st.f.cap, dur: durDi(st.f.nome) }); st.giorno = +st.f.g; chiudiFoglio(); render(); toast(st.f.nome + ' ogni ' + GG[+st.f.g] + ' alle ' + ora + ': aggiunta.', s); },
+    chiusura: () => apriFoglio(fChiusura),
+    chiusuraOk: () => { const s = snap(), [lz, pp, c] = contaChiusura(st.f.c); for (let o = c[2]; o <= c[3]; o++) lezioni(o).forEach((l) => { D.blocchi[l.key] = { motivo: st.f.m }; }); chiudiFoglio(); render(); toast(pl(lz, 'lezione bloccata', 'lezioni bloccate') + (pp ? ', ' + pl(pp, 'persona avvisata', 'persone avvisate') : '') + '.', s); },
+    priv: (v) => apriFoglio(() => fPriv(v)),
+    privOk: (v) => { const s = snap(), r = D.priv.find((x) => x.id === v); r.stato = 'ok'; chiudiFoglio(); render(); toast('Privata confermata. ' + nome1(per(r.pid)) + ' riceve un avviso.', s); },
+    privNo: (v) => { const r = D.priv.find((x) => x.id === v); apriFoglio(fConferma('Rifiutare la richiesta?', nome1(per(r.pid)) + ' riceve un avviso e l’orario torna libero.', 'Rifiuta', 'privNoOk', v, true)); },
+    privNoOk: (v) => { const s = snap(); D.priv.find((x) => x.id === v).stato = 'no'; chiudiFoglio(); render(); toast('Richiesta rifiutata.', s); },
+    autoConf: (v) => { const on = D.disp.auto[v]; apriFoglio(fConferma(on ? 'Spegnere la conferma automatica?' : 'Accendere la conferma automatica?', on ? 'Ogni richiesta di privata aspetterà la conferma.' : 'Le richieste negli orari in cui sei disponibile si confermano da sole.', on ? 'Spegni' : 'Accendi', 'autoOk', v)); },
+    autoOk: (v) => { const s = snap(); D.disp.auto[v] = !D.disp.auto[v]; chiudiFoglio(); render(); toast(D.disp.auto[v] ? 'Conferma automatica accesa.' : 'Conferma automatica spenta.', s); },
+    disd: (v) => apriFoglio(() => fDisd(v)),
+    disdOk: (v) => { const s = snap(), x = D.disd.find((y) => y.id === v); x.stato = 'ok'; per(x.pid).cred++; chiudiFoglio(); render(); toast('Credito restituito a ' + nome1(per(x.pid)) + '.', s); },
+    rich: (v) => apriFoglio(() => fRich(v)),
+    richOk: (v) => { const s = snap(), r = D.rich.find((x) => x.id === v); r.reply = st.f.rep.trim(); chiudiFoglio(); render(); toast('Risposta inviata nell’app.', s); },
+    regCerca: () => { st.reg = (document.getElementById('regq') || {}).value || ''; render(); },
+    regUsa: (v) => apriFoglio(fConferma('Segnare il regalo come usato?', 'Il codice ' + v + ' non si potrà più usare.', 'Segna come usato', 'regUsaOk', v)),
+    regUsaOk: (v) => { const s = snap(); D.regali.find((r) => r.cod === v).stato = 'usato'; chiudiFoglio(); render(); toast('Regalo ' + v + ' usato.', s); },
+    avvSel: (v) => { const a = st.avv.sel; st.avv.sel = a.includes(v) ? a.filter((x) => x !== v) : [...a, v]; render(); },
+    avvTipo: (v) => { st.avv.tipo = v; render(); },
+    avvPrepara: () => { const R = destinatari(); apriFoglio(() => `<h2>Inviare a ${pl(R.ok.length, 'persona', 'persone')}?</h2><div class="box" style="margin-top:14px"><b style="font-weight:600">${esc(st.avv.titolo)}</b><p style="margin-top:4px">${esc(st.avv.testo)}</p></div><p class="note">${R.fuori ? R.fuori + ' non hanno accettato le novità e restano fuori. ' : ''}Chi è in più gruppi lo riceve una volta sola.</p><div class="btns"><button class="btn w" data-a="avvInvia">Invia</button><button class="btn o w" data-a="chiudiFoglio">Annulla</button></div>`); },
+    avvInvia: () => { const R = destinatari(); D.inviati.unshift({ titolo: st.avv.titolo, n: R.ok.length }); st.avv = { sel: [], tipo: 'novita', titolo: '', testo: '' }; chiudiFoglio(); render(); toast('Avviso inviato a ' + pl(R.ok.length, 'persona', 'persone') + '.'); },
+    emRest: (v) => { const l = trovaLez(v), n = prenotati(l).length; apriFoglio(fConferma('Restituire i crediti?', l.nome + ' delle ' + l.ora + ': ' + pl(n, 'persona riceve', 'persone ricevono') + ' il credito e un avviso. Si fa una volta sola per lezione.', 'Restituisci i crediti', 'emRestOk', v)); },
+    emRestOk: (v) => { D.emFatti[v] = true; chiudiFoglio(); render(); toast('Crediti restituiti e persone avvisate.'); },
+  };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+    const f = AZ[el.dataset.a]; if (f) { e.preventDefault(); f(el.dataset.v, el); }
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.id === 'q') { st.q = t.value; document.getElementById('lp').innerHTML = listaPersone(); return; }
+    if (t.id === 'regq') { st.reg = t.value; return; }
+    const k = t.dataset && t.dataset.f; if (!k) return;
+    if (k === 'avvTitolo' || k === 'avvTesto') {
+      st.avv[k === 'avvTitolo' ? 'titolo' : 'testo'] = t.value; const R = destinatari(), b = document.getElementById('avv-b');
+      if (b) b.disabled = !(R.ok.length && st.avv.titolo.trim() && st.avv.testo.trim()); return;
+    }
+    st.f[k] = t.value;
+    // Solo lo stato dei pulsanti cambia: il campo resta com'è (niente tastiera che si chiude sul telefono)
+    if (sheetFn) { const tmp = document.createElement('div'); tmp.innerHTML = sheetFn(); const nuovi = tmp.querySelectorAll('.btns [data-a]'), vecchi = card.querySelectorAll('.btns [data-a]'); vecchi.forEach((b, i) => { if (nuovi[i]) b.disabled = nuovi[i].disabled; }); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) chiudiFoglio();
+    if (e.key === 'Enter' && e.target.id === 'regq') AZ.regCerca();
+  });
+  render(true);
+})();
+</script>
+</body>
+</html>

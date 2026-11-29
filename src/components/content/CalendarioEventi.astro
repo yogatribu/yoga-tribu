@@ -1,0 +1,94 @@
+---
+// Il calendario degli eventi nella pagina Orari: approfondimenti, ritiri, seminari e incontri con la loro data, così si vede subito che ci sono.
+// Gli eventi che hanno una pagina nel sito (`items`) arrivano dalla pagina; quelli creati nell'app dello studio si aggiungono da soli
+// (funzione eventi_del_sito di Supabase, sola lettura). Gli eventi passati spariscono da soli, anche senza rifare il sito.
+// Senza eventi la sezione resta nascosta. Lo stesso componente è nel sito del Pozzo.
+import Section from '../ui/Section.astro';
+import Container from '../ui/Container.astro';
+import Tag from '../ui/Tag.astro';
+import Heading from '../ui/Heading.astro';
+
+export interface VoceCalendario {
+  slug: string;
+  tipo: 'workshop' | 'seminario' | 'incontro' | 'ritiro';
+  titolo: string;
+  da: string;
+  a?: string | null;
+  luogo?: string | null;
+  href: string;
+  liberi?: number | null;
+}
+
+interface Props {
+  studio: 'tribu' | 'pozzo';
+  items: VoceCalendario[];
+  background?: 'default' | 'alt';
+}
+
+const { studio, items, background = 'default' } = Astro.props;
+const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
+const chiave = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
+---
+
+<div id="calendario-eventi" class="hidden" data-studio={studio} data-url={url ?? ''} data-chiave={chiave ?? ''} data-items={JSON.stringify(items)}>
+  <Section background={background} size="compact" id="eventi-calendario" reveal={false}>
+    <Container>
+      <Tag class="mb-4">Eventi</Tag>
+      <Heading level={2} class="mb-8">In calendario.</Heading>
+      <ul id="calendario-lista" class="grid gap-4"></ul>
+      <p class="mt-8"><a href="/eventi" class="text-primary font-semibold text-sm underline underline-offset-4">Tutti gli eventi</a></p>
+    </Container>
+  </Section>
+</div>
+
+<script>
+  import { chiama, dataBlocco, el, luogoBreve, quando, stato, TIPO, type EventoSito } from '../../lib/eventi-app';
+
+  type Voce = { slug: string; tipo: string; titolo: string; da: string; a?: string | null; luogo?: string | null; href: string; liberi?: number | null; chiuso?: boolean };
+
+  const box = document.getElementById('calendario-eventi');
+  const lista = document.getElementById('calendario-lista');
+  const MAX = 6;
+
+  function riga(v: Voce): HTMLElement {
+    const li = el('li', '');
+    const a = el('a', 'flex items-center gap-5 bg-background-alt border border-border rounded-[18px] px-5 py-4 hover:border-primary/30 hover:shadow-sm transition-all duration-200') as HTMLAnchorElement;
+    a.href = v.href;
+    const b = dataBlocco(v.da);
+    const data = el('div', 'w-14 flex-shrink-0 text-center');
+    data.append(el('p', 'font-serif text-[30px] leading-none text-text-main', String(b.giorno)), el('p', 'text-[11px] font-semibold uppercase tracking-[0.1em] text-primary mt-1', b.mese));
+    const testo = el('div', 'flex-1 min-w-0');
+    testo.append(el('p', 'text-text-main font-medium leading-snug', v.titolo));
+    const meta = [TIPO[v.tipo] ?? 'Evento', quando({ da: v.da, a: v.a ?? null, date: null }), v.luogo ? (luogoBreve(v.luogo).split(',').pop() ?? '').trim() : ''].filter(Boolean).join(' · ');
+    testo.append(el('p', 'text-text-secondary text-sm mt-1', meta));
+    a.append(data, testo);
+    const st = stato({ chiuso: v.chiuso === true, liberi: v.liberi ?? 99 });
+    if (st) a.append(el('span', `text-[11px] font-semibold uppercase tracking-[0.1em] text-white px-3 py-1 rounded-full whitespace-nowrap hidden sm:inline-block ${st.esaurito ? 'bg-[#2a2a2a]' : 'bg-[#c95a4a]'}`, st.testo));
+    a.append(el('span', 'text-text-secondary text-xl', '›'));
+    li.append(a);
+    return li;
+  }
+
+  async function costruisci() {
+    if (!box || !lista) return;
+    const oggi = new Date();
+    const oggiISO = `${oggi.getFullYear()}-${String(oggi.getMonth() + 1).padStart(2, '0')}-${String(oggi.getDate()).padStart(2, '0')}`;
+    const voci: Voce[] = JSON.parse(box.dataset.items ?? '[]');
+    const presenti = new Set(voci.map((v) => v.slug));
+    if (box.dataset.url && box.dataset.chiave) {
+      const dalDb = await chiama<EventoSito[]>({ url: box.dataset.url, chiave: box.dataset.chiave }, 'eventi_del_sito', { p_studio: box.dataset.studio ?? '' });
+      if (Array.isArray(dalDb)) {
+        for (const e of dalDb) {
+          if (e.slug && presenti.has(e.slug)) continue;
+          voci.push({ slug: e.slug ?? e.id, tipo: e.tipo, titolo: e.titolo, da: e.da, a: e.a, luogo: e.luogo, liberi: e.liberi, chiuso: e.chiuso, href: e.slug && e.con_pagina ? `/eventi/dettaglio?s=${encodeURIComponent(e.slug)}` : '/eventi' });
+        }
+      }
+    }
+    const visibili = voci.filter((v) => (v.a ?? v.da) >= oggiISO).sort((x, y) => x.da.localeCompare(y.da)).slice(0, MAX);
+    if (visibili.length === 0) return;
+    lista.replaceChildren(...visibili.map(riga));
+    box.classList.remove('hidden');
+  }
+
+  void costruisci();
+</script>

@@ -10,7 +10,6 @@ const tuttePratiche = [
   { slug: 'iyengar',          label: 'Iyengar Yoga',       href: '/pratiche/iyengar' },
   { slug: 'ashtanga',         label: 'Ashtanga Yoga',      href: '/pratiche/ashtanga' },
   { slug: 'vinyasa',          label: 'Vinyasa Yoga',       href: '/pratiche/vinyasa' },
-  { slug: 'teen-yoga',        label: 'Teen Yoga',          href: '/pratiche/teen-yoga' },
   { slug: 'salute-femminile', label: 'Salute Femminile',   href: '/pratiche/salute-femminile' },
 ];
 const pratiche = tuttePratiche.filter(p => PRATICHE_ATTIVE.includes(p.slug));
@@ -19,9 +18,10 @@ const tuttiInsegnanti = [
   { slug: 'glenda', label: 'Glenda', href: '/insegnanti/glenda' },
   { slug: 'giulia', label: 'Giulia', href: '/insegnanti/giulia' },
   { slug: 'victor', label: 'Victor', href: '/insegnanti/victor' },
-  { slug: 'asia',   label: 'Asia',   href: '/insegnanti/asia' },
   { slug: 'sara',   label: 'Sara',   href: '/insegnanti/sara' },
   { slug: 'mattia', label: 'Mattia', href: '/insegnanti/mattia' },
+  { slug: 'giorgia', label: 'Giorgia', href: '/insegnanti/giorgia' },
+  { slug: 'daniela', label: 'Daniela', href: '/insegnanti/daniela' },
 ];
 const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug));
 ---
@@ -100,11 +100,11 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
           <div class="mega-card-img">
             <img
               src="/images/marocco/hero_marocco.webp"
-              alt="Ritiro in Marocco"
+              alt="Ritiro Iyengar a Marrakech"
               loading="lazy"
             />
           </div>
-          <p class="mega-card-title">Ritiro in Marocco</p>
+          <p class="mega-card-title">Ritiro Iyengar a Marrakech</p>
           <p class="mega-card-sub">29 maggio - 3 giugno 2027</p>
         </a>
       </div>

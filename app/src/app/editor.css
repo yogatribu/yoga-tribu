@@ -1,0 +1,31 @@
+/* Editor di un evento (features/eventi/EditorEvento.tsx): le sezioni si aprono e chiudono, i campi hanno lo stesso aspetto degli altri moduli dell'app. */
+.ed-sez { margin-bottom: 18px; }
+.ed-sez > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; min-height: 44px; }
+.ed-sez > summary::-webkit-details-marker { display: none; }
+.ed-sez > summary::after { content: '›'; font-size: 22px; line-height: 1; color: var(--t-mut3); transition: transform .2s ease; }
+.ed-sez[open] > summary::after { transform: rotate(90deg); }
+.ed-sez > summary .eyebrow { margin: 0; }
+.ed-sez > summary small { margin-left: auto; font-size: 12px; color: var(--t-mut); }
+.ed-sez[open] > summary { margin-bottom: 6px; }
+.ed-in { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; padding: 10px 14px; border: 1px solid var(--t-line2); border-radius: 14px; background: var(--t-paper); color: var(--t-ink); outline: none; resize: vertical; box-sizing: border-box; }
+.ed-in:focus { border-color: var(--t-p); }
+.ed-riga { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; margin-bottom: 8px; }
+.ed-riga .ed-in { margin-top: 0; }
+.ed-riga2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 8px; align-items: start; margin-bottom: 8px; }
+.ed-riga2 .ed-in { margin-top: 0; }
+.ed-giorno { border: 1px solid var(--t-line); border-radius: 18px; padding: 14px; margin-bottom: 12px; background: #fff; }
+.ed-foto { padding: 12px 0; border-top: 1px solid var(--t-line); }
+.ed-foto:first-of-type { border-top: 0; padding-top: 4px; }
+.ed-foto-r { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; margin-top: 6px; }
+.ed-foto-img { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--t-tint2); display: grid; place-items: center; font-size: 12px; color: var(--t-mut); text-align: center; padding: 6px; }
+.ed-foto-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ed-foto-az { display: grid; gap: 8px; min-width: 0; }
+.ed-foto-az small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) {
+  .ed-riga2 { grid-template-columns: 1fr auto; }
+  .ed-riga2 .ed-in:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .ed-riga2 > button { grid-column: 2; grid-row: 1; }
+  .ed-foto-r { grid-template-columns: 96px 1fr; }
+}
+/* "Salva" nella barra in alto: pulsante a pillola, non il cerchio dei pulsanti di quella barra. */
+.nav > .btn.sm { width: auto; height: auto; min-width: 0; padding: 9px 18px; border-radius: 999px; font-size: 13px; line-height: 1.2; }

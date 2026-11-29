@@ -1,0 +1,31 @@
+{
+  "id": "/?studio=tribu",
+  "name": "Yoga Tribù · Studio",
+  "short_name": "Yoga Tribù",
+  "description": "Gestione dello studio per gli insegnanti di Yoga Tribù.",
+  "lang": "it",
+  "start_url": "/?studio=tribu",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9f5f0",
+  "theme_color": "#f9f5f0",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

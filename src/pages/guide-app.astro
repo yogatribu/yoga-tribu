@@ -1,0 +1,166 @@
+---
+// Guide video dell'app per gli allievi. Pagina NON pubblicata: non indicizzata, fuori dalla sitemap, senza collegamenti dal sito.
+// In produzione rimanda alla home finché non si decide di aprirla (ABILITA_GUIDE_APP=1 al build, oppure si toglie questa riga).
+// La pagina è scritta: i video (su Supabase Storage, bucket «guide-video») sono un aiuto accanto ai passi. Finché VIDEO_BASE è vuoto il riquadro del video non compare.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Container from '../components/ui/Container.astro';
+import Tag from '../components/ui/Tag.astro';
+import Heading from '../components/ui/Heading.astro';
+import CTAFinal from '../components/content/CTAFinal.astro';
+
+if (import.meta.env.PROD && process.env.ABILITA_GUIDE_APP !== '1') return Astro.redirect('/', 302);
+
+const VIDEO_BASE = import.meta.env.DEV ? '/guide-video' : ''; // es. 'https://xxxx.supabase.co/storage/v1/object/public/guide-video'
+
+type Sez = { id: string; titolo: string; intro?: string; per?: 'iphone' | 'android'; video?: string; passi: string[]; nota?: string };
+const sezioni: Sez[] = [
+  { id: 'iphone', per: 'iphone', titolo: 'Metti l’app sul tuo iPhone', video: 'v1-installa-iphone', intro: 'Ci vogliono due minuti. L’app non si scarica dall’App Store: si aggiunge alla schermata Home, e poi si apre come tutte le altre.', passi: [
+    'Apri **Safari**, il browser del tuo iPhone. Nella barra dell’indirizzo scrivi **app.yogatribu.it** e tocca Vai.',
+    'Quando la pagina si apre, fermati: **non fare ancora l’accesso**. Prima mettiamo l’app sul telefono, così poi ti basta un tocco.',
+    'Tocca il pulsante **Condividi**: è il quadratino con la freccia verso l’alto.',
+    'Scorri l’elenco verso l’alto e tocca **«Aggiungi alla schermata Home»**, poi **«Aggiungi»** in alto a destra.',
+    'L’icona di Yoga Tribù è ora sulla tua schermata Home. Da adesso apri l’app sempre da lì, non da Safari.',
+  ] },
+  { id: 'android', per: 'android', titolo: 'Metti l’app sul tuo telefono Android', video: 'v4-installa-android', intro: 'Ci vogliono due minuti. L’app si aggiunge alla schermata Home da Chrome, e poi si apre come tutte le altre.', passi: [
+    'Apri **Chrome**, il browser del tuo telefono. Nella barra dell’indirizzo scrivi **app.yogatribu.it** e tocca Invio.',
+    'Quando la pagina si apre, fermati: **non fare ancora l’accesso**. Prima mettiamo l’app sul telefono, così poi ti basta un tocco.',
+    'In alto a destra tocca i **tre puntini**.',
+    'Tocca **«Aggiungi alla schermata Home»**, poi **«Installa app»** (la scritta può cambiare un po’ da telefono a telefono), e conferma con **«Installa»**.',
+    'L’icona di Yoga Tribù è ora sulla tua schermata Home. Da adesso apri l’app sempre da lì, non da Chrome.',
+  ] },
+  { id: 'accesso', titolo: 'Entra con la tua email', video: 'v2-accesso', intro: 'Non serve nessuna password: ti mandiamo un codice.', passi: [
+    'Tocca l’icona di Yoga Tribù sulla schermata Home. Vedi la scritta **«Entra nella tribù»**.',
+    'Scrivi la tua **email**, quella che hai dato allo studio, e tocca **Continua**.',
+    'Ti mandiamo un codice di sei cifre. Apri la tua posta: è nella email **«Il tuo codice di accesso a Yoga Tribù»**.',
+    'Ricorda le sei cifre, torna all’app toccando la sua icona e scrivile nelle caselle. Quando hai finito, l’app ti fa entrare da sola.',
+  ], nota: 'Ecco la tua Home: la prossima lezione, il calendario, i tuoi crediti.' },
+  { id: 'codice', titolo: 'Il codice non arriva?', video: 'v3-codice-non-arriva', intro: 'Succede, e si sistema in pochi minuti.', passi: [
+    '**Aspetta un minuto.** A volte la posta è lenta.',
+    'Guarda nella **posta indesiderata** o nella cartella **Promozioni**. Il mittente è Yoga Tribù.',
+    'Controlla di aver scritto bene l’email: sotto le caselle tocca **«Cambia email»** e riscrivila con attenzione.',
+    'Tocca **«Rimanda il codice»** e usa l’ultimo che arriva.',
+    'Ancora niente? **Scrivici su WhatsApp**: ti aiutiamo noi.',
+  ] },
+  { id: 'prenota', titolo: 'Prenota una lezione', video: 'v6-prenota', passi: [
+    'Tocca **Calendario**, in basso.',
+    'Scegli il giorno: sono i sette giorni in alto.',
+    'Vedi le lezioni di quel giorno, con i posti liberi. Quando hai scelto, tocca **«Prenota»**.',
+    'L’app ti chiede di confermare e ti dice quanti crediti ti restano. Tocca **«Prenota»**: sulla scheda della lezione vedrai **«Prenotata»**.',
+  ] },
+  { id: 'disdici', titolo: 'Disdire e lista d’attesa', video: 'v7-disdici', passi: [
+    'Nel Calendario tocca la lezione che hai prenotato e, in fondo, **«Disdici»**.',
+    'L’app ti dice cosa succede al credito: se disdici in tempo, ti torna. Tocca **«Sì, disdici»**.',
+    'La regola: puoi disdire **fino a due ore prima** della lezione. Dopo, dall’app non si può più: scrivici su WhatsApp e ti aiutiamo noi.',
+    'Se una lezione è completa, al posto di «Prenota» vedi **«Lista d’attesa»**. Se si libera un posto, entri tu e il credito si scala in quel momento. Puoi uscire dalla lista quando vuoi, senza perdere niente.',
+  ] },
+  { id: 'notifiche', titolo: 'Attiva le notifiche', video: 'v8-notifiche', intro: 'Con le notifiche il telefono ti avvisa anche con l’app chiusa: se si libera un posto, se una lezione viene annullata, e la sera prima delle tue lezioni.', passi: [
+    'Su iPhone le notifiche arrivano solo se apri l’app **dall’icona sulla schermata Home**, non da Safari.',
+    'Tocca **Profilo**, poi **«Notifiche»**.',
+    'Tocca **«Accendi le notifiche»** e, quando il telefono ti chiede il permesso, tocca **«Consenti»**.',
+    'Più sotto scegli cosa ricevere: i promemoria della sera prima, e i posti liberi e le lezioni annullate. Se non ti serve una cosa, spegni l’interruttore.',
+  ] },
+  { id: 'pacchetti', titolo: 'I tuoi pacchetti', video: 'v9-pacchetti', passi: [
+    'Nella Home, nella scheda **«Il tuo pacchetto»**, vedi quante lezioni ti restano e fino a quando valgono.',
+    'Per comprarne un altro tocca **Pacchetti**, in basso. Trovi quelli dello studio, con prezzo e scadenza: scegli e tocca **«Acquista»**.',
+    'L’app ti dice quanto costa e quanti crediti ti entrano. Tocca **«Acquista»** per confermare.',
+    'I crediti sono subito attivi e puoi prenotare. **Paghi in studio** alla prossima lezione: fino ad allora l’acquisto resta da saldare.',
+  ] },
+  { id: 'regalo', titolo: 'Hai ricevuto un regalo?', video: 'v10-regalo', passi: [
+    'Ti arriva un link. Toccalo: il regalo si apre senza bisogno di fare l’accesso.',
+    'Vedi una scatola chiusa: toccala. Esce il biglietto, con il messaggio di chi te l’ha fatto e fino a quando vale.',
+    'Per usarlo, **mostra il biglietto in studio**. Se vuoi, puoi dire grazie a chi te l’ha regalato.',
+    'Se hai ricevuto un **codice**, vai su Pacchetti, scrivilo nella casella **«Hai un codice regalo?»** e tocca **«Usa»**.',
+  ] },
+  { id: 'grande', titolo: 'Le scritte sono piccole?', video: 'v5-testo-grande', intro: 'L’app si può ingrandire e semplificare.', passi: [
+    'Tocca **Profilo**, in basso a destra, poi **«Testo e accessibilità»**.',
+    'Accendi **«Testo grande»**: le scritte e i tasti diventano più grandi.',
+    'Se vuoi ancora meno cose da guardare, accendi **«App accessibile»**: restano solo la tua lezione, il pacchetto e due pulsanti grandi.',
+    'Puoi cambiare idea quando vuoi: basta spegnere gli interruttori.',
+  ] },
+];
+const grassetto = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong class="text-text-main">$1</strong>');
+---
+<BaseLayout title="Come usare l'app · Yoga Tribù" description="Come mettere l'app di Yoga Tribù sul telefono e usarla, passo dopo passo." noindex={true}>
+  <Section background="default" size="compact" class="!pt-16 !pb-8 md:!pt-24 md:!pb-10">
+    <Container size="narrow" class="text-center pt-6">
+      <Tag class="mb-5">L’app di Yoga Tribù</Tag>
+      <Heading level={1} class="mb-5">Come mettere l’app sul telefono e usarla.</Heading>
+      <p class="text-text-secondary text-base leading-relaxed max-w-[560px] mx-auto">
+        Qui trovi tutto quello che ti serve, passo dopo passo. Se ti blocchi in un punto qualsiasi, scrivici su WhatsApp: ti rispondiamo di persona.
+      </p>
+      <p id="per-te" class="hidden mt-6 inline-block rounded-full bg-primary/15 text-text-main text-sm px-4 py-2"></p>
+    </Container>
+  </Section>
+
+  <Section background="alt" size="compact">
+    <Container size="narrow">
+      <h2 class="font-serif text-h3-mobile md:text-h3 text-text-main mb-3">Cos’è l’app</h2>
+      <p class="text-text-secondary leading-relaxed mb-4">
+        L’app di Yoga Tribù è il modo più semplice per stare in contatto con lo studio. Non serve scaricarla dall’App Store: si aggiunge alla schermata Home del telefono e si apre come tutte le altre. Per entrare non c’è nessuna password: ti basta la tua email, quella che hai dato allo studio.
+      </p>
+      <p class="text-text-secondary leading-relaxed mb-3">Con l’app puoi:</p>
+      <ul class="space-y-2 text-text-secondary leading-relaxed list-disc pl-5">
+        <li>vedere la tua prossima lezione, i giorni del calendario e i posti liberi;</li>
+        <li>prenotare una lezione in un tocco, e disdirla fino a due ore prima;</li>
+        <li>metterti in lista d’attesa quando una lezione è completa;</li>
+        <li>vedere quante lezioni ti restano e fino a quando valgono, e comprare un altro pacchetto;</li>
+        <li>ricevere un avviso sul telefono se si libera un posto o se una lezione viene annullata;</li>
+        <li>aprire un regalo che ti hanno fatto;</li>
+        <li>scrivere allo studio quando hai bisogno di una mano.</li>
+      </ul>
+      <p class="text-text-secondary leading-relaxed mt-4">Qui sotto cominci dall’inizio: metti l’app sul telefono, poi entri.</p>
+    </Container>
+  </Section>
+
+  {sezioni.map((x, i) => (
+    <Section background={i % 2 === 0 ? 'default' : 'alt'} size="compact" id={x.id} class="guida scroll-mt-20" >
+      <Container size="default">
+        <div data-per={x.per ?? 'tutti'} class="guida grid gap-8 md:grid-cols-[1fr_300px] items-start">
+          <div>
+            <h2 class="font-serif text-h3-mobile md:text-h3 text-text-main mb-3">{x.titolo}</h2>
+            {x.intro && <p class="text-text-secondary leading-relaxed mb-5">{x.intro}</p>}
+            <ol class="space-y-4">
+              {x.passi.map((t, k) => (
+                <li class="flex gap-4">
+                  <span class="shrink-0 w-8 h-8 rounded-full bg-primary text-white text-sm flex items-center justify-center mt-0.5">{k + 1}</span>
+                  <p class="text-text-secondary leading-relaxed" set:html={grassetto(t)} />
+                </li>
+              ))}
+            </ol>
+            {x.nota && <p class="mt-5 text-text-secondary italic">{x.nota}</p>}
+          </div>
+          {x.video && VIDEO_BASE && (
+            <figure class="mx-auto" style="width:min(300px, calc((100vh - 140px) * 9 / 16 + 26px))">
+              <div class="rounded-[22px] bg-white border border-[#e8e4df] p-3 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+                <video class="block w-full aspect-[9/16] rounded-[14px] object-contain bg-[#efe9df]" controls preload="metadata" playsinline src={`${VIDEO_BASE}/${x.video}.mp4#t=0.5`}></video>
+              </div>
+              <figcaption class="mt-3 text-center text-sm text-text-secondary">Se preferisci, guardalo in video</figcaption>
+            </figure>
+          )}
+        </div>
+      </Container>
+    </Section>
+  ))}
+
+  <CTAFinal
+    headline="Ti serve una mano?"
+    subtitle="Scrivici su WhatsApp: ti rispondiamo di persona."
+    ctaLabel="Scrivici su WhatsApp"
+    ctaHref="https://wa.me/393287675966?text=Ciao!%20Ho%20bisogno%20di%20una%20mano%20con%20l'app."
+  />
+  <script is:inline>
+    // Riconosce il telefono: su iPhone si vede solo la guida per iPhone, su Android solo quella per Android. Dal computer si vedono tutte e due.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var tipo = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone' : /Android/.test(ua) ? 'android' : '';
+      if (!tipo) return;
+      document.querySelectorAll('[data-per]').forEach(function (el) {
+        var per = el.getAttribute('data-per');
+        if (per !== 'tutti' && per !== tipo) { var sez = el.closest('section') || el; sez.style.display = 'none'; el.style.display = 'none'; }
+      });
+      var nota = document.getElementById('per-te');
+      if (nota) { nota.textContent = tipo === 'iphone' ? 'Abbiamo riconosciuto il tuo iPhone: ti mostriamo i passi per iPhone.' : 'Abbiamo riconosciuto il tuo telefono Android: ti mostriamo i passi per Android.'; nota.classList.remove('hidden'); }
+    })();
+  </script>
+</BaseLayout>

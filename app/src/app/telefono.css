@@ -1,0 +1,98 @@
+/* Barra in basso della vista studio su telefono: stessa barra "di vetro" dell'app allievo (.phone .tabs del prototipo).
+   Nel prototipo la vista studio usa una barra piatta a tutta larghezza: qui seguiamo quella degli allievi. */
+/* su computer l'indicatore e la sfumatura non servono */
+.snav .tp, .bfade { display: none; }
+
+@media (max-width: 760px) {
+  .snav .tp, .bfade { display: block; }
+  .snav {
+    position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40;
+    width: auto; max-width: none; margin: 0; overflow: visible;
+    display: flex; gap: 0; padding: 5px;
+    border: 1px solid rgba(255, 255, 255, .75); border-radius: 999px;
+    background: rgba(255, 255, 255, .58);
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    box-shadow: 0 12px 30px -10px rgba(60, 50, 30, .32), inset 0 1px 0 rgba(255, 255, 255, .85);
+  }
+  .snav button {
+    position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; padding: 7px 7px 6px; border-radius: 22px;
+    font-size: 10px; letter-spacing: -.01em; white-space: nowrap; color: #6f6f6f;
+    transition: color .2s ease;
+  }
+  .snav button.on { background: transparent; box-shadow: none; color: var(--t-pdd); font-weight: 600; }
+  /* indicatore che scorre tra le voci (come .phone .tabs .tp) */
+  .snav .tp {
+    position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; z-index: 0; border-radius: 22px;
+    background: rgba(var(--t-p-rgb), .24); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); pointer-events: none;
+    transition: left .42s cubic-bezier(.3, 1.3, .4, 1), width .42s cubic-bezier(.3, 1.3, .4, 1);
+  }
+  @media (prefers-reduced-motion: reduce) { .snav .tp { transition: none; } }
+  /* sfumatura sotto la barra: il contenuto non si vede più passare dietro, e l'ultima scheda non resta coperta */
+  .bfade { position: fixed; left: 0; right: 0; bottom: 0; height: 124px; background: linear-gradient(rgba(var(--t-bg-rgb), 0), var(--t-bg) 64%); pointer-events: none; z-index: 39; }
+  /* Sotto l'ultimo contenuto basta lo spazio della barra in basso (alta 65, staccata di 14 dal bordo) più un respiro: prima c'erano due spazi sommati (116 + 110) e in fondo restava un vuoto enorme. */
+  .studio { padding-bottom: 0; }
+  .studio-in { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
+
+/* Righe con titolo, dettagli e un'etichetta (Posti degli eventi, Percorsi): su telefono il testo prende tutta la riga
+   con interlinea stretta, e l'etichetta va sotto, invece di restare schiacciata a destra. */
+@media (max-width: 760px) {
+  .pc-m b { line-height: 1.3; }
+  .pc-m small { display: block; line-height: 1.4; margin-top: 2px; }
+  .pc-pe { align-items: flex-start; row-gap: 8px; }
+  .pc-pe .pc-m { flex: 1 1 100%; }
+  .pc-pe .pc-az { margin-left: 0; }
+}
+
+/* Su telefono: meno spazio in alto (nel prototipo c'erano 52px per il pulsante della demo, nell'app vera non c'è),
+   le schede e le sezioni "solo computer" non compaiono (sono impostazioni rare), e i campi dei moduli non escono dalla scheda. */
+@media (max-width: 760px) {
+  .studio-in { padding-top: calc(20px + env(safe-area-inset-top)); }
+  .studio-in .card.desk, .studio-in section.desk { display: none !important; }
+  .dates label { min-width: 0; }
+  .dates input { min-width: 0; max-width: 100%; box-sizing: border-box; }
+}
+
+/* Righe di schede che scorrono di lato (Interessati): il bordo e l'ombra non devono essere tagliati dal contenitore. */
+@media (max-width: 760px) {
+  .lf { padding: 4px 4px 12px; margin: 12px -4px 2px; scrollbar-width: none; }
+  .lf::-webkit-scrollbar { display: none; }
+}
+
+/* Accesso: il bagliore in alto a destra non deve toccare il bordo superiore, dove il telefono mette la barra di stato con il colore pieno della pagina:
+   lì si vedeva uno stacco netto. Su telefono sta più in basso e non arriva al bordo. */
+@media (max-width: 760px) {
+  .auth::before { top: 70px; right: -110px; opacity: .12; }
+}
+
+/* ---- Telefono: regole di Apple per le barre in basso e i bersagli da toccare ---- */
+@media (max-width: 760px) {
+  /* pallino rosso (solo per cose importanti) */
+  .snav button { position: relative; }
+  .snav .n { position: absolute; top: 1px; right: 18%; min-width: 17px; height: 17px; padding: 0 5px; font-size: 10px; font-weight: 600; font-style: normal; line-height: 17px; border-radius: 999px; background: #b44a3c; color: #fff; text-align: center; }
+  /* barra ridotta scorrendo verso il basso: solo le icone, più bassa */
+  .snav { transition: padding .28s cubic-bezier(.3, 1.1, .4, 1), bottom .28s ease; }
+  .snav button .l-s { transition: opacity .2s ease, max-height .28s ease; max-height: 16px; }
+  .demo[data-barra="ridotta"] .snav { padding-top: 3px; padding-bottom: 3px; }
+  .demo[data-barra="ridotta"] .snav button { padding-top: 8px; padding-bottom: 8px; }
+  .demo[data-barra="ridotta"] .snav button .l-s { opacity: 0; max-height: 0; overflow: hidden; }
+  .demo[data-barra="ridotta"] .snav .n { top: 0; }
+  /* bersagli da toccare di almeno 44 punti */
+  .studio .btn.sm, .studio .chip, .studio .seg button { min-height: 44px; }
+  .studio .chip { display: inline-flex; align-items: center; }
+  .studio .cal-h button, .studio .mnav button { width: 44px; height: 44px; }
+  /* Interruttori, numeri-collegamento e barre delle Statistiche: il disegno resta com'è, l'area che risponde al tocco arriva a 44 punti. */
+  .studio .sw::after { content: ''; position: absolute; top: -8px; bottom: -8px; left: -4px; right: -4px; }
+  .studio .kvb { position: relative; }
+  .studio .kvb::after { content: ''; position: absolute; top: -11px; bottom: -11px; left: -18px; right: -18px; }
+  .studio .hb-b { position: relative; }
+  .studio .hb-b::after { content: ''; position: absolute; top: -6px; bottom: -6px; left: 0; right: 0; }
+}
+@media (min-width: 761px) {
+  .snav .n { position: static; margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #b44a3c; color: #fff; font-size: 11px; font-weight: 600; font-style: normal; line-height: 20px; text-align: center; }
+  .demo[data-lat="chiusa"] .snav .n { position: absolute; top: 4px; right: 8px; min-width: 16px; height: 16px; line-height: 16px; font-size: 10px; padding: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .snav, .snav button .l-s { transition: none; } }
+
+/* Le icone Phosphor sono forme piene (non tratti): niente contorno, colore del testo. */
+svg.ph { fill: currentColor !important; stroke: none !important; }
