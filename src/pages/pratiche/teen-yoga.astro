@@ -68,7 +68,7 @@ const COLOR = '#d4b5a0';
       <div data-content="genitore">
         <Tag class="mb-5" style={`color: ${COLOR};`}>A chi è dedicato</Tag>
         <Heading level={2} class="mb-16">Teen Yoga è adatto a tuo figlio se...</Heading>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
           <FeatureCard
             icon="Smartphone"
             title="Passa troppe ore davanti a schermi"
@@ -91,7 +91,7 @@ const COLOR = '#d4b5a0';
       <div data-content="teen" style="display: none;">
         <Tag class="mb-5" style={`color: ${COLOR};`}>Per te se...</Tag>
         <Heading level={2} class="mb-16">Teen Yoga è per te se...</Heading>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
           <FeatureCard
             icon="Smartphone"
             title="Sei sempre col collo piegato sul telefono"
@@ -120,7 +120,7 @@ const COLOR = '#d4b5a0';
       <!-- GENITORE -->
       <div data-content="genitore">
         <Heading level={2} class="mb-12">Cosa cambia con la pratica.</Heading>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal-stagger>
           {[
             { title: 'Gestione dello stress', body: 'Strumenti concreti per calmare l\'ansia prima di una verifica o di una situazione difficile.' },
             { title: 'Postura che migliora', body: 'A 13-20 anni il corpo cambia in fretta. Lo yoga lavora sulla struttura del corpo: colonna, cervicale, spalle.' },
@@ -138,7 +138,7 @@ const COLOR = '#d4b5a0';
       <!-- TEEN -->
       <div data-content="teen" style="display: none;">
         <Heading level={2} class="mb-12">Cosa ti porti a casa.</Heading>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" data-reveal-stagger>
           {[
             { title: 'Dormi meglio', body: 'Anche se vai a letto tardi, il sonno è diverso. Più profondo, ti svegli meno stanco.' },
             { title: 'Smetti di sentirti contratto', body: 'Quelle tensioni alle spalle e al collo che hai sempre, vanno via. Pian piano.' },
@@ -181,35 +181,27 @@ const COLOR = '#d4b5a0';
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] mb-4" style="color: #9c9a66;">Come funziona</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Una lezione Teen Yoga.</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12" data-reveal-stagger>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Lo spogliatoio è tuo, ti cambi, prendi un tappetino.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">02</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Cominciamo in cerchio</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Brevissimo check-in, come state, cosa avete in giro per la testa. 2 minuti, poi via.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">03</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Pratica insieme</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">60 minuti di pratica guidata, posizioni adattate al gruppo, movimento, respiro, qualche risata.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">04</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Chiusura</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">5 minuti di rilassamento. Esci sereno e pronto per il resto della giornata.</p>
@@ -255,7 +247,7 @@ const COLOR = '#d4b5a0';
       <Tag class="mb-5 inline-block" style={`color: ${COLOR};`}>Orari</Tag>
       <Heading level={2} class="mb-16">Quando praticare Teen Yoga.</Heading>
       <div class="flex justify-center">
-        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 text-left shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="width: 248px; min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+        <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 text-left shadow-[0_4px_20px_rgba(0,0,0,0.04)] cursor-default" style="width: 248px; min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
           <p class="text-tiny uppercase tracking-widest" style={`color: ${COLOR};`}>TEEN YOGA</p>
           <p class="font-serif text-xl text-text-main">Venerdì 17:00</p>
         </div>

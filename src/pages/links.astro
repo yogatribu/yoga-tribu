@@ -304,20 +304,6 @@
       .brand-name { font-size: 24px; }
     }
 
-    /* Scroll reveal · stesso pattern di globals.css ([data-reveal]) */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 600ms ease-out, transform 600ms ease-out;
-    }
-    [data-reveal].revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    }
   </style>
 </head>
 
@@ -334,12 +320,12 @@
     </header>
 
     <!-- ── CARD IN EVIDENZA ── -->
-    <a href="/eventi/ritiri/marocco-2027" class="card-evidenza" data-reveal>
+    <a href="/eventi/ritiri/marocco-2027" class="card-evidenza">
       <div class="card-thumb"><img src="/images/marocco/hero_marocco-thumb.webp" alt="Atlante, Valle dell'Ourika · Marrakech" class="card-foto" width="160" height="160" loading="eager" /></div>
       <div class="card-body">
         <p class="card-tag">In evidenza</p>
-        <p class="card-title">Ritiro in Marocco</p>
-        <p class="card-desc">29 maggio - 3 giugno 2027 · Bab Zouina, Marrakesh. Iyengar immerso nel verde, a mezz'ora dalla città.</p>
+        <p class="card-title">Ritiro Iyengar a Marrakech</p>
+        <p class="card-desc">29 maggio - 3 giugno 2027<br />Bab Zouina, Marrakesh. Iyengar immerso nel verde, a mezz'ora dalla città.</p>
       </div>
     </a>
 
@@ -352,27 +338,25 @@
         target="_blank"
         rel="noopener noreferrer"
         class="link-item link-primary"
-        data-reveal
-        data-reveal-delay="80"
       >
         <span class="link-label">Prenota la prima lezione</span>
         <span class="link-arrow">›</span>
       </a>
 
       <!-- Link 2 -->
-      <a href="/trova-la-tua-pratica" class="link-item link-secondary" data-reveal data-reveal-delay="160">
+      <a href="/trova-la-tua-pratica" class="link-item link-secondary">
         <span class="link-label">Trova la tua pratica</span>
         <span class="link-arrow">›</span>
       </a>
 
       <!-- Link 3 -->
-      <a href="/pratiche" class="link-item link-secondary" data-reveal data-reveal-delay="240">
+      <a href="/pratiche" class="link-item link-secondary">
         <span class="link-label">Scopri pratiche e orari</span>
         <span class="link-arrow">›</span>
       </a>
 
       <!-- Link 4 -->
-      <a href="/eventi" class="link-item link-secondary" data-reveal data-reveal-delay="320">
+      <a href="/eventi" class="link-item link-secondary">
         <span class="link-label">Eventi in programma</span>
         <span class="link-arrow">›</span>
       </a>
@@ -426,24 +410,6 @@
   </div>
 
   <script>
-    // Scroll reveal · stesso meccanismo di BaseLayout.astro (pagina standalone, niente layout condiviso)
-    function initScrollReveal() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            const delay = el.dataset.revealDelay ?? '0';
-            el.style.transitionDelay = delay + 'ms';
-            el.classList.add('revealed');
-            observer.unobserve(el);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
-    }
-
-    initScrollReveal();
 
     // Tracciamento clic WhatsApp · invia evento a Vercel Analytics (cookieless)
     document.addEventListener('click', (e) => {

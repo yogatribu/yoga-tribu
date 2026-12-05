@@ -1,5 +1,5 @@
 ---
-title: "Ritiro in Marocco"
+title: "Ritiro Iyengar a Marrakech"
 date_inizio: "2027-05-29"
 date_fine: "2027-06-03"
 location: "Bab Zouina, Marrakesh (Marocco)"
@@ -10,7 +10,7 @@ insegnanti: ["Glenda", "Mattia"]
 foto_hero: "/images/marocco/hero_marocco.webp"
 foto_hero_alt: "Atlante, Valle dell'Ourika · Marrakech"
 descrizione_breve: "Un centro Iyengar immerso nel verde a mezz'ora da Marrakesh. Pratiche mattutine, pomeriggi liberi per esplorare il Marocco."
-wa_testo: "Ciao! Sono interessato al ritiro in Marocco (29 maggio-3 giugno 2027). Vorrei avere più informazioni."
+wa_testo: "Ciao! Sono interessato al Ritiro Iyengar a Marrakech (29 maggio-3 giugno 2027). Vorrei avere più informazioni."
 descrizione:
   - "Bab Zouina è un centro interamente dedicato all'Iyengar Yoga, a circa 30 minuti da Marrakesh. Due sale pratica completamente attrezzate, giardini, piscina, hammam, cucina vegetariana e vegana di qualità."
   - "Sei giorni di pratica con Glenda e Mattia. Le mattinate sono dedicate alla pratica. I pomeriggi sono liberi tra Marrakesh, il deserto e l'hammam. Tutto a portata di mano, tutto prenotabile tramite Bab Zouina. Aperto a tutti i livelli."

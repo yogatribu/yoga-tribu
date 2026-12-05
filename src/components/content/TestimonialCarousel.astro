@@ -211,9 +211,6 @@ const {
     .tc-header { margin-bottom: 32px; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .tc-track { transform: none !important; }
-  }
 </style>
 
 <script>
@@ -229,6 +226,12 @@ const {
     resumeTimeout: ReturnType<typeof setTimeout> | null;
     lastTime: number | null;
     animFrameId: number | null;
+    // 0 = fermo, 1 = velocità piena. Non salta mai: insegue targetFactor con una
+    // costante di tempo, così all'hover il nastro rallenta e si ferma invece di bloccarsi.
+    speedFactor: number;
+    isVisible: boolean;
+    reducedMotion: MediaQueryList;
+    observer: IntersectionObserver | null;
 
     constructor(container: HTMLElement) {
       this.container = container;
@@ -242,6 +245,10 @@ const {
       this.resumeTimeout = null;
       this.lastTime = null;
       this.animFrameId = null;
+      this.speedFactor = 0;
+      this.isVisible = false;
+      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.observer = null;
 
       // Set CSS variable for gradient color
       const bg = container.dataset.bg ?? '#f9f5f0';
@@ -257,8 +264,19 @@ const {
       setTimeout(() => {
         this.calculateWidth();
         this.bindEvents();
-        this.animFrameId = requestAnimationFrame(this.animate.bind(this));
+        // Il nastro gira solo quando è sullo schermo: fuori vista nessun lavoro per frame.
+        this.observer = new IntersectionObserver(([entry]) => {
+          this.isVisible = entry.isIntersecting;
+          if (this.isVisible) this.start();
+        });
+        this.observer.observe(this.container);
       }, 150);
+    }
+
+    start() {
+      if (this.animFrameId !== null) return;
+      this.lastTime = null;
+      this.animFrameId = requestAnimationFrame(this.animate.bind(this));
     }
 
     cloneCards() {
@@ -281,24 +299,33 @@ const {
     }
 
     animate(currentTime: number) {
-      if (this.isPaused || this.isDragging) {
-        this.lastTime = currentTime;
-        this.animFrameId = requestAnimationFrame(this.animate.bind(this));
-        return;
-      }
+      this.animFrameId = null;
+      // Pagina cambiata con le view transitions: il nastro non è più nel documento.
+      if (!this.container.isConnected) { this.destroy(); return; }
+      if (!this.isVisible) return;
 
-      if (!this.lastTime) this.lastTime = currentTime;
-      const deltaTime = currentTime - this.lastTime;
+      const deltaTime = this.lastTime === null ? 0 : Math.min(currentTime - this.lastTime, 100);
       this.lastTime = currentTime;
 
-      const pixelsPerSecond = this.totalWidth / this.speed;
-      this.position -= (pixelsPerSecond * deltaTime) / 1000;
-
-      if (this.position <= -this.totalWidth) {
-        this.position += this.totalWidth;
+      // Con "riduci movimento" niente scorrimento automatico: resta trascinabile a mano.
+      const target = (this.isPaused || this.isDragging || this.reducedMotion.matches) ? 0 : 1;
+      if (this.isDragging) {
+        this.speedFactor = 0;
+      } else {
+        // ~95% del cambio di velocità in circa 1s: frena e riparte come un respiro.
+        this.speedFactor += (target - this.speedFactor) * (1 - Math.exp(-deltaTime / 350));
+        if (Math.abs(target - this.speedFactor) < 0.001) this.speedFactor = target;
       }
 
-      this.track.style.transform = `translateX(${this.position}px)`;
+      if (this.speedFactor > 0) {
+        const pixelsPerSecond = this.totalWidth / this.speed;
+        this.position -= (pixelsPerSecond * this.speedFactor * deltaTime) / 1000;
+        if (this.position <= -this.totalWidth) this.position += this.totalWidth;
+        this.track.style.transform = `translateX(${this.position}px)`;
+      }
+
+      // Fermo e senza motivo di ripartire: niente frame finché non cambia qualcosa.
+      if (target === 0 && this.speedFactor === 0) return;
       this.animFrameId = requestAnimationFrame(this.animate.bind(this));
     }
 
@@ -310,14 +337,17 @@ const {
     resumeImmediate() {
       clearTimeout(this.resumeTimeout!);
       this.isPaused = false;
-      this.lastTime = null;
+      this.start();
     }
 
     bindEvents() {
       // ── Hover desktop ──
       // Guard: non pausare se il drag è già in corso (mouse uscito e rientrato)
+      // Solo con un puntatore vero: su touch il "mouseenter" simulato dopo un tap
+      // lasciava il nastro fermo finché non si toccava altrove.
+      const canHover = window.matchMedia('(hover: hover)');
       this.container.addEventListener('mouseenter', () => {
-        if (!this.isDragging) this.pauseTemporary();
+        if (canHover.matches && !this.isDragging) this.pauseTemporary();
       });
       this.container.addEventListener('mouseleave', () => {
         if (!this.isDragging) this.resumeImmediate();
@@ -395,6 +425,8 @@ const {
         this.resumeImmediate();
       });
 
+      this.reducedMotion.addEventListener('change', () => this.start());
+
       // ── Trackpad horizontal scroll ──
       this.container.addEventListener('wheel', (e: WheelEvent) => {
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
@@ -418,7 +450,10 @@ const {
         } else if (e.key === 'ArrowRight') {
           this.position = Math.max(-this.totalWidth + step, this.position - step);
           e.preventDefault();
+        } else {
+          return;
         }
+        this.track.style.transform = `translateX(${this.position}px)`;
       });
 
       // ── Resize ──
@@ -428,7 +463,9 @@ const {
     }
 
     destroy() {
-      if (this.animFrameId) cancelAnimationFrame(this.animFrameId);
+      if (this.animFrameId !== null) cancelAnimationFrame(this.animFrameId);
+      this.animFrameId = null;
+      this.observer?.disconnect();
       clearTimeout(this.resumeTimeout!);
     }
   }
@@ -440,12 +477,9 @@ const {
     });
   }
 
-  initMarquees();
-  document.addEventListener('astro:page-load', () => {
-    // Remove init flag so reinit works after navigation
-    document.querySelectorAll('.testimonial-marquee-container[data-initialized]').forEach(el => {
-      delete (el as HTMLElement).dataset.initialized;
-    });
-    initMarquees();
-  });
+  // astro:page-load scatta anche al primo caricamento. Prima il nastro veniva creato
+  // due volte (chiamata diretta + questo evento, che toglieva il flag): card clonate
+  // due volte e due animazioni sovrapposte. Ora si inizializza solo qui, una volta per
+  // contenitore; dopo una navigazione il DOM è nuovo e il flag non c'è.
+  document.addEventListener('astro:page-load', initMarquees);
 </script>

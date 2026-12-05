@@ -36,6 +36,23 @@
       U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
+  /* ── Motion ──────────────────────────────────────────────────────────
+     Poche curve, usate sempre per lo stesso scopo (principio preso da motion.dev,
+     che usa 3-4 cubic-bezier in tutto il sito). Tempi più lenti dei loro dove
+     qualcosa si muove nello spazio; quasi uguali dove è solo un feedback.
+     - out-soft: ciò che arriva o reagisce (stessa forma di cubic-bezier(.16,1,.3,1)
+       di motion.dev, partenza meno brusca)
+     - in-out-soft: cambi di stato che vanno e tornano (identica a motion.dev) */
+  :root {
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-feedback: 220ms; /* colore, sottolineatura: deve sembrare immediato */
+    --dur-move: 480ms;     /* frecce, lift delle card, riempimento bottoni */
+    --dur-enter: 900ms;    /* comparsa allo scroll */
+    --dur-breath: 1400ms;  /* zoom lento delle foto all'hover */
+    --stagger: 120ms;      /* passo tra elementi in sequenza */
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -76,7 +93,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    [data-reveal], [data-reveal-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 }
 
@@ -100,19 +117,36 @@
     width: 0;
     height: 1px;
     background: currentColor;
-    transition: width 200ms ease;
+    transition: width var(--dur-move) var(--ease-out-soft);
   }
-  .text-link:hover::after { width: 100%; }
+  @media (hover: hover) {
+    .text-link:hover::after { width: 100%; }
+  }
 
-  /* Task 2: Scroll reveal */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  /* Entrata dell'hero in sequenza: occhiello, titolo, sottotitolo, bottoni.
+     L'ordine di comparsa è l'ordine di lettura. Passo 120ms, 900ms ciascuno:
+     tutto fermo entro ~1,3s. */
+  .hero-sequence > * {
+    animation: hero-in var(--dur-enter) var(--ease-out-soft) both;
   }
-  [data-reveal].revealed {
-    opacity: 1;
-    transform: translateY(0);
+  .hero-sequence > :nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
+  .hero-sequence > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .hero-sequence > :nth-child(n+4) { animation-delay: calc(var(--stagger) * 3); }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-sequence > * { animation: none; }
+  }
+
+  /* Zoom lento della foto all'hover (tile pratiche, evento in evidenza).
+     Usare su un contenitore .group con l'immagine marcata .media-breath. */
+  .media-breath {
+    transition: transform var(--dur-breath) var(--ease-out-soft);
+  }
+  @media (hover: hover) {
+    .group:hover .media-breath { transform: scale(1.03); }
   }
 
   /* Task 4: Button shimmer on primary CTAs */
@@ -147,5 +181,29 @@
 
   .section-padding-large {
     @apply py-24 md:py-40;
+  }
+}
+
+/* Scroll reveal (fuori dai layer di Tailwind apposta: deve prevalere sulle transition
+   proprie dei componenti finché l'ingresso non è finito).
+   - [data-reveal]: l'elemento compare da solo.
+   - [data-reveal-stagger]: i figli diretti compaiono uno dopo l'altro (passo --stagger).
+   Finito l'ingresso, il JS aggiunge .reveal-done: queste regole smettono di valere e
+   l'elemento torna ai suoi stili e ai suoi hover.
+   Si nasconde solo con JS attivo e movimento consentito: altrimenti tutto è visibile subito.
+   16px di spostamento come su motion.dev, ma in 900ms invece che in ~400ms. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.reveal-done),
+  [data-reveal-stagger] > :not(.reveal-done) {
+    opacity: 0 !important;
+    transform: translateY(16px) !important;
+    transition-property: opacity, transform !important;
+    transition-duration: var(--dur-enter) !important;
+    transition-timing-function: var(--ease-out-soft) !important;
+  }
+  [data-reveal].revealed:not(.reveal-done),
+  [data-reveal-stagger].revealed > :not(.reveal-done) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -1,0 +1,198 @@
+---
+// Pagina "link in bio" dedicata a Glenda, per il profilo Instagram.
+// Standalone come /links: niente header/footer del sito. URL: /links/glenda
+// Per cambiare l'evento in evidenza modifica solo la card "In evidenza".
+const WA = 'https://wa.me/393287675966?text=';
+const UTM = '?utm_source=instagram&utm_medium=link_in_bio&utm_campaign=glenda';
+
+const waPrenota = WA + encodeURIComponent('Ciao Glenda! Ti scrivo da Instagram: vorrei prenotare la prima lezione di prova di Iyengar.');
+---
+
+<!doctype html>
+<html lang="it">
+<head>
+  <!-- Vercel Web Analytics · cookieless, nessun banner di consenso -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Glenda · Iyengar Yoga · Yoga Tribù</title>
+  <meta name="description" content="Glenda, founder di Yoga Tribù e insegnante di Iyengar Yoga a Bassano del Grappa." />
+  <meta property="og:title" content="Glenda · Iyengar Yoga" />
+  <meta property="og:description" content="Founder di Yoga Tribù e insegnante di Iyengar Yoga a Bassano del Grappa" />
+  <meta property="og:image" content="/images/insegnanti/glenda.webp" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/NewYork.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face {
+      font-family: 'New York';
+      src: url('/fonts/NewYork.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('/fonts/Inter-latin.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f9f5f0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #2a2a2a;
+    }
+
+    .page { max-width: 480px; margin: 0 auto; padding: 48px 24px 32px; }
+
+    /* HEADER */
+    .header { text-align: center; margin-bottom: 36px; }
+    .avatar {
+      width: 150px; height: 150px; border-radius: 9999px; object-fit: cover; object-position: 50% 30%;
+      display: block; margin: 0 auto 20px;
+      border: 3px solid #f9f5f0; box-shadow: 0 0 0 1.5px #9c9a66, 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .name {
+      font-family: 'New York', Georgia, serif; font-size: 32px; font-weight: 400; color: #2a2a2a;
+      margin-bottom: 8px;
+    }
+    .role { font-size: 14px; color: #6b6b6b; margin-bottom: 4px; }
+    .studio { font-size: 14px; color: #9c9a66; text-decoration: none; font-weight: 500; }
+    .studio:hover { opacity: 0.8; }
+
+    /* CARD IN EVIDENZA */
+    .card-evidenza {
+      background: white; border-radius: 22px; overflow: hidden; display: flex; align-items: stretch;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06); margin-bottom: 16px; width: 100%;
+      text-decoration: none; color: inherit; cursor: pointer;
+      transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .card-evidenza:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); }
+    .card-thumb { flex: 0 0 128px; width: 128px; order: 2; position: relative; overflow: hidden; }
+    .card-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-body { flex: 1; min-width: 0; padding: 22px 20px 22px 24px; order: 1; }
+    .card-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9c9a66; margin-bottom: 12px; }
+    .card-title { font-family: 'New York', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.2; margin-bottom: 8px; }
+    .card-desc { font-size: 14px; color: #6b6b6b; line-height: 1.5; }
+
+    /* LINK */
+    .links-list { display: flex; flex-direction: column; gap: 12px; }
+    .link-item {
+      display: flex; justify-content: space-between; align-items: center; border-radius: 18px;
+      padding: 20px 22px; text-decoration: none; cursor: pointer;
+      transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .link-item:active { transform: translateY(0) scale(0.99) !important; }
+
+    .link-primary { background: #9c9a66; border: 1.5px solid #9c9a66; box-shadow: 0 4px 16px rgba(156, 154, 102, 0.2); }
+    .link-primary:hover { background: #8c8a5c; border-color: #8c8a5c; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); }
+    .link-primary .link-label { font-size: 16px; font-weight: 600; color: white; }
+    .link-primary .link-arrow { font-size: 20px; color: rgba(255, 255, 255, 0.9); margin-left: 12px; line-height: 1; }
+
+    .link-secondary { background: white; border: 1px solid rgba(156, 154, 102, 0.25); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03); }
+    .link-secondary:hover { background: #faf6f0; border-color: rgba(156, 154, 102, 0.5); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08); }
+    .link-secondary .link-label { font-size: 15px; font-weight: 500; color: #2a2a2a; }
+    .link-secondary .link-arrow { font-size: 18px; color: #9c9a66; margin-left: 12px; line-height: 1; }
+
+    /* SOCIAL FOOTER */
+    .social-footer {
+      margin-top: 48px; padding-top: 32px; border-top: 1px solid #e8e4df;
+      display: flex; justify-content: center; gap: 28px; margin-bottom: 24px;
+    }
+    .social-link { color: #9c9a66; transition: opacity 200ms ease; line-height: 0; display: block; }
+    .social-link:hover { opacity: 0.7; }
+    .copyright { text-align: center; font-size: 11px; letter-spacing: 0.02em; color: #9b9b9b; }
+
+    @media (max-width: 480px) { .name { font-size: 28px; } }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <img src="/images/insegnanti/glenda.webp" alt="Glenda, insegnante di Iyengar Yoga e founder di Yoga Tribù" class="avatar" width="150" height="150" loading="eager" />
+      <h1 class="name">Glenda</h1>
+      <p class="role">Insegnante di Iyengar Yoga</p>
+      <a href="/" class="studio">Yoga Tribù · Bassano del Grappa</a>
+    </header>
+
+    <!-- IN EVIDENZA -->
+    <a href={`/eventi/ritiri/marocco-2027${UTM}`} class="card-evidenza">
+      <div class="card-thumb"><img src="/images/marocco/hero_marocco-thumb.webp" alt="Atlante, Valle dell'Ourika · Marrakech" class="card-foto" width="160" height="160" loading="eager" /></div>
+      <div class="card-body">
+        <p class="card-tag">In evidenza</p>
+        <p class="card-title">Ritiro Iyengar a Marrakech</p>
+        <p class="card-desc">29 maggio - 3 giugno 2027<br />Bab Zouina, Marrakesh. Iyengar immerso nel verde, a mezz'ora dalla città.</p>
+      </div>
+    </a>
+
+    <!-- LINK -->
+    <div class="links-list">
+      <a href={waPrenota} target="_blank" rel="noopener noreferrer" class="link-item link-primary">
+        <span class="link-label">Prenota la prima lezione</span>
+        <span class="link-arrow">›</span>
+      </a>
+
+      <a href={`/orari${UTM}`} class="link-item link-secondary">
+        <span class="link-label">Orari delle lezioni</span>
+        <span class="link-arrow">›</span>
+      </a>
+
+      <a href={`/pratiche/iyengar${UTM}`} class="link-item link-secondary">
+        <span class="link-label">Scopri Iyengar Yoga</span>
+        <span class="link-arrow">›</span>
+      </a>
+
+      <a href={`/insegnanti/glenda${UTM}`} class="link-item link-secondary">
+        <span class="link-label">Conosci Glenda</span>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="social-footer">
+      <a href="https://www.instagram.com/glenda.antico/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram di Glenda">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="https://www.facebook.com/glenda.antico/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook di Glenda">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/393287675966" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Scrivici su WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="copyright">© Yoga Tribù · Bassano del Grappa</p>
+  </div>
+
+  <script>
+
+    // Tracciamento clic WhatsApp · evento a Vercel Analytics (cookieless)
+    document.addEventListener('click', (e) => {
+      const link = (e.target as HTMLElement).closest('a[href*="wa.me"], a[href*="api.whatsapp"]');
+      if (!link) return;
+      const label = (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 80);
+      if (typeof (window as any).va === 'function') (window as any).va('event', { name: 'whatsapp_click', link_label: label, page_path: '/links/glenda' });
+    });
+  </script>
+</body>
+</html>

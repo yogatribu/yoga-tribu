@@ -17,6 +17,7 @@ import { testimonials } from '../../data/testimonials';
 import FeatureCard from '../../components/content/FeatureCard.astro';
 import { altFor } from '../../config/imageAlt.js';
 import SegmentedControl from '../../components/ui/SegmentedControl.astro';
+import PracticeHistory from '../../components/content/PracticeHistory.astro';
 
 const WA_BASE = 'https://wa.me/393471098694?text=';
 const COLOR = '#c89797';
@@ -89,8 +90,8 @@ const tabs = [
     label: 'Massaggio Neonatale',
     headline: 'Il primo linguaggio tra mamma e bambino.',
     body: [
-      'Il massaggio neonatale è una delle pratiche più antiche di cura del bambino, e una delle più potenti per costruire il legame madre-figlio nei primi mesi di vita.',
-      'Sara insegna le tecniche di massaggio con movimenti dolci, rispettosi del ritmo del bambino, pensati per rafforzare il sistema immunitario, migliorare il sonno e calmare le coliche.',
+      'Il massaggio neonatale è una pratica di cura del bambino presente in molte culture, e una delle più potenti per costruire il legame madre-figlio nei primi mesi di vita.',
+      'Sara insegna le tecniche di massaggio con movimenti dolci, rispettosi del ritmo del bambino, pensati per accompagnare il momento del contatto e dell\'ascolto reciproco.',
       "Il corso è pensato per mamme (e papà) e i loro bambini nei primi mesi di vita. Si impara a leggere i segnali del bambino, a rispettare il suo consenso, a trasformare il momento del massaggio in un momento di connessione vera.",
     ],
     per: 'Mamme (e papà) con bambini nei primi mesi',
@@ -220,7 +221,7 @@ const tabs = [
     <Container>
       <Tag class="mb-5" style={`color: ${COLOR};`}>A chi è dedicato</Tag>
       <Heading level={2} class="mb-16">Questi percorsi sono per te se...</Heading>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
         <FeatureCard
           icon="Heart"
           title="Sei in gravidanza"
@@ -239,6 +240,18 @@ const tabs = [
       </div>
     </Container>
   </Section>
+
+  <!-- Le basi: non una storia (la sezione non ha un lignaggio), ma cosa dice la ricerca -->
+  <PracticeHistory
+    background="alt"
+    divider
+    tag="Le basi"
+    title="Cosa dice la ricerca."
+    paragraphs={[
+      "Il lavoro sul pavimento pelvico ha basi solide. Una revisione Cochrane del 2018 (31 studi, 1.817 donne) conclude che l'allenamento di questi muscoli può curare o migliorare l'incontinenza urinaria da sforzo. In gravidanza, una revisione Cochrane del 2020 indica che un allenamento strutturato iniziato presto può prevenire l'incontinenza nelle donne continenti.",
+      "I percorsi di ginnastica pelvica seguono il metodo De Gasquet, ideato dalla medica e insegnante di yoga francese Bernadette de Gasquet. Le revisioni citate riguardano l'allenamento del pavimento pelvico in generale, non questo metodo in particolare. Sul massaggio neonatale e sull'accompagnamento alla nascita non promettiamo risultati: ogni percorso parte da un colloquio con Sara.",
+    ]}
+  />
 
   <!-- Insegnante -->
   <Section background="alt">
@@ -289,7 +302,7 @@ const tabs = [
         <p class="text-text-secondary text-base max-w-[600px] leading-relaxed mb-12">
           Piccoli gruppi, incontri fissati in anticipo. Scrivi a Sara per sapere se c'è ancora posto.
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-stagger>
           {percorsiAttivi.map((p) => (
             <div class="bg-background-alt border border-border rounded-[22px] p-8">
               <h3 class="font-serif text-[24px] text-text-main leading-tight mb-2">{p.title}</h3>

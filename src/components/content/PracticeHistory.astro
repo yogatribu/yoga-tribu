@@ -1,0 +1,59 @@
+---
+// Sezione "storia della pratica": breve, sotto la piega, mai prima di orari e prezzo.
+// Il testo va scritto per ogni pratica (nessun template ripetuto): qui c'è solo il layout.
+import Section from '../ui/Section.astro';
+import Container from '../ui/Container.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  tag?: string;
+  title: string;
+  paragraphs: string[];
+  background?: 'default' | 'alt';
+  // Linea sottile in alto, quando la sezione si trova accanto a una con lo stesso sfondo.
+  divider?: boolean;
+  image?: {
+    src: string;
+    alt: string;
+    caption: string;
+    credit: string;
+    creditHref?: string;
+  };
+}
+
+const { tag = 'La storia', title, paragraphs, background = 'default', divider = false, image } = Astro.props;
+---
+
+<Section background={background} class={divider ? 'border-t border-[#e8e4df]' : ''}>
+  <Container>
+    <div class={image ? 'grid grid-cols-1 md:grid-cols-[1fr_360px] gap-12 md:gap-16 items-center max-w-[1040px] mx-auto' : 'max-w-[760px] mx-auto'}>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">{tag}</p>
+        <Heading level={2} class="mb-8">{title}</Heading>
+        <div class="space-y-4 text-base text-text-secondary leading-relaxed">
+          {paragraphs.map((p) => <p set:html={p} />)}
+        </div>
+        <slot />
+      </div>
+      {image && (
+        <figure class="m-0">
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-[18px] object-cover"
+            style="aspect-ratio: 4 / 5; box-shadow: 0 4px 20px rgba(0,0,0,0.04);"
+          />
+          <figcaption class="mt-3 text-xs text-[#9b9b9b] leading-relaxed">
+            {image.caption}
+            {' · '}
+            {image.creditHref
+              ? <a href={image.creditHref} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{image.credit}</a>
+              : image.credit}
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </Container>
+</Section>

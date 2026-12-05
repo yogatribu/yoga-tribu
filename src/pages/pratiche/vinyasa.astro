@@ -65,7 +65,7 @@ const courseSchema = {
     <Container>
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">A chi è dedicato</p>
       <Heading level={2} class="mb-16">Vinyasa è per te se...</Heading>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
         <FeatureCard
           icon="Wind"
           title="Vuoi muoverti senza pensare"
@@ -89,16 +89,16 @@ const courseSchema = {
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">Cosa otterrai</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-0 text-center" style="font-family:'New York',serif;">Quello che cambia, nel tempo.</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12" data-reveal-stagger>
+        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 mese</p>
           <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Il movimento diventa naturale. Smetti di pensare al corpo.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 6 mesi</p>
           <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Il respiro guida tutto. Anche fuori dal tappeto.</p>
         </div>
-        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+        <div class="bg-white border border-[#e8e4df] rounded-[22px] px-7 py-8 shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 anno</p>
           <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">Cerchi il movimento. Non lo subisci più.</p>
         </div>
@@ -125,35 +125,27 @@ const courseSchema = {
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua prima volta</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Cosa aspettarti in studio.</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12" data-reveal-stagger>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Ti diamo il tempo di cambiarti e ambientarti prima che la lezione inizi.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">02</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Ti diamo le basi (se nuovo)</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Se è la tua prima volta, l'insegnante ti spiega le 5 posizioni base. Niente di complicato.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">03</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Pratica fluida</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Sequenza guidata, sempre nuova. Si scioglie il corpo, si apre il respiro, si lascia andare il pensiero.</p>
         </div>
         <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-7
-                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]
-                    transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]
-                    hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)]">
+                    shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">04</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Rilassamento e silenzio</h3>
           <p class="text-sm text-[#6b6b6b] leading-relaxed">Lo studio si svuota lentamente in Savasana. Niente fretta di uscire.</p>
@@ -182,12 +174,12 @@ const courseSchema = {
     <Container class="text-center">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Orari</p>
       <Heading level={2} class="mb-16">Quando praticare Vinyasa.</Heading>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-[780px] mx-auto text-left">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-[780px] mx-auto text-left" data-reveal-stagger>
         {[
           { tag: 'VINYASA', orario: 'Mercoledì 7:15' },
           { tag: 'VINYASA', orario: 'Sabato 10:00' },
         ].map(({ tag, orario }) => (
-          <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(0,0,0,0.06)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+          <div class="bg-white border border-[#e8e4df] rounded-[18px] px-6 py-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
             <p class="text-tiny uppercase tracking-widest" style={`color: ${COLOR};`}>{tag}</p>
             <p class="font-serif text-xl text-text-main">{orario}</p>
           </div>

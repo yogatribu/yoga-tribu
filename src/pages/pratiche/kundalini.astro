@@ -1,0 +1,162 @@
+---
+// BOZZA per anteprima locale: pagina nuova, non ancora collegata a menu, footer e indice pratiche.
+// Testi di lezione presi da orari, ScheduleModal e pagina di Giorgia; il resto è da rivedere con lei.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/content/HeroSection.astro';
+import PracticeHistory from '../../components/content/PracticeHistory.astro';
+import TeacherCard from '../../components/content/TeacherCard.astro';
+import ExploreOtherCourses from '../../components/content/ExploreOtherCourses.astro';
+import CTAFinal from '../../components/content/CTAFinal.astro';
+import StickyCTA from '../../components/layout/StickyCTA.astro';
+import Button from '../../components/ui/Button.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import Section from '../../components/ui/Section.astro';
+import Container from '../../components/ui/Container.astro';
+import Heading from '../../components/ui/Heading.astro';
+import { altFor } from '../../config/imageAlt.js';
+
+const WA_NUMERO = '393298877968';
+const WA_BASE = `https://wa.me/${WA_NUMERO}?text=`;
+const WA_PRENOTA = 'Ciao! Vorrei prenotare la lezione di Kundalini · Meditazione e Respiro del sabato.';
+
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Kundalini Yoga · Meditazione e Respiro",
+  "description": "Lezione di meditazione, respirazione e kriya di Kundalini Yoga a Bassano del Grappa, ogni sabato alle 17:00.",
+  "provider": { "@type": "Organization", "name": "Yoga Tribù", "sameAs": "https://yogatribu.it" },
+  "courseMode": "in-person"
+};
+---
+
+<BaseLayout
+  title="Kundalini Yoga a Bassano del Grappa · Yoga Tribù"
+  description="Meditazione e respiro con Giorgia, insegnante di Kundalini Yoga. Ogni sabato alle 17:00 a Yoga Tribù, a Bassano del Grappa."
+  schemaJsonLd={courseSchema}
+>
+  <HeroSection
+    image="/images/insegnanti/giorgia.webp"
+    imageAlt={altFor('/images/insegnanti/giorgia.webp')}
+    overlay="rgba(0,0,0,0.45)"
+    tag="Kundalini Yoga"
+    headline={"Un'ora per fermarti\ne respirare."}
+    subheadline="Meditazione, respirazione e kriya con Giorgia, ogni sabato alle 17:00."
+    ctas={[
+      {
+        label: 'Prenota la lezione',
+        href: WA_BASE + encodeURIComponent(WA_PRENOTA),
+        variant: 'primary',
+        external: true,
+      },
+      {
+        label: 'Vedi gli orari',
+        href: '/orari',
+        variant: 'ghost',
+      },
+    ]}
+    height="80vh"
+  />
+
+  <!-- La lezione -->
+  <Section background="default" id="la-lezione">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-12 lg:gap-16 items-start max-w-[1040px] mx-auto">
+        <div class="order-2 lg:order-1">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8c7ba0] mb-5">La lezione</p>
+          <Heading level={2} class="mb-6">Meditazione e Respiro.</Heading>
+          <div class="space-y-4 text-base text-text-secondary leading-relaxed">
+            <p>Una lezione di meditazione e respiro: respirazione, bandha e sistema nervoso, con le intense pratiche meditative del Kundalini.</p>
+            <p>Giorgia pratica Kundalini Yoga dal 2011 e insegna dal 2021.</p>
+          </div>
+        </div>
+        <aside class="order-1 lg:order-2" style="background: white; border: 1px solid #e8e4df; border-radius: 18px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
+          <p style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #8c7ba0; margin-bottom: 16px;">Meditazione e Respiro</p>
+          <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
+            <span style="font-size: 14px; color: #6b6b6b;">Quando</span>
+            <span style="font-size: 14px; color: #2a2a2a;">Sabato 17:00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #e8e4df;">
+            <span style="font-size: 14px; color: #6b6b6b;">Durata</span>
+            <span style="font-size: 14px; color: #2a2a2a;">1 ora</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 14px 0;">
+            <span style="font-size: 14px; color: #6b6b6b;">Insegnante</span>
+            <span style="font-size: 14px; color: #2a2a2a;">Giorgia</span>
+          </div>
+          <div style="display: flex; justify-content: center; margin-top: 24px;">
+            <Button variant="primary" size="md" href={WA_BASE + encodeURIComponent(WA_PRENOTA)} external={true}>
+              Prenota una lezione
+            </Button>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Cos'è la kundalini: testo di Giorgia, con le attribuzioni sistemate (vedi note nella risposta).
+       Le tradizioni descrivono l'energia che sale lungo il canale centrale e si ricongiunge a Śiva;
+       la lettura dei chakra come gradini psicologici (bisogni, emozioni, volontà, potere) è moderna. -->
+  <PracticeHistory
+    background="alt"
+    tag="Cos'è la kundalini"
+    title="Un'energia che dorme alla base della colonna."
+    paragraphs={[
+      "Alla base della colonna vertebrale, secondo le tradizioni yogiche e tantriche, dorme un'energia avvolta su se stessa: una forza vitale primordiale. Nella maggior parte delle persone resta dormiente, e tutta l'energia disponibile si spende verso l'esterno, in desideri, sensi, sopravvivenza.",
+      "Se si risveglia, dice la tradizione, comincia a risalire lungo la colonna, piano dopo piano, chakra dopo chakra, fino alla cima del capo. Una lettura moderna associa questo cammino a gradini interiori (i bisogni primari, le emozioni, la volontà, il potere), in cui l'energia da istintiva si fa spirituale, fino a quando la coscienza individuale si ricongiunge a quella universale.",
+    ]}
+  >
+    <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8c7ba0] mt-10 mb-4">Gli ingredienti</p>
+    <ul class="flex flex-wrap gap-3 mb-10">
+      {['Postura eretta', 'Respiro', 'Meditazione profonda', 'Silenzio', 'Pazienza'].map((i) => (
+        <li class="rounded-full border border-[#e8e4df] bg-white px-4 py-2 text-sm text-[#2a2a2a]">{i}</li>
+      ))}
+    </ul>
+    <p class="font-serif text-xl md:text-2xl text-text-main leading-snug pl-5" style="border-left: 2px solid #8c7ba0;">
+      La tradizione avverte che non è un processo facile: può essere destabilizzante, forte, faticoso. La fretta è il nemico.
+    </p>
+  </PracticeHistory>
+
+  <!-- Da dove viene: concetto antico, metodo recente, trasparenza sul 2020. -->
+  <PracticeHistory
+    tag="Da dove viene"
+    title="Un concetto antico, un metodo recente."
+    paragraphs={[
+      "<em>Kundalini</em> è una parola sanscrita che indica un'energia \"arrotolata\" alla base della colonna. Compare nei testi tantrici shivaiti, nello Shivaismo del Kashmir e nell'hatha yoga medievale.",
+      "Il Kundalini Yoga dei corsi di oggi è più recente: lo porta in Nord America, dal 1968, Yogi Bhajan (1929–2004), che nel 1969 fonda la 3HO. Lo studioso Philip Deslippe lo descrive come una sintesi di tecniche fisiche dello yoga indiano e tradizione sikh, non come una linea antica e ininterrotta.",
+      "Nel 2020 un'indagine commissionata dalla stessa comunità (An Olive Branch) ha concluso che, secondo il criterio \"più probabile che no\", Yogi Bhajan commise abusi sessuali e di potere; l'organizzazione che certifica gli insegnanti, KRI, ne ha accettato le conclusioni. Qui il Kundalini è proposto come tecnica, non come culto di una persona.",
+    ]}
+    image={{
+      src: '/images/storia/kundalini.webp',
+      alt: 'Dipinto indiano di uno yogi in meditazione, con i chakra e il serpente della kundalini',
+      caption: 'Yogi in meditazione con i chakra e la kundalini, dipinto indiano',
+      credit: 'Wellcome Collection, via Wikimedia Commons',
+      creditHref: 'https://commons.wikimedia.org/wiki/File:Yogin_in_meditation_chakras_kundalini_snake.jpg',
+    }}
+  />
+
+  <!-- Insegnante -->
+  <Section background="alt">
+    <Container class="text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8c7ba0] mb-5">L'insegnante</p>
+      <Heading level={2} class="mb-4">La persona che ti guiderà.</Heading>
+      <p class="text-text-secondary text-base max-w-[700px] leading-relaxed mb-12 mx-auto">
+        Insegnante di Kundalini Yoga di 1° livello, certificata KRI / IKYTA.
+      </p>
+      <div class="flex justify-center mb-8">
+        <TeacherCard nome="Giorgia" stili="Kundalini Yoga" link="/insegnanti/giorgia" foto="/images/insegnanti/giorgia.webp" />
+      </div>
+      <ArrowLink href="/chi-siamo">Conosci tutti gli insegnanti</ArrowLink>
+    </Container>
+  </Section>
+
+  <ExploreOtherCourses excludeStile="vinyasa" background="default" />
+
+  <CTAFinal
+    headline="Inizia da una sola lezione."
+    ctaHref={WA_BASE + encodeURIComponent(WA_PRENOTA)}
+    linkLabel="Vedi gli orari"
+    linkHref="/orari"
+  />
+
+  <StickyCTA messaggioWhatsapp={WA_PRENOTA} numero={WA_NUMERO} />
+</BaseLayout>

@@ -64,12 +64,6 @@ const svgContent = icons[icon] ?? `<circle cx="12" cy="12" r="8"/>`;
     align-items: center;
     gap: 16px;
     text-align: center;
-    transition: transform 250ms ease, box-shadow 250ms ease;
-  }
-
-  .fc-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
   }
 
   .fc-icon {
@@ -108,8 +102,4 @@ const svgContent = icons[icon] ?? `<circle cx="12" cy="12" r="8"/>`;
     .fc-body { font-size: 14px; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .fc-card { transition: none; }
-    .fc-card:hover { transform: none; }
-  }
 </style>

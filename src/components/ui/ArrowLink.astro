@@ -30,20 +30,26 @@ const { href, external = false, tone = 'ocra' } = Astro.props;
 .arrow-link--ocra { color: #9c9a66; }
 .arrow-link--light {
   color: rgba(255, 255, 255, 0.8);
-  transition: color 100ms ease-out;
+  transition: color var(--dur-feedback) var(--ease-out-soft);
 }
-.arrow-link--light:hover { color: rgba(255, 255, 255, 1); }
 
 .arrow-link .link-text {
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: transparent;
-  transition: text-decoration-color 100ms ease-out;
+  transition: text-decoration-color var(--dur-feedback) var(--ease-out-soft);
 }
-.arrow-link:hover .link-text {
-  text-decoration-color: currentColor;
-}
+/* La freccia anticipa il movimento: si sposta di 3px verso dove porta il link
+   (motion.dev: 2-4px in 150-200ms; qui stessa distanza, tempo più disteso). */
 .arrow-link .link-arrow {
+  display: inline-block;
   text-decoration: none !important;
+  transition: transform var(--dur-move) var(--ease-out-soft);
 }
+@media (hover: hover) {
+  .arrow-link--light:hover { color: rgba(255, 255, 255, 1); }
+  .arrow-link:hover .link-text { text-decoration-color: currentColor; }
+  .arrow-link:hover .link-arrow { transform: translateX(3px); }
+}
+.arrow-link:focus-visible .link-arrow { transform: translateX(3px); }
 </style>

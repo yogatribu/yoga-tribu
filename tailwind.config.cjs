@@ -1,5 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  // Le classi hover: valgono solo con un puntatore vero (@media (hover: hover)):
+  // su telefono un tap non lascia la card "sollevata" o il bottone colorato.
+  future: { hoverOnlyWhenSupported: true },
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
@@ -59,6 +62,7 @@ module.exports = {
       transitionTimingFunction: {
         'default': 'cubic-bezier(0.4, 0, 0.2, 1)',
         'smooth':  'cubic-bezier(0.65, 0, 0.35, 1)',
+        'out-soft': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       maxWidth: {
         'narrow':    '800px',

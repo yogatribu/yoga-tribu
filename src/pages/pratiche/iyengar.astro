@@ -18,6 +18,7 @@ import Heading from '../../components/ui/Heading.astro';
 import StickyCTA from '../../components/layout/StickyCTA.astro';
 import FeatureCard from '../../components/content/FeatureCard.astro';
 import SegmentedControl from '../../components/ui/SegmentedControl.astro';
+import PracticeHistory from '../../components/content/PracticeHistory.astro';
 
 const WA_BASE = 'https://wa.me/393287675966?text=';
 
@@ -71,7 +72,7 @@ const courseSchema = {
     <Container>
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">A chi è dedicato</p>
       <Heading level={2} class="mb-16">Iyengar è per te se...</Heading>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto" data-reveal-stagger>
         <FeatureCard
           icon="HeartPulse"
           title="Hai dolori cronici"
@@ -95,7 +96,7 @@ const courseSchema = {
     <div class="container-default">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4 text-center">Cosa otterrai</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-0 text-center" style="font-family:'New York',serif;">Quello che cambia, nel tempo.</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12" data-reveal-stagger>
         <div class="card-shell card-shell--lg px-7 py-8">
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">Dopo 1 mese</p>
           <p class="font-serif text-xl text-[#2a2a2a] leading-snug" style="font-family:'New York',serif;">I dolori più acuti iniziano a sparire.</p>
@@ -243,6 +244,22 @@ const courseSchema = {
     </Container>
   </Section>
 
+  <!-- La storia: breve, dopo orari e "perché scegliere", prima degli insegnanti. -->
+  <PracticeHistory
+    title="Un metodo nato da un corpo fragile."
+    paragraphs={[
+      "Bellur, 1918. B.K.S. Iyengar nasce nel Karnataka e, secondo il suo racconto, cresce fragile, tra malattie ripetute. Da adolescente raggiunge Mysore, dal cognato Tirumalai Krishnamacharya. Intorno al 1937 si trasferisce a Pune, dove insegna. Nel 1952 incontra il violinista Yehudi Menuhin, che lo invita in Europa: da lì il metodo arriva in Occidente.",
+      "Nel 1966 esce <em>Light on Yoga</em>; nel 1975 apre a Pune l'istituto intitolato alla moglie Ramamani. Cinghie, corde e sedie non nascono con lui: pratiche con la corda esistono in testi indiani precedenti. Ma è lui a farne un metodo, perché anche un corpo rigido o fragile possa entrare nella postura senza forzare. La figlia Geeta ha portato la stessa precisione nel lavoro con le donne.",
+    ]}
+    image={{
+      src: '/images/storia/iyengar.webp',
+      alt: 'B.K.S. Iyengar, ritratto',
+      caption: 'B.K.S. Iyengar (1918–2014)',
+      credit: 'Mutt Lunker, CC BY-SA 3.0, via Wikimedia Commons',
+      creditHref: 'https://commons.wikimedia.org/wiki/File:BKS_Iyengar.jpg',
+    }}
+  />
+
   <!-- Insegnanti -->
   <Section background="default">
     <Container class="text-center">
@@ -264,7 +281,7 @@ const courseSchema = {
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">La tua prima volta</p>
       <h2 class="font-serif text-h2-mobile md:text-h2 text-text-main mb-4">Cosa aspettarti in studio.</h2>
       <p class="text-text-secondary text-base max-w-[700px] leading-relaxed">Perché iniziare a praticare non deve essere fonte di stress.</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12" data-reveal-stagger>
         <div class="card-shell px-6 py-7">
           <p class="text-xs font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-4">01</p>
           <h3 class="font-serif text-lg font-medium text-[#2a2a2a] mb-3" style="font-family:'New York',serif;">Arrivi 10 min prima</h3>
@@ -293,8 +310,8 @@ const courseSchema = {
   <Section background="default">
     <Container size="narrow">
       <Heading level={2} class="text-center mb-12">Vieni leggero.</Heading>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-10">
-        <div class="card-shell px-7 py-7" data-reveal>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[800px] mx-auto mt-10" data-reveal-stagger>
+        <div class="card-shell px-7 py-7">
           <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa lasciare a casa</h3>
           <ul class="space-y-3">
             {['Tappetino', 'Mattoncini, cinture', 'Coperte', 'Ansie'].map(item => (
@@ -304,7 +321,7 @@ const courseSchema = {
             ))}
           </ul>
         </div>
-        <div class="card-shell card-shell--accent px-7 py-7" data-reveal data-reveal-delay="100">
+        <div class="card-shell card-shell--accent px-7 py-7">
           <h3 class="font-serif text-xl font-medium mb-5" style="font-family:'New York',serif; color:#2a2a2a;">Cosa trovi qui</h3>
           <ul class="space-y-3">
             {['Tappetini di qualità', 'Mattoncini, cinture', 'Coperte, sedie', 'Spogliatoio'].map(item => (
@@ -343,7 +360,7 @@ const courseSchema = {
     <Container class="text-center">
       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-5">Orari</p>
       <Heading level={2} class="mb-16">Quando praticare Iyengar.</Heading>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[1040px] mx-auto text-left">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[1040px] mx-auto text-left" data-reveal-stagger>
         {[
           { tag: 'FLESSIBILITÀ', orario: 'Lunedì 7:00' },
           { tag: 'FLESSIBILITÀ', orario: 'Lunedì 8:45' },
@@ -357,7 +374,7 @@ const courseSchema = {
           { tag: 'SOS DOLORI', orario: 'Giovedì 8:45' },
           { tag: 'AVANZATO · FORZA', orario: 'Giovedì 13:00' },
         ].map(({ tag, orario }) => (
-          <div class="card-shell px-6 py-5 cursor-default" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
+          <div class="card-shell px-6 py-5" style="min-height: 112px; display: flex; flex-direction: column; gap: 8px;">
             <p class="text-tiny uppercase tracking-widest" style="color: #9c9a66;">{tag}</p>
             <p class="font-serif text-xl text-text-main">{orario}</p>
           </div>
@@ -406,12 +423,6 @@ const courseSchema = {
     border-color: #e8e4df;
     border-radius: 18px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    transition: transform 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                box-shadow 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-  .card-shell:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
   }
   .card-shell--lg {
     border-radius: 22px;
