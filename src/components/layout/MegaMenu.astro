@@ -1,5 +1,8 @@
 ---
 import { PRATICHE_ATTIVE, INSEGNANTI_ATTIVI } from '../../config/visibilita.js';
+import { prossimoRitiro } from '../../lib/prossimoRitiro';
+
+const prossimo = await prossimoRitiro();
 
 interface Props {
   voce: 'pratiche' | 'chi-siamo' | 'abbonamenti' | 'eventi';
@@ -96,20 +99,22 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
           <a href="/eventi#workshop" class="mega-link">Workshop</a>
         </nav>
       </div>
+      {prossimo && (
       <div class="mega-col">
         <p class="mega-label">Prossimo evento</p>
-        <a href="/eventi/ritiri/marocco-2027" class="mega-card-link">
+        <a href={prossimo.href} class="mega-card-link">
           <div class="mega-card-img">
             <img
-              src="/images/marocco/hero_marocco.webp"
-              alt="Ritiro Iyengar in Marrakech"
+              src={prossimo.foto}
+              alt={prossimo.titolo}
               loading="lazy"
             />
           </div>
-          <p class="mega-card-title">Ritiro Iyengar in Marrakech</p>
-          <p class="mega-card-sub">29 maggio - 3 giugno 2027</p>
+          <p class="mega-card-title">{prossimo.titolo}</p>
+          <p class="mega-card-sub">{prossimo.periodo}</p>
         </a>
       </div>
+      )}
     </div>
   )}
 

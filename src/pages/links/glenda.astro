@@ -2,6 +2,8 @@
 // Pagina "link in bio" dedicata a Glenda, per il profilo Instagram.
 // Standalone come /links: niente header/footer del sito. URL: /links/glenda
 // Per cambiare l'evento in evidenza modifica solo la card "In evidenza".
+import { prossimoRitiro } from '../../lib/prossimoRitiro';
+const prossimo = await prossimoRitiro();
 const WA = 'https://wa.me/393287675966?text=';
 const UTM = '?utm_source=instagram&utm_medium=link_in_bio&utm_campaign=glenda';
 
@@ -128,14 +130,16 @@ const waPrenota = WA + encodeURIComponent('Ciao Glenda! Ti scrivo da Instagram: 
     </header>
 
     <!-- IN EVIDENZA -->
-    <a href={`/eventi/ritiri/marocco-2027${UTM}`} class="card-evidenza">
-      <div class="card-thumb"><img src="/images/marocco/hero_marocco-thumb.webp" alt="Atlante, Valle dell'Ourika · Marrakech" class="card-foto" width="160" height="160" loading="eager" /></div>
+    {prossimo && (
+    <a href={`${prossimo.href}${UTM}`} class="card-evidenza">
+      <div class="card-thumb"><img src={prossimo.thumb} alt={prossimo.alt} class="card-foto" width="160" height="160" loading="eager" /></div>
       <div class="card-body">
         <p class="card-tag">In evidenza</p>
-        <p class="card-title">Ritiro Iyengar in Marrakech</p>
-        <p class="card-desc">29 maggio - 3 giugno 2027<br />Bab Zouina, Marrakech. Un grande riad a pochi minuti dalla città.</p>
+        <p class="card-title">{prossimo.titolo}</p>
+        <p class="card-desc">{prossimo.periodo}<br />{prossimo.luogo}</p>
       </div>
     </a>
+    )}
 
     <!-- LINK -->
     <div class="links-list">

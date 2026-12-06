@@ -7,6 +7,9 @@ import CTAFinal from '../components/content/CTAFinal.astro';
 import { testimonials } from '../data/testimonials';
 import { PRATICHE_ATTIVE } from '../config/visibilita.js';
 import { altFor } from '../config/imageAlt.js';
+import { prossimoRitiro } from '../lib/prossimoRitiro';
+
+const prossimo = await prossimoRitiro();
 
 interface TileCorso {
   slug: string;
@@ -201,16 +204,17 @@ const siamoCards = [
     </div>
   </div>
 
-  {/* Evento in evidenza: aggiorna manualmente quando cambia l'evento del momento
-      (Estate in Villa estate / Ritiro autunno / Workshop speciali / etc) */}
+  {/* Evento in evidenza: è sempre il prossimo ritiro non ancora concluso (src/lib/prossimoRitiro.ts).
+      Quando un ritiro finisce passa da solo al successivo; se non ce ne sono il blocco sparisce. */}
+  {prossimo && (
   <div
     class="relative overflow-hidden group"
     style="min-height: 60vh;"
   >
-    <a href="/eventi/ritiri/marocco-2027" class="absolute inset-0 z-0" aria-label="Ritiro Iyengar in Marrakech"></a>
+    <a href={prossimo.href} class="absolute inset-0 z-0" aria-label={prossimo.titolo}></a>
     <img
-      src="/images/marocco/hero_marocco.webp"
-      alt="Ritiro Iyengar in Marrakech · Yoga Tribù"
+      src={prossimo.foto}
+      alt={`${prossimo.titolo} · Yoga Tribù`}
       class="media-breath absolute inset-0 w-full h-full object-cover pointer-events-none"
       loading="lazy"
     />
@@ -220,23 +224,24 @@ const siamoCards = [
       style="min-height: 60vh;"
     >
       <div class="max-w-[720px] mx-auto py-24" data-reveal-stagger>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/75 mb-4">RITIRO 2027</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/75 mb-4">RITIRO {prossimo.anno}</p>
         <h2 class="font-serif italic text-[40px] md:text-[60px] text-white leading-tight mb-4">
-          Ritiro Iyengar in Marrakech.
+          {prossimo.titolo}.
         </h2>
         <p class="text-white/80 text-base mb-8">
-          29 maggio - 3 giugno 2027 · Bab Zouina, Marrakech
+          {prossimo.periodo} · {prossimo.luogo}
         </p>
         <p class="text-white/70 text-sm mb-8">
-          Un grande riad a pochi minuti da Marrakech. Pratica Iyengar al mattino, pomeriggi liberi tra escursioni e hammam.
+          {prossimo.breve}
         </p>
         <div class="relative z-10 flex flex-wrap gap-4 items-center justify-center pointer-events-auto">
-          <Button variant="primary" href="/eventi/ritiri/marocco-2027">Scopri il ritiro</Button>
+          <Button variant="primary" href={prossimo.href}>Scopri il ritiro</Button>
           <Button variant="secondary" href="/eventi">Vedi tutti gli eventi</Button>
         </div>
       </div>
     </div>
   </div>
+  )}
 
   {/* Testimonianze */}
   <TestimonialCarousel testimonials={testimonials} />
