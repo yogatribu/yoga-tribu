@@ -161,14 +161,16 @@ const eventSchema = {
           )}
 
           {/* b) Foto grande */}
-          <div class="my-10">
-            <img
-              src={r.foto_principale}
-              alt={`${r.title}`}
-              class="w-full h-[400px] object-cover rounded-[22px]"
-              loading="lazy"
-            />
-          </div>
+          {r.foto_principale ? (
+            <div class="my-10">
+              <img
+                src={r.foto_principale}
+                alt={`${r.title}`}
+                class="w-full h-[400px] object-cover rounded-[22px]"
+                loading="lazy"
+              />
+            </div>
+          ) : <div class="my-6"></div>}
 
           {/* c) Paragrafi rimanenti */}
           {r.descrizione && r.descrizione.slice(1).map((p: string) => (
@@ -223,7 +225,7 @@ const eventSchema = {
                 <img
                   src={src}
                   alt={r.struttura_titolo ?? r.title}
-                  class="w-full h-[280px] object-cover rounded-[18px]"
+                  class={`w-full h-[280px] object-cover rounded-[18px] ${r.foto_post_programma.length === 1 ? 'md:col-span-2' : ''}`}
                   loading="lazy"
                 />
               ))}
