@@ -1,0 +1,110 @@
+name: Assistente
+
+# Modifica al sito chiesta dall'assistente dell'app (yoga-tribu-app, funzione «assistente»).
+# La funzione lo avvia con «lavoro» (l'id del lavoro nell'app) e «richiesta» (cosa cambiare, scritta da Andrea o Glenda).
+# Claude Code fa la modifica nel ramo assistente/<lavoro>, la build deve passare, poi si apre (o si aggiorna) una richiesta di modifica.
+# Vercel crea l'anteprima del ramo. Va online solo quando un responsabile tocca «Pubblica sul sito» nell'app (unione su main).
+# Segreto del repository: ANTHROPIC_API_KEY (Settings, Secrets and variables, Actions).
+run-name: assistente ${{ inputs.lavoro }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      lavoro:
+        description: Id del lavoro nell'app
+        required: true
+        type: string
+      richiesta:
+        description: Cosa cambiare
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: assistente-${{ inputs.lavoro }}
+  cancel-in-progress: false
+
+jobs:
+  modifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LAVORO: ${{ inputs.lavoro }}
+      RICHIESTA: ${{ inputs.richiesta }}
+    steps:
+      - name: Controlla l'id del lavoro
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [[ "$LAVORO" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || { echo "Id non valido"; exit 1; }
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "Manca il segreto ANTHROPIC_API_KEY"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ramo del lavoro
+        run: |
+          RAMO="assistente/$LAVORO"
+          echo "RAMO=$RAMO" >> "$GITHUB_ENV"
+          if git ls-remote --exit-code --heads origin "$RAMO" > /dev/null; then
+            git checkout -B "$RAMO" "origin/$RAMO"
+          else
+            git checkout -b "$RAMO"
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Claude Code fa la modifica
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          PROMPT="$(cat .github/assistente-istruzioni.md)
+
+          ## Richiesta
+
+          $RICHIESTA"
+          npx -y @anthropic-ai/claude-code@latest -p "$PROMPT" \
+            --model sonnet \
+            --max-turns 40 \
+            --allowedTools "Read,Glob,Grep,Edit,Write,Bash(npm run build)" \
+            --disallowedTools "WebFetch,WebSearch" \
+            --output-format text > /tmp/riassunto.txt
+          echo "--- riassunto ---"; cat /tmp/riassunto.txt
+
+      - name: Niente file vietati
+        run: |
+          git add -A
+          VIETATI=$(git diff --cached --name-only | grep -E '^(\.github/|package(-lock)?\.json$|astro\.config\.mjs$|vercel\.json$|tailwind\.config\.cjs$|api/|src/lib/consent|public/consent\.js$)' || true)
+          if [ -n "$VIETATI" ]; then echo "File che l'agente non può toccare:"; echo "$VIETATI"; exit 1; fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Commit e richiesta di modifica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica: il sito dice già così o la richiesta non era chiara."
+            exit 0
+          fi
+          TITOLO="Assistente: $(printf '%s' "$RICHIESTA" | head -n 1 | cut -c1-70)"
+          git config user.name "Assistente Yoga Tribù"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "$TITOLO" -m "Lavoro $LAVORO, chiesto dall'app."
+          git push -q -u origin "$RAMO"
+          if gh pr view "$RAMO" --json number > /dev/null 2>&1; then
+            gh pr edit "$RAMO" --body-file /tmp/riassunto.txt
+          else
+            gh pr create --head "$RAMO" --base main --title "$TITOLO" --body-file /tmp/riassunto.txt
+          fi
