@@ -1,0 +1,143 @@
+---
+// Gift card di Yoga Tribù: pagina da girare su WhatsApp a chi riceve il regalo.
+// Si personalizza dal link: /regalo?per=Anna&da=Marco&dono=10%20lezioni%20di%20yoga&msg=Buon%20Natale
+// Per creare il link senza scriverlo a mano: /regalo?crea=1 (compila e copia).
+// Niente viene salvato: i nomi vivono solo nel link. Pagina fuori da Google e dalla sitemap.
+const WA = 'https://wa.me/393287675966?text=';
+const waMsg = WA + encodeURIComponent('Ciao! Ho ricevuto una gift card di Yoga Tribù e vorrei usarla.');
+---
+
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Un regalo per te · Yoga Tribù</title>
+  <meta property="og:title" content="Un regalo per te · Yoga Tribù" />
+  <meta property="og:description" content="Hai ricevuto una gift card di Yoga Tribù." />
+  <meta property="og:image" content="https://www.yogatribu.it/images/tappetino.webp" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/NewYork.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+  <style>
+    @font-face { font-family: 'New York'; src: url('/fonts/NewYork.woff2') format('woff2'); font-weight: 100 900; font-style: normal italic; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('/fonts/Inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+      background: #2a2a2a url('/images/tappetino.webp') center / cover no-repeat;
+      color: #fff; position: relative;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,.30) 0%, rgba(0,0,0,.08) 26%, rgba(0,0,0,.58) 58%, rgba(0,0,0,.96) 100%);
+    }
+    .page { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+            padding: 48px 28px 36px; display: flex; flex-direction: column; }
+    .top { text-align: center; }
+    .top img { height: 96px; width: auto; }
+    .eyebrow { margin-top: 14px; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #ded9b4; font-weight: 600; }
+    .bottom { margin-top: auto; padding-top: 220px; }
+    .occhiello { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; font-weight: 600; color: #ded9b4; margin-bottom: 14px; }
+    h1 { font-family: 'New York', serif; font-weight: 400; font-size: clamp(54px, 15vw, 78px); line-height: 1.03; letter-spacing: -.01em; }
+    .da { font-family: 'New York', serif; font-size: 28px; color: #ded9b4; margin-top: 6px; }
+    .dono { font-family: 'New York', serif; font-size: clamp(34px, 9vw, 44px); line-height: 1.1; margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(222,217,180,.55); }
+    .msg { font-family: 'New York', serif; font-style: italic; font-size: 22px; line-height: 1.4; color: rgba(255,255,255,.92); margin-top: 16px; }
+    .testo { font-size: 17px; line-height: 1.5; font-weight: 500; margin-top: 22px; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+    .cta { display: inline-flex; margin-top: 22px; background: #9c9a66; color: #fff; font-weight: 600; font-size: 17px; padding: 17px 34px; border-radius: 9999px; text-decoration: none; }
+    .addr { margin-top: 24px; font-size: 15px; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+    .site { margin-top: 10px; font-size: 14px; letter-spacing: .14em; font-weight: 600; color: rgba(255,255,255,.88); }
+    [hidden] { display: none !important; }
+
+    /* Strumento per creare il link (solo con ?crea=1) */
+    .crea { position: relative; z-index: 2; max-width: 520px; margin: 0 auto; padding: 24px 28px 48px; background: #f9f5f0; color: #2a2a2a; }
+    .crea h2 { font-family: 'New York', serif; font-weight: 400; font-size: 28px; margin-bottom: 14px; }
+    .crea label { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #6b6a45; margin: 14px 0 6px; }
+    .crea input, .crea textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #d8d2c4; border-radius: 12px; background: #fff; }
+    .crea button { margin-top: 18px; font: inherit; font-weight: 600; background: #9c9a66; color: #fff; border: 0; border-radius: 9999px; padding: 14px 28px; cursor: pointer; }
+    .crea output { display: block; margin-top: 14px; font-size: 13px; word-break: break-all; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <img src="/logo/logo-completo-bianco.svg" alt="Yoga Tribù" />
+      <p class="eyebrow">Un regalo per te</p>
+    </header>
+
+    <main class="bottom">
+      <p class="occhiello">Gift card</p>
+      <h1 id="per">Per te</h1>
+      <p class="da" id="da" hidden></p>
+      <p class="dono" id="dono">Una pratica di yoga</p>
+      <p class="msg" id="msg" hidden></p>
+      <p class="testo">Per usarlo scrivici su WhatsApp e ti diciamo come fare.</p>
+      <a class="cta" href={waMsg} target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+      <p class="addr">Studio Yoga Tribù · Via Giuseppe Mazzini 1, San Giuseppe di Cassola (VI)</p>
+      <p class="site">YOGATRIBU.IT &nbsp;·&nbsp; 328 767 5966</p>
+    </main>
+  </div>
+
+  <section class="crea" id="crea" hidden>
+    <h2>Crea il link del regalo</h2>
+    <label for="f-per">Per chi è</label>
+    <input id="f-per" placeholder="Anna" maxlength="40" />
+    <label for="f-da">Da parte di</label>
+    <input id="f-da" placeholder="Marco" maxlength="40" />
+    <label for="f-dono">Cosa regali</label>
+    <input id="f-dono" list="doni" value="10 lezioni di yoga" maxlength="60" autocomplete="off" />
+    <datalist id="doni">
+      <option value="Una lezione di yoga"></option>
+      <option value="10 lezioni di yoga"></option>
+      <option value="20 lezioni di yoga"></option>
+      <option value="25 lezioni di yoga"></option>
+      <option value="Un posto a un approfondimento"></option>
+    </datalist>
+    <label for="f-msg">Messaggio (facoltativo)</label>
+    <textarea id="f-msg" rows="3" maxlength="140" placeholder="Buon Natale! Ti aspetto in studio."></textarea>
+    <button type="button" id="copia">Copia il link</button>
+    <output id="link"></output>
+  </section>
+
+  <script>
+    // I testi arrivano dal link e vanno in pagina solo come testo (mai come HTML).
+    const q = new URLSearchParams(location.search);
+    const set = (id: string, v: string | null) => {
+      const el = document.getElementById(id);
+      if (el && v && v.trim()) { el.textContent = v.trim().slice(0, 140); el.hidden = false; }
+    };
+    const per = q.get('per');
+    if (per && per.trim()) set('per', 'Per ' + per.trim().slice(0, 40));
+    const da = q.get('da');
+    if (da && da.trim()) set('da', 'da ' + da.trim().slice(0, 40));
+    set('dono', q.get('dono'));
+    set('msg', q.get('msg'));
+
+    if (q.has('crea')) {
+      const box = document.getElementById('crea')!;
+      box.hidden = false;
+      const v = (id: string) => (document.getElementById(id) as HTMLInputElement).value.trim();
+      const out = document.getElementById('link')!;
+      const build = () => {
+        const u = new URL('/regalo', location.origin);
+        const campi: [string, string][] = [['per', v('f-per')], ['da', v('f-da')], ['dono', v('f-dono')], ['msg', v('f-msg')]];
+        campi.forEach(([k, val]) => { if (val) u.searchParams.set(k, val); });
+        out.textContent = u.toString();
+        return u.toString();
+      };
+      box.addEventListener('input', build);
+      build();
+      document.getElementById('copia')!.addEventListener('click', async (e) => {
+        const btn = e.currentTarget as HTMLButtonElement;
+        try { await navigator.clipboard.writeText(build()); btn.textContent = 'Link copiato'; }
+        catch { btn.textContent = 'Seleziona e copia il link qui sotto'; }
+      });
+    }
+  </script>
+</body>
+</html>

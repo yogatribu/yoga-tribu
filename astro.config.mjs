@@ -7,6 +7,7 @@ const pagesExcludedFromSitemap = new Set([
   '/privacy/',
   '/termini/',
   '/links/',
+  '/regalo/',
   '/quiz/',
   '/recensione/',
   '/pratiche/flow/',

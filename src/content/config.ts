@@ -43,8 +43,9 @@ const workshopsCollection = defineCollection({
   schema: z.object({
     title: z.string(),
     data: z.string(),
-    orario: z.string(),
-    durata: z.number(),
+    // Opzionali: orario e durata si omettono finché non sono stabiliti.
+    orario: z.string().optional(),
+    durata: z.number().optional(),
     // Opzionali: gli approfondimenti domenicali non hanno posti contingentati
     // né un prezzo/insegnante fissi come i workshop tematici.
     luogo: z.string().optional(),

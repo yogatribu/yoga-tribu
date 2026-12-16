@@ -336,10 +336,12 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
                       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Data</p>
                       <p class="text-text-main">{formatData(ws.data.data)}</p>
                     </div>
+                    {ws.data.orario && (
                     <div>
                       <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Orario</p>
                       <p class="text-text-main">{ws.data.orario}</p>
                     </div>
+                    )}
                     {ws.data.luogo && (
                       <div>
                         <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-1">Luogo</p>

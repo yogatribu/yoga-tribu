@@ -119,14 +119,18 @@ const eventSchema = {
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Data</p>
           <p class="text-text-main text-sm font-medium">{formatDataBreve(ws.data)}</p>
         </div>
+        {ws.orario && (
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Orario</p>
           <p class="text-text-main text-sm font-medium">{ws.orario}</p>
         </div>
+        )}
+        {ws.durata && (
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Durata</p>
           <p class="text-text-main text-sm font-medium">{durataLabel(ws.durata)}</p>
         </div>
+        )}
         {ws.insegnante && (
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#9c9a66] mb-2">Insegnanti</p>
@@ -233,14 +237,18 @@ const eventSchema = {
                 <span class="text-text-secondary">Data</span>
                 <span class="text-text-main text-right">{formatDataBreve(ws.data)}</span>
               </div>
+              {ws.orario && (
               <div class="flex justify-between gap-4">
                 <span class="text-text-secondary">Orario</span>
                 <span class="text-text-main">{ws.orario}</span>
               </div>
+              )}
+              {ws.durata && (
               <div class="flex justify-between gap-4">
                 <span class="text-text-secondary">Durata</span>
                 <span class="text-text-main">{durataLabel(ws.durata)}</span>
               </div>
+              )}
               <div class="flex justify-between gap-4">
                 <span class="text-text-secondary">Luogo</span>
                 <span class="text-text-main text-right" set:html={ws.luogo ?? 'Studio Yoga Tribù,<br/>Via Mazzini 1, San Giuseppe di Cassola (VI)'}></span>
