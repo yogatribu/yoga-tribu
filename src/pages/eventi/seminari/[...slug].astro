@@ -1,4 +1,5 @@
 ---
+import FotoResponsiva from '../../../components/ui/FotoResponsiva.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Button from '../../../components/ui/Button.astro';
 import CTAFinal from '../../../components/content/CTAFinal.astro';
@@ -88,11 +89,12 @@ const parziali = (s.prezzi ?? []).filter((p) => p.prezzo !== s.prezzo);
       class="relative flex items-end overflow-hidden bg-[#1a1a1a]"
       style="min-height: 70vh;"
     >
-      <img
+      <FotoResponsiva
         src={s.foto_hero}
         alt={`${s.ospite} · ${s.title}`}
         class="absolute inset-0 w-full h-full object-cover opacity-65"
         loading="eager"
+        fetchpriority="high"
       />
       <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);"></div>
       <div class="relative container-default pb-16 pt-32">

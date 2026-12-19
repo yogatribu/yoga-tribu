@@ -1,4 +1,5 @@
 ---
+import FotoResponsiva from '../../components/ui/FotoResponsiva.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/ui/Button.astro';
 import CTAFinal from '../../components/content/CTAFinal.astro';
@@ -93,7 +94,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
     class="relative flex items-center overflow-hidden bg-[#2a2a2a]"
     style="min-height: 80vh;"
   >
-    <img
+    <FotoResponsiva
       src="/images/estate_in_villa.webp"
       alt="Eventi, ritiri e workshop di Yoga Tribù"
       class="absolute inset-0 w-full h-full object-cover opacity-50"

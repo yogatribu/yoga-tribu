@@ -1,5 +1,6 @@
 ---
 import Button from '../ui/Button.astro';
+import FotoResponsiva from '../ui/FotoResponsiva.astro';
 
 interface CTAItem {
   label: string;
@@ -44,11 +45,12 @@ const contentAlign = align === 'center' ? 'mx-auto text-center' : '';
   style={`min-height: ${height};`}
 >
   {image && (
-    <img
+    <FotoResponsiva
       src={image}
       alt={imageAlt}
       class={`absolute inset-0 w-full h-full object-cover ${imageClass}`}
       loading="eager"
+      fetchpriority="high"
     />
   )}
   <div class="absolute inset-0" style={`background: ${overlay};`}></div>

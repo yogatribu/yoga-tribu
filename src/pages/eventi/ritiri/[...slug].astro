@@ -9,6 +9,7 @@ import Tag from '../../../components/ui/Tag.astro';
 import Heading from '../../../components/ui/Heading.astro';
 import Divider from '../../../components/ui/Divider.astro';
 import ArrowLink from '../../../components/ui/ArrowLink.astro';
+import FotoResponsiva from '../../../components/ui/FotoResponsiva.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -68,11 +69,12 @@ const eventSchema = {
     class="relative flex items-end overflow-hidden bg-[#1a1a1a]"
     style="min-height: 80vh;"
   >
-    <img
+    <FotoResponsiva
       src={r.foto_hero}
       alt={r.foto_hero_alt ?? r.title}
       class="absolute inset-0 w-full h-full object-cover opacity-65"
       loading="eager"
+      fetchpriority="high"
     />
     <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);"></div>
     <div class="relative container-default pb-16 pt-32">
@@ -163,11 +165,12 @@ const eventSchema = {
           {/* b) Foto grande */}
           {r.foto_principale ? (
             <div class="my-10">
-              <img
+              <FotoResponsiva
                 src={r.foto_principale}
                 alt={`${r.title}`}
                 class="w-full h-[400px] object-cover rounded-[22px]"
                 loading="lazy"
+                sizes="700px"
               />
             </div>
           ) : <div class="my-6"></div>}
@@ -183,12 +186,15 @@ const eventSchema = {
               {r.testo_affiancato && (
                 <p class="text-base text-[#2a2a2a] leading-relaxed">{r.testo_affiancato}</p>
               )}
-              <img
-                src={r.foto_affiancata}
-                alt={`${r.title} · dettaglio`}
-                class="w-full h-[280px] object-cover rounded-[18px]"
-                loading="lazy"
-              />
+              {r.foto_affiancata && (
+                <FotoResponsiva
+                  src={r.foto_affiancata}
+                  alt={`${r.title} · dettaglio`}
+                  class="w-full h-[280px] object-cover rounded-[18px]"
+                  loading="lazy"
+                  sizes="340px"
+                />
+              )}
             </div>
           )}
 
@@ -222,11 +228,12 @@ const eventSchema = {
           {r.foto_post_programma && r.foto_post_programma.length > 0 && (
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
               {r.foto_post_programma.map((src: string) => (
-                <img
+                <FotoResponsiva
                   src={src}
                   alt={r.struttura_titolo ?? r.title}
                   class={`w-full h-[280px] object-cover rounded-[18px] ${r.foto_post_programma.length === 1 ? 'md:col-span-2' : ''}`}
                   loading="lazy"
+                  sizes={r.foto_post_programma.length === 1 ? '700px' : '340px'}
                 />
               ))}
             </div>
@@ -343,11 +350,12 @@ const eventSchema = {
           </ArrowLink>
         )}
         {r.foto_post_struttura && (
-          <img
+          <FotoResponsiva
             src={r.foto_post_struttura}
             alt={r.foto_post_struttura_alt ?? r.struttura_titolo ?? r.title}
             class="w-full h-[380px] object-cover rounded-[22px] mt-10"
             loading="lazy"
+            sizes="(min-width: 1280px) 1100px, 100vw"
           />
         )}
       </Container>

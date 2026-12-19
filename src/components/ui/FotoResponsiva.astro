@@ -1,0 +1,58 @@
+---
+// Un <img> che serve versioni ridimensionate della foto (vedi docs/foto-responsive.md).
+// - Telefoni (finestra fino a 767 px): sempre la variante da 1024 px. Le foto in alto
+//   riempiono lo schermo con object-cover, quindi su un telefono in verticale vengono
+//   ingrandite oltre la larghezza dello schermo: con un srcset normale un telefono a densità 3
+//   sceglierebbe la versione più grande. 1024 px tengono la foto nitida sotto il velo scuro
+//   e pesano circa un quarto dell'originale.
+// - Da tablet in su: srcset con varianti e originale, scelto dal browser in base a `sizes`.
+// - Se la foto non ha varianti (piccola, o non ancora generate) esce un <img> normale.
+// Il <picture> ha display: contents, così l'<img> resta figlio diretto del contenitore
+// (griglie, posizionamento assoluto) come prima.
+import { variantiFoto } from '../../lib/foto-responsive';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  style?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  /** Larghezza occupata dalla foto da 768 px in su. Default: tutta la finestra. */
+  sizes?: string;
+  width?: number | string;
+  height?: number | string;
+}
+
+const { src, alt, class: classe, style, loading, fetchpriority, sizes = '100vw', width, height } = Astro.props;
+const varianti = await variantiFoto(src);
+---
+
+{varianti ? (
+  <picture class="contents">
+    {varianti.telefono && <source media="(max-width: 767px)" srcset={varianti.telefono} />}
+    <img
+      src={src}
+      srcset={varianti.srcset}
+      sizes={sizes}
+      alt={alt}
+      class={classe}
+      style={style}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      width={width}
+      height={height}
+    />
+  </picture>
+) : (
+  <img
+    src={src}
+    alt={alt}
+    class={classe}
+    style={style}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    width={width}
+    height={height}
+  />
+)}
