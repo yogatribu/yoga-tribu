@@ -1,0 +1,174 @@
+---
+// Precaricamento mirato delle pagine, al posto del prefetch generico di Astro
+// (disattivato in astro.config.mjs con prefetch: false). Perché e come è misurato:
+// docs/precaricamento.md
+---
+
+<script>
+  // Il router di Astro (View Transitions) intercetta il clic e scarica la pagina con fetch().
+  // Vercel serve l'HTML con "max-age=0, must-revalidate", quindi una copia precaricata nella
+  // cache HTTP viene comunque riconvalidata col server: si risparmia il trasferimento ma non
+  // l'attesa. Qui teniamo l'HTML precaricato in memoria e lo passiamo al router quando la
+  // persona naviga davvero (evento astro:before-preparation, campo loader).
+  //
+  // Si scarica solo HTML: nessuno script della pagina di arrivo viene eseguito prima della
+  // navigazione vera (analytics, banner, registro dei consensi partono solo all'arrivo).
+
+  type Entry = { at: number; promise: Promise<{ html: string; url: string; redirected: boolean } | null> };
+
+  const TTL_MS = 5 * 60 * 1000; // copia valida 5 minuti, poi si riscarica
+  const MAX_VIEWPORT_PER_PAGE = 4; // tetto ai precaricamenti "a vista" per pagina
+  const VIEWPORT_DWELL_MS = 300; // il link deve restare visibile un attimo, non basta scorrerci sopra
+  const HOVER_DELAY_MS = 80;
+
+  // Percorsi verso la prenotazione: qui si precarica appena il link compare a schermo nel
+  // contenuto della pagina (non nel menu o nel footer). Gli altri link si precaricano solo
+  // con un segnale d'intenzione (dito sul link, mouse sopra, focus da tastiera).
+  const CONVERSION_PATHS = [
+    /^\/orari\/?$/,
+    /^\/abbonamenti\/?$/,
+    /^\/trova-la-tua-pratica\/?$/,
+    /^\/pratiche\/[^/]+\/?$/,
+    /^\/eventi\/ritiri\/[^/]+\/?$/,
+  ];
+
+  const cache = new Map<string, Entry>();
+  let viewportCount = 0;
+  let observer: IntersectionObserver | undefined;
+  const dwell = new WeakMap<Element, number>();
+
+  const keyOf = (href: string) => {
+    const u = new URL(href, location.href);
+    u.hash = '';
+    return u.href;
+  };
+
+  // Connessione dati ridotta: niente precaricamento anticipato (resta solo quello al tocco,
+  // che scarica una pagina che la persona sta già aprendo). Safari non espone
+  // navigator.connection: lì vale sempre "connessione normale".
+  function saveData(): boolean {
+    const c = (navigator as any).connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return true;
+    return matchMedia('(prefers-reduced-data: reduce)').matches;
+  }
+
+  function eligible(a: Element | null): a is HTMLAnchorElement {
+    if (!(a instanceof HTMLAnchorElement) || !a.href) return false;
+    if (a.target && a.target !== '_self') return false;
+    if (a.hasAttribute('download') || a.dataset.astroReload !== undefined) return false;
+    if (a.dataset.prefetch === 'false') return false;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return false;
+    if (u.pathname === location.pathname && u.search === location.search) return false; // stessa pagina (anche #ancore)
+    return true;
+  }
+
+  function fresh(key: string): Entry | undefined {
+    const e = cache.get(key);
+    if (e && Date.now() - e.at < TTL_MS) return e;
+    if (e) cache.delete(key);
+    return undefined;
+  }
+
+  function prefetch(href: string, priority: 'high' | 'low') {
+    if (!navigator.onLine) return;
+    const key = keyOf(href);
+    if (fresh(key)) return;
+    const promise = fetch(key, { priority, credentials: 'same-origin', headers: { 'x-yt-prefetch': '1' } } as RequestInit)
+      .then(async (res) => {
+        const type = (res.headers.get('content-type') || '').split(';')[0].trim();
+        if (!res.ok || type !== 'text/html') return null;
+        return { html: await res.text(), url: res.url, redirected: res.redirected };
+      })
+      .catch(() => null);
+    cache.set(key, { at: Date.now(), promise });
+    promise.then((r) => { if (!r) cache.delete(key); });
+  }
+
+  // Dito sul link (o pulsante del mouse premuto): la navigazione segue tra poco, si guadagna
+  // il tempo fino al rilascio. Vale anche con connessione ridotta.
+  document.addEventListener('pointerdown', (e) => {
+    const a = (e.target as Element)?.closest?.('a');
+    if (eligible(a)) prefetch(a.href, 'high');
+  }, { capture: true, passive: true });
+
+  // Mouse sopra il link (solo mouse vero: sui telefoni il "passaggio" arriva insieme al tocco)
+  let hoverTimer = 0;
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || saveData()) return;
+    const a = (e.target as Element)?.closest?.('a');
+    if (!eligible(a)) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = window.setTimeout(() => prefetch(a.href, 'high'), HOVER_DELAY_MS);
+  }, { passive: true });
+  document.addEventListener('pointerout', () => clearTimeout(hoverTimer), { passive: true });
+  document.addEventListener('focusin', (e) => {
+    const a = e.target as Element;
+    if (eligible(a) && !saveData()) prefetch(a.href, 'high');
+  });
+
+  // Link verso la prenotazione visibili nel contenuto
+  function watchViewport() {
+    observer?.disconnect();
+    viewportCount = 0;
+    if (saveData() || !('IntersectionObserver' in window)) return;
+    observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const a = entry.target as HTMLAnchorElement;
+        if (entry.isIntersecting) {
+          dwell.set(a, window.setTimeout(() => {
+            observer?.unobserve(a);
+            if (viewportCount >= MAX_VIEWPORT_PER_PAGE || fresh(keyOf(a.href))) return;
+            viewportCount++;
+            prefetch(a.href, 'low');
+          }, VIEWPORT_DWELL_MS));
+        } else {
+          clearTimeout(dwell.get(a));
+        }
+      }
+    });
+    document.querySelectorAll('main a[href]').forEach((a) => {
+      if (!eligible(a)) return;
+      const path = new URL((a as HTMLAnchorElement).href).pathname;
+      if (CONVERSION_PATHS.some((re) => re.test(path))) observer!.observe(a);
+    });
+  }
+  document.addEventListener('astro:page-load', watchViewport);
+
+  // Il router usa la copia in memoria al posto di riscaricare la pagina
+  let parser: DOMParser | undefined;
+  document.addEventListener('astro:before-preparation', (ev: any) => {
+    if (ev.formData) return;
+    const entry = fresh(keyOf(ev.to.href));
+    if (!entry) return;
+    const original = ev.loader;
+    ev.loader = async () => {
+      const hit = await entry.promise;
+      if (!hit || ev.signal.aborted) return original();
+      parser ??= new DOMParser();
+      const doc = parser.parseFromString(hit.html, 'text/html');
+      // pagina fuori dal router (es. /links): lascia fare al router, che naviga normalmente
+      if (!doc.querySelector('[name="astro-view-transitions-enabled"]')) return original();
+      if (hit.redirected) {
+        const to = new URL(hit.url);
+        if (to.origin !== location.origin) return original();
+        to.hash = ev.to.hash;
+        ev.to = to;
+      }
+      doc.querySelectorAll('noscript').forEach((n) => n.remove());
+      ev.newDocument = doc;
+      // come il router: fogli di stile nuovi caricati prima dello scambio
+      const loads: Promise<unknown>[] = [];
+      doc.querySelectorAll('head link[rel=stylesheet]').forEach((l) => {
+        const href = l.getAttribute('href');
+        if (!href || document.querySelector(`link[rel=stylesheet][href="${href}"]`)) return;
+        const p = document.createElement('link');
+        p.rel = 'preload';
+        p.as = 'style';
+        p.href = href;
+        loads.push(new Promise((r) => { p.onload = p.onerror = r; document.head.append(p); }));
+      });
+      await Promise.all(loads);
+    };
+  });
+</script>

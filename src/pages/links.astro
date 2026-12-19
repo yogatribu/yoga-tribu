@@ -10,6 +10,18 @@ const prossimo = await prossimoRitiro();
   <!-- Vercel Web Analytics · cookieless, nessun banner di consenso -->
   <script defer src="/_vercel/insights/script.js"></script>
 
+  <!-- Precaricamento (Speculation Rules, Chrome/Edge su Android e desktop; gli altri browser
+       ignorano il blocco). Qui non c'è il router di Astro, quindi il browser usa davvero la
+       copia precaricata. Solo prefetch (HTML), mai prerender: la pagina di arrivo non esegue
+       script prima che la persona ci vada. Chrome lo salta da solo con Risparmio dati o
+       Risparmio energetico. Vedi docs/precaricamento.md -->
+  <script type="speculationrules" is:inline set:html={JSON.stringify({
+    prefetch: [
+      { urls: [prossimo?.href, '/trova-la-tua-pratica', '/pratiche'].filter(Boolean), eagerness: 'immediate' },
+      { where: { href_matches: '/*' }, eagerness: 'conservative' },
+    ],
+  })} />
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />

@@ -5,6 +5,7 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import CookieBanner from '../components/layout/CookieBanner.astro';
+import Prefetch from '../components/layout/Prefetch.astro';
 
 interface Props {
   title: string;
@@ -135,6 +136,7 @@ if (schemaJsonLd) {
     <Footer />
     <CookieBanner />
     <SpeedInsights />
+    <Prefetch />
   </body>
 </html>
 
@@ -239,6 +241,16 @@ if (schemaJsonLd) {
     if (hasStatsConsent) (window as any).gtag('event', 'whatsapp_click', payload);
     if (typeof (window as any).va === 'function') (window as any).va('event', { name: 'whatsapp_click', ...payload });
   });
+
+  // Safari su iPhone genera il "click" toccando un elemento non cliccabile (uno sfondo, un
+  // testo) solo se nella pagina c'è un ascoltatore mousedown sul body. Il tocco fuori dal
+  // banner cookie e dai menu (ascoltatori "click" sul documento) dipende da questo. Prima lo
+  // forniva per caso il prefetch di Astro, ora spento: va tenuto anche se sembra inutile.
+  // Il router sostituisce il body a ogni cambio pagina, quindi si rimette dopo ogni scambio.
+  // Verificato da tests/mobile.test.mjs (iPhone 13).
+  const keepIosClicks = () => document.body.addEventListener('mousedown', () => {}, { passive: true });
+  keepIosClicks();
+  document.addEventListener('astro:after-swap', keepIosClicks);
 
   // Con <ViewTransitions /> astro:page-load scatta anche al primo caricamento:
   // inizializzare solo qui evita di farlo due volte.

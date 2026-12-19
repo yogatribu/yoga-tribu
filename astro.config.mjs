@@ -26,6 +26,10 @@ export default defineConfig({
     }),
   ],
   site: 'https://www.yogatribu.it',
+  // Il prefetch automatico di Astro (attivato dalle View Transitions su tutti i link al
+  // passaggio del mouse) è spento: lo sostituisce src/components/layout/Prefetch.astro,
+  // mirato ai percorsi verso la prenotazione. Vedi docs/precaricamento.md.
+  prefetch: false,
   redirects: {
     '/quiz': '/trova-la-tua-pratica',
     '/pratiche/flow': '/pratiche/vinyasa',
