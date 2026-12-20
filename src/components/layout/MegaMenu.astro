@@ -1,8 +1,11 @@
 ---
 import { PRATICHE_ATTIVE, INSEGNANTI_ATTIVI } from '../../config/visibilita.js';
 import { prossimoRitiro } from '../../lib/prossimoRitiro';
+import { variantiFoto } from '../../lib/foto-responsive';
 
 const prossimo = await prossimoRitiro();
+// Card piccola: basta la versione da 1024 px (la stessa che ricevono i telefoni), non l'originale.
+const fotoCard = prossimo ? ((await variantiFoto(prossimo.foto))?.telefono ?? prossimo.foto) : '';
 
 interface Props {
   voce: 'pratiche' | 'chi-siamo' | 'abbonamenti' | 'eventi';
@@ -105,7 +108,7 @@ const insegnanti = tuttiInsegnanti.filter(i => INSEGNANTI_ATTIVI.includes(i.slug
         <a href={prossimo.href} class="mega-card-link">
           <div class="mega-card-img">
             <img
-              src={prossimo.foto}
+              src={fotoCard}
               alt={prossimo.titolo}
               loading="lazy"
             />

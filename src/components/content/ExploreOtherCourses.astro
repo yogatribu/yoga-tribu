@@ -1,4 +1,5 @@
 ---
+import FotoResponsiva from '../ui/FotoResponsiva.astro';
 import { PRATICHE_ATTIVE } from '../../config/visibilita.js';
 import { altFor } from '../../config/imageAlt.js';
 
@@ -74,7 +75,7 @@ const shown = all
           class="explore-card group relative overflow-hidden rounded-[22px]"
           style="height: 480px; display: block;"
         >
-          <img
+          <FotoResponsiva
             src={foto}
             alt={altFor(foto, stile)}
             class="media-breath absolute inset-0 w-full h-full object-cover"

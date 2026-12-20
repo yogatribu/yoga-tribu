@@ -132,7 +132,7 @@ const workshopsConStato = workshopsOrdinati.map((ws) => ({
                   {/* Su desktop l'immagine è fuori flusso: così è il contenuto a
                       determinare l'altezza della card, anche con foto verticali. */}
                   <div class="relative h-[280px] md:h-auto overflow-hidden">
-                    <img
+                    <FotoResponsiva
                       src={ritiro.data.foto_hero || '/images/stock/1506126613408-eca07ce68773-800.webp'}
                       alt={ritiro.data.title}
                       class="md:absolute md:inset-0 w-full h-full object-cover media-breath"

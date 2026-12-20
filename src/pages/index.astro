@@ -129,7 +129,7 @@ const siamoCards = [
       style="min-height: 70vh;"
     >
       <a href={tile.link} class="absolute inset-0 z-0" aria-label={tile.nome}></a>
-      <img
+      <FotoResponsiva
         src={tile.foto}
         alt={altFor(tile.foto, `Pratica di ${tile.nome} allo studio Yoga Tribù`)}
         class="media-breath absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -213,7 +213,7 @@ const siamoCards = [
     style="min-height: 60vh;"
   >
     <a href={prossimo.href} class="absolute inset-0 z-0" aria-label={prossimo.titolo}></a>
-    <img
+    <FotoResponsiva
       src={prossimo.foto}
       alt={`${prossimo.titolo} · Yoga Tribù`}
       class="media-breath absolute inset-0 w-full h-full object-cover pointer-events-none"

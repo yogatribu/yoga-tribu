@@ -24,6 +24,16 @@ contro i 30 ms del testo.
 - Il `<picture>` ha `display: contents`: l'`<img>` resta figlio diretto del contenitore, quindi
   posizionamento assoluto, griglie e `md:col-span-2` funzionano come prima.
 
+## Stessa foto, stessa versione
+
+Se una foto compare in una scheda (home, Pratiche, Eventi, «scopri anche») e poi in cima alla
+pagina a cui la scheda porta, deve passare da `FotoResponsiva` in entrambi i posti. Così il
+telefono scarica la stessa versione da 1024 px una volta sola e, al tocco, la foto della pagina
+nuova è già pronta. Con l'originale nella scheda e la variante in cima, la foto in cima veniva
+riscaricata e compariva in ritardo (misurato: da Home a Marocco su iPhone 1,1 s invece di
+0,04 s). Le schede piccole che non possono usare il componente (stili con scope, come
+`MegaMenu`) usano direttamente `variantiFoto(src).telefono`.
+
 ## Cosa fare
 
 - Foto nuova: basta usarla in `FotoResponsiva` (o in un contenuto che la pagina passa al

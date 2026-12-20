@@ -29,7 +29,7 @@ const varianti = await variantiFoto(src);
 ---
 
 {varianti ? (
-  <picture class="contents">
+  <picture style="display: contents">
     {varianti.telefono && <source media="(max-width: 767px)" srcset={varianti.telefono} />}
     <img
       src={src}
