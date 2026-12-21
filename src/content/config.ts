@@ -132,6 +132,12 @@ const blogCollection = defineCollection({
     tema: z.string(),
     // Numero dell'articolo nella stagione: sopra il titolo compare "Inverno 1" invece di "Inverno · tema".
     numero: z.number().int().positive().optional(),
+    // Evento da segnalare nella parte verde in fondo all'articolo. workshop: il nome del file
+    // in src/content/workshops, senza .md. Dopo la data dell'evento torna la lezione di prova.
+    evento: z.object({
+      workshop: z.string(),
+      testo: z.string(),
+    }).optional(),
     autore: z.string().optional(),
     foto: z.string().optional(),
     foto_alt: z.string().optional(),

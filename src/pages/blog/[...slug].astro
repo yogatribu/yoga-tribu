@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CTAFinal from '../../components/content/CTAFinal.astro';
 import BlogCard from '../../components/blog/BlogCard.astro';
 import FotoResponsiva from '../../components/ui/FotoResponsiva.astro';
+import { getEntry } from 'astro:content';
 import { altFor } from '../../config/imageAlt.js';
 import { stagione } from '../../config/stagioni';
 import { getPosts, formatDataPost, tempoLettura, etichettaPost } from '../../lib/blog';
@@ -18,6 +19,28 @@ const { entry } = Astro.props;
 const d = entry.data;
 const st = stagione(d.stagione);
 const { Content } = await entry.render();
+
+// L'evento collegato all'articolo, solo se non è ancora passato al momento della build.
+const ws = d.evento ? await getEntry('workshops', d.evento.workshop) : undefined;
+const oggi = new Date().toISOString().slice(0, 10);
+const evento = d.evento && ws && ws.data.draft !== true && ws.data.data >= oggi
+  ? { ...d.evento, ws: ws.data, href: `/eventi/workshop/${ws.slug}` }
+  : undefined;
+const dataEvento = evento
+  ? new Date(evento.ws.data).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
+  : '';
+// Parte verde finale: se c'è un approfondimento in arrivo lo segnala, e la lezione di prova
+// resta come link sotto. Altrimenti la parte verde normale con la lezione di prova.
+const lezioneProva = 'https://wa.me/393287675966?text=Ciao!%20Vorrei%20prenotare%20la%20prima%20lezione%20di%20prova%20a%2010%E2%82%AC.';
+const ctaEvento = evento
+  ? {
+      subtitle: `Approfondimento ${dataEvento}${evento.ws.orario ? `, dalle ${evento.ws.orario.replace(' - ', ' alle ')}` : ''}. ${evento.testo}`,
+      ctaLabel: 'Scopri l\'approfondimento',
+      ctaHref: evento.href,
+      linkLabel: 'Prima volta? Lezione di prova a 10€',
+      linkHref: lezioneProva,
+    }
+  : {};
 
 const altri = (await getPosts()).filter((p) => p.slug !== entry.slug).slice(0, 2);
 
@@ -121,7 +144,7 @@ const schema = {
     </section>
   )}
 
-  <CTAFinal headline="Porta il tema sul tappetino." />
+  <CTAFinal headline="Porta il tema sul tappetino." {...ctaEvento} />
 </BaseLayout>
 
 <script>

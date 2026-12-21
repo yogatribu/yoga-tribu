@@ -5,6 +5,9 @@ data: "2026-12-21"
 stagione: "inverno"
 tema: "Corpo"
 numero: 1
+evento:
+  workshop: "approfondimento-17-gennaio-2027"
+  testo: "Una mattinata sul corpo e sul respiro, con Glenda e Mattia."
 foto: "/images/blog/kosha-1-yogi-pietra.webp"
 foto_alt: "Figura seduta scolpita nella pietra di un antico tempio indiano"
 anteprima: "/images/blog/cinque-kosha-1-anteprima.jpg"
