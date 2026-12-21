@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogElenco from '../../../components/blog/BlogElenco.astro';
+import { STAGIONI } from '../../../config/stagioni';
+import { getPosts } from '../../../lib/blog';
+
+// Una pagina solo per le stagioni che hanno almeno un articolo pubblicato.
+export async function getStaticPaths() {
+  const conArticoli = new Set((await getPosts()).map((p) => p.data.stagione));
+  return STAGIONI.filter((s) => conArticoli.has(s.slug)).map((s) => ({ params: { stagione: s.slug }, props: { st: s } }));
+}
+
+const { st } = Astro.props;
+const tutti = await getPosts();
+const posts = tutti.filter((p) => p.data.stagione === st.slug);
+const presenti = [...new Set(tutti.map((p) => p.data.stagione))];
+---
+
+<BaseLayout
+  title={`Blog, ${st.label} · Yoga Tribù`}
+  description={`Gli articoli del blog di Yoga Tribù per la stagione: ${st.label.toLowerCase()}.`}
+>
+  <BlogElenco titolo={st.label} posts={posts} presenti={presenti} attiva={st.slug} />
+</BaseLayout>

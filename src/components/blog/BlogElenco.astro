@@ -1,0 +1,41 @@
+---
+// Elenco degli articoli come la Newsroom di Apple: fondo caldo, card bianche
+// in griglia, la più recente grande in cima.
+import BlogCard from './BlogCard.astro';
+import BlogFiltri from './BlogFiltri.astro';
+import type { StagioneSlug } from '../../config/stagioni';
+import type { Post } from '../../lib/blog';
+
+interface Props {
+  titolo: string;
+  posts: Post[];
+  presenti: StagioneSlug[];
+  attiva?: StagioneSlug;
+}
+
+const { titolo, posts, presenti, attiva } = Astro.props;
+const [recente, ...altri] = posts;
+---
+
+<div class="bg-[#f3eee7] pt-28 pb-20 md:pt-36 md:pb-28 min-h-[70vh]">
+  <div class="mx-auto w-full max-w-[1000px] px-5 md:px-8">
+    <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#9c9a66] mb-3">Blog</p>
+    <h1 class="font-serif text-[36px] md:text-[48px] text-text-main leading-tight mb-6">{titolo}</h1>
+    <div class="mb-8 md:mb-10">
+      <BlogFiltri attiva={attiva} presenti={presenti} />
+    </div>
+
+    {recente ? (
+      <div class="space-y-6">
+        <BlogCard post={recente} grande />
+        {altri.length > 0 && (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {altri.map((p) => <BlogCard post={p} />)}
+          </div>
+        )}
+      </div>
+    ) : (
+      <p class="text-text-secondary text-base">Il primo articolo arriva presto.</p>
+    )}
+  </div>
+</div>

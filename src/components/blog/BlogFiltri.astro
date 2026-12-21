@@ -1,0 +1,28 @@
+---
+import { STAGIONI, type StagioneSlug } from '../../config/stagioni';
+
+interface Props {
+  attiva?: StagioneSlug;
+  // Le stagioni che hanno almeno un articolo: le altre non compaiono tra i filtri.
+  presenti: StagioneSlug[];
+}
+
+const { attiva, presenti } = Astro.props;
+// Con una sola stagione i filtri non servono.
+const mostra = presenti.length > 1;
+const voci = [{ href: '/blog', label: 'Tutti', slug: undefined }, ...STAGIONI.filter((s) => presenti.includes(s.slug)).map((s) => ({ href: `/blog/stagione/${s.slug}`, label: s.label, slug: s.slug }))];
+---
+
+{mostra && (
+<nav aria-label="Filtra per stagione" class="flex flex-wrap gap-2">
+  {voci.map((v) => (
+    <a
+      href={v.href}
+      aria-current={v.slug === attiva ? 'page' : undefined}
+      class={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${v.slug === attiva ? 'bg-primary text-white' : 'bg-[#e8e4df] text-text-secondary hover:text-text-main'}`}
+    >
+      {v.label}
+    </a>
+  ))}
+</nav>
+)}

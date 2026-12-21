@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTAFinal from '../../components/content/CTAFinal.astro';
+import BlogCard from '../../components/blog/BlogCard.astro';
+import FotoResponsiva from '../../components/ui/FotoResponsiva.astro';
+import { altFor } from '../../config/imageAlt.js';
+import { stagione } from '../../config/stagioni';
+import { getPosts, formatDataPost, tempoLettura, etichettaPost } from '../../lib/blog';
+
+// Pagina dell'articolo impaginata come la Newsroom di Apple: categoria e data,
+// titolo grande, sottotitolo, condivisione, un riquadro largo e il testo in colonna stretta.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const st = stagione(d.stagione);
+const { Content } = await entry.render();
+
+const altri = (await getPosts()).filter((p) => p.slug !== entry.slug).slice(0, 2);
+
+const indirizzo = `https://www.yogatribu.it/blog/${entry.slug}`;
+const waCondividi = `https://wa.me/?text=${encodeURIComponent(`${d.title} ${indirizzo}`)}`;
+const fbCondividi = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(indirizzo)}`;
+// Instagram non ha un indirizzo per condividere da una pagina web:
+// sul telefono il pulsante del link apre il menu Condividi, dove c'è Instagram.
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.descrizione,
+  datePublished: d.data,
+  inLanguage: 'it-IT',
+  mainEntityOfPage: indirizzo,
+  author: { '@type': 'Organization', name: d.autore ?? 'Yoga Tribù' },
+  publisher: { '@type': 'Organization', name: 'Yoga Tribù', url: 'https://www.yogatribu.it' },
+  ...((d.anteprima ?? d.foto) && { image: `https://www.yogatribu.it${d.anteprima ?? d.foto}` }),
+};
+---
+
+<BaseLayout
+  title={`${d.title} · Yoga Tribù`}
+  description={d.descrizione}
+  ogImage={d.anteprima ?? d.foto}
+  schemaJsonLd={schema}
+  noindex={d.draft === true}
+>
+  <article class="bg-background pt-28 md:pt-36">
+    <!-- Intestazione -->
+    <header class="mx-auto w-full max-w-[720px] px-5 md:px-8">
+      <a href={`/blog/stagione/${st.slug}`} class="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-secondary hover:text-text-main">
+        {etichettaPost(d)}
+      </a>
+      <p class="text-sm text-text-secondary mt-1">
+        {formatDataPost(d.data)} · {tempoLettura(entry.body)} min di lettura{d.autore && ` · ${d.autore}`}
+      </p>
+      <h1 class="font-serif text-[38px] md:text-[56px] text-text-main leading-[1.1] mt-6">{d.title}</h1>
+      <p class="text-[20px] md:text-[24px] text-text-main leading-snug mt-5">{d.descrizione}</p>
+
+      <div class="flex items-center gap-5 mt-7 text-text-secondary">
+        <a href={waCondividi} target="_blank" rel="noopener noreferrer" aria-label="Condividi su WhatsApp" class="hover:text-text-main transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1 0 .9.4 1.8.9 2.5 1.1 1.6 2.4 2.9 4.1 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.4z"/></svg>
+        </a>
+        <a href={fbCondividi} target="_blank" rel="noopener noreferrer" aria-label="Condividi su Facebook" class="hover:text-text-main transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <button type="button" id="copia-link" data-link={indirizzo} aria-label="Condividi o copia il link" class="flex items-center gap-2 hover:text-text-main transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          <span id="copia-link-esito" class="text-sm" aria-live="polite"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Foto grande; senza foto, il colore della stagione con il tema, come la copertina del carosello -->
+    <div class="mx-auto w-full max-w-[1000px] px-5 md:px-8 mt-10 md:mt-14">
+      {d.foto ? (
+        <FotoResponsiva
+          src={d.foto}
+          alt={altFor(d.foto, d.foto_alt ?? '')}
+          class="w-full aspect-[4/3] md:aspect-[16/9] object-cover rounded-[22px]"
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1000px) 936px, 100vw"
+        />
+      ) : (
+        <div class="relative overflow-hidden rounded-[22px] aspect-[16/10] md:aspect-[16/8] flex flex-col items-center justify-center text-center px-6" style={`background: ${st.colore};`}>
+          <p class="relative text-[11px] md:text-[13px] font-semibold uppercase tracking-[0.25em] text-[#ded9b4]">{st.label}</p>
+          <p class="relative font-serif text-white text-[48px] md:text-[80px] leading-none mt-3">{d.tema}</p>
+        </div>
+      )}
+    </div>
+
+    <!-- Testo -->
+    <div class="mx-auto w-full max-w-[720px] px-5 md:px-8 pt-12 md:pt-16 pb-20 md:pb-28">
+      <div class="articolo">
+        <Content />
+      </div>
+
+      {d.libro && (
+        <div class="mt-16 rounded-[22px] p-8 bg-white">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.08em] mb-3" style={`color: ${st.colore};`}>Il libro del mese</p>
+          <p class="font-serif text-[28px] text-text-main leading-tight">{d.libro.titolo}</p>
+          <p class="text-text-secondary text-base mt-1">{d.libro.autore}</p>
+          {d.libro.nota && <p class="text-text-secondary text-sm leading-relaxed mt-4">{d.libro.nota}</p>}
+        </div>
+      )}
+    </div>
+  </article>
+
+  {altri.length > 0 && (
+    <section class="bg-[#f3eee7] py-16 md:py-24">
+      <div class="mx-auto w-full max-w-[1000px] px-5 md:px-8">
+        <h2 class="font-serif text-[28px] md:text-[36px] text-text-main leading-tight mb-8">Altri articoli</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {altri.map((p) => <BlogCard post={p} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTAFinal headline="Porta il tema sul tappetino." />
+</BaseLayout>
+
+<script>
+  // Copia il link dell'articolo (per incollarlo in una storia o in un messaggio).
+  function initCopiaLink() {
+    const btn = document.getElementById('copia-link');
+    const esito = document.getElementById('copia-link-esito');
+    if (!btn || !esito || btn.dataset.pronto) return;
+    btn.dataset.pronto = '1';
+    btn.addEventListener('click', async () => {
+      const link = btn.dataset.link ?? location.href;
+      // Sul telefono si apre il menu Condividi del sistema.
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ title: document.title, url: link }); } catch {}
+        return;
+      }
+      let ok = false;
+      try { await navigator.clipboard.writeText(link); ok = true; } catch {
+        // Ripiego per i browser che non danno accesso agli appunti.
+        const t = document.createElement('textarea');
+        t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        t.remove();
+      }
+      esito.textContent = ok ? 'Link copiato' : link;
+      setTimeout(() => { esito.textContent = ''; }, 2500);
+    });
+  }
+  initCopiaLink();
+  document.addEventListener('astro:page-load', initCopiaLink);
+</script>
+
+<style is:global>
+  /* Tipografia dell'articolo. Non c'è il plugin typography: stili propri, scoped a .articolo. */
+  .articolo { color: #2a2a2a; font-size: 18px; line-height: 1.75; }
+  .articolo > * + * { margin-top: 1.4em; }
+  .articolo h2 { font-family: 'New York', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.2; margin-top: 2.2em; }
+  .articolo h3 { font-family: 'New York', Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.3; margin-top: 1.8em; }
+  .articolo a { color: #9c9a66; text-decoration: underline; text-underline-offset: 3px; }
+  .articolo ul, .articolo ol { padding-left: 1.4em; }
+  .articolo ul { list-style: disc; }
+  .articolo ol { list-style: decimal; }
+  .articolo li + li { margin-top: .5em; }
+  .articolo blockquote { font-family: 'New York', Georgia, serif; font-size: 26px; line-height: 1.4; color: #2a2a2a; padding-left: 1.2em; border-left: 3px solid #9c9a66; margin: 2em 0; }
+  .articolo img { width: 100%; border-radius: 22px; }
+  .articolo hr { border: 0; border-top: 1px solid #e8e4df; margin: 2.5em 0; }
+  @media (max-width: 767px) { .articolo { font-size: 17px; } .articolo h2 { font-size: 26px; } .articolo blockquote { font-size: 22px; } }
+</style>

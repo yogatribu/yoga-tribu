@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogElenco from '../../components/blog/BlogElenco.astro';
+import { getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const presenti = [...new Set(posts.map((p) => p.data.stagione))];
+---
+
+<BaseLayout
+  title="Blog · Yoga Tribù"
+  description="Un articolo al mese, legato al tema della stagione. Pratica, corpo e respiro dallo studio Yoga Tribù."
+  noindex={posts.length === 0}
+>
+  <BlogElenco titolo="Ultimi articoli" posts={posts} presenti={presenti} />
+</BaseLayout>

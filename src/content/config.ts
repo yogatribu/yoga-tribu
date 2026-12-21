@@ -120,7 +120,38 @@ const incontriCollection = defineCollection({
   }),
 });
 
+// Blog: un articolo al mese, legato al tema della stagione.
+// In produzione si vedono solo gli articoli senza `draft: true` (src/lib/blog.ts).
+const blogCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    descrizione: z.string(),
+    data: z.string(),
+    stagione: z.enum(['autunno', 'inverno', 'primavera', 'estate']),
+    tema: z.string(),
+    // Numero dell'articolo nella stagione: sopra il titolo compare "Inverno 1" invece di "Inverno · tema".
+    numero: z.number().int().positive().optional(),
+    autore: z.string().optional(),
+    foto: z.string().optional(),
+    foto_alt: z.string().optional(),
+    // Immagine per l'anteprima quando si condivide il link (WhatsApp, Facebook).
+    // Di solito la copertina del carosello. Non compare nella pagina.
+    anteprima: z.string().optional(),
+    // Versione breve: punti da portarsi via. Se manca, lo switch non compare.
+    riassunto: z.array(z.string()).optional(),
+    // Libro consigliato del mese
+    libro: z.object({
+      titolo: z.string(),
+      autore: z.string(),
+      nota: z.string().optional(),
+    }).optional(),
+    draft: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
+  blog: blogCollection,
   ritiri: ritiriCollection,
   workshops: workshopsCollection,
   seminari: seminariCollection,

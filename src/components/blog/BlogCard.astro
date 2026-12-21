@@ -1,0 +1,51 @@
+---
+// Card di un articolo, impaginata come le notizie della Newsroom di Apple:
+// riquadro in alto, poi categoria, titolo e data. Il riquadro è il colore della
+// stagione con il tema del mese; se l'articolo ha una foto, il riquadro è la foto.
+import FotoResponsiva from '../ui/FotoResponsiva.astro';
+import { stagione } from '../../config/stagioni';
+import { altFor } from '../../config/imageAlt.js';
+import { formatDataPost, type Post, etichettaPost } from '../../lib/blog';
+
+interface Props {
+  post: Post;
+  // La card grande sta in cima all'elenco: riquadro a sinistra, testo a destra.
+  grande?: boolean;
+}
+
+const { post, grande = false } = Astro.props;
+const d = post.data;
+const st = stagione(d.stagione);
+---
+
+<a
+  href={`/blog/${post.slug}`}
+  class={`group h-full flex flex-col bg-white rounded-[22px] overflow-hidden transition-shadow duration-200 hover:shadow-[0_8px_30px_rgba(42,42,42,0.08)] ${grande ? 'md:flex-row' : ''}`}
+>
+  <div
+    class={`relative overflow-hidden flex flex-col items-center justify-center text-center px-6 ${grande ? 'aspect-[16/10] md:aspect-auto md:w-[58%] md:min-h-[380px]' : 'aspect-[16/10]'}`}
+    style={`background: ${st.colore};`}
+  >
+    {d.foto ? (
+      <FotoResponsiva
+        src={d.foto}
+        alt={altFor(d.foto, d.foto_alt ?? '')}
+        class="absolute inset-0 w-full h-full object-cover"
+        loading={grande ? 'eager' : 'lazy'}
+        sizes={grande ? '(min-width: 1000px) 540px, 58vw' : '(min-width: 1000px) 470px, 50vw'}
+      />
+    ) : (
+      <>
+        <p class="relative text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ded9b4]">{st.label}</p>
+        <p class={`relative font-serif text-white leading-tight mt-2 ${grande ? 'text-[40px] md:text-[52px]' : 'text-[34px]'}`}>{d.tema}</p>
+      </>
+    )}
+  </div>
+
+  <div class={`flex flex-col flex-1 ${grande ? 'p-7 md:p-10 md:justify-center' : 'p-6 md:p-7'}`}>
+    <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-text-secondary mb-2">{etichettaPost(d)}</p>
+    <h3 class={`font-serif text-text-main leading-[1.2] mb-3 ${grande ? 'text-[28px] md:text-[34px]' : 'text-[24px]'}`}>{d.title}</h3>
+    {grande && <p class="text-text-secondary text-base leading-relaxed mb-4">{d.descrizione}</p>}
+    <p class="mt-auto text-sm text-text-secondary">{formatDataPost(d.data)}</p>
+  </div>
+</a>

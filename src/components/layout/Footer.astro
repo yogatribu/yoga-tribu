@@ -1,6 +1,10 @@
 ---
 import MapLink from '../ui/MapLink.astro';
 import { PRATICHE_ATTIVE } from '../../config/visibilita.js';
+import { getPosts } from '../../lib/blog';
+
+// Il Blog compare nei menu solo quando c'è almeno un articolo da leggere.
+const hasBlog = (await getPosts()).length > 0;
 
 const tuttePratiche = [
   { slug: 'iyengar',          label: 'Iyengar Yoga',      href: '/pratiche/iyengar' },
@@ -42,6 +46,7 @@ const linksFooter = [
             ['Abbonamenti', '/abbonamenti'],
             ['Orari', '/orari'],
             ['Eventi', '/eventi'],
+            ...(hasBlog ? [['Blog', '/blog']] : []),
             ['FAQ', '/faq'],
             ['Contatti', '/contatti'],
           ].map(([label, href]) => (
