@@ -7,7 +7,7 @@ tema: "Corpo"
 numero: 1
 foto: "/images/blog/kosha-1-yogi-pietra.webp"
 foto_alt: "Figura seduta scolpita nella pietra di un antico tempio indiano"
-anteprima: "/images/blog/cinque-kosha-1.jpg"
+anteprima: "/images/blog/cinque-kosha-1-anteprima.jpg"
 riassunto:
   - "Una posizione non è mai soltanto una forma da raggiungere."
   - "Il primo livello è il corpo: struttura, forza, equilibrio, e come organizzare la posizione."
