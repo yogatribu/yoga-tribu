@@ -1,11 +1,19 @@
 ---
-title: "Workshop · Studio Pozzo dell'Eternità"
+title: "Approfondimento · Studio Pozzo dell'Eternità"
 data: "2027-03-14"
+orario: "9:00 - 11:30"
+durata: 150
+prezzo: 40
+prezzo_iscritti: 30
+insegnante: "Glenda e Mattia"
 luogo: "Studio Pozzo dell'Eternità · Via Pontile 10, Colico (LC)"
-descrizione_breve: "Workshop allo Studio Pozzo dell'Eternità, a Colico."
-nota: "Orario e dettagli di questo workshop vengono comunicati prima dell'iscrizione."
+descrizione_breve: "Mattinata di approfondimento della pratica, Studio Pozzo dell'Eternità."
+nota: "Il tema di questo approfondimento viene definito nei giorni precedenti e comunicato prima dell'iscrizione."
 ---
 
 ## Di cosa si tratta.
 
-Un workshop allo Studio Pozzo dell'Eternità, a Colico, la domenica 14 marzo.
+Una mattinata dedicata ad approfondire la pratica, con più tempo del solito
+per entrare nel dettaglio delle posizioni e delle tecniche.
+
+Dalle 9:00 alle 11:30, a Colico.
