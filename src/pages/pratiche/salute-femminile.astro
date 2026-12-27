@@ -31,28 +31,36 @@ oggi.setHours(0, 0, 0, 0);
 
 const percorsi = [
   {
-    slug: 'pavimento-pelvico-post-parto',
+    slug: 'pavimento-pelvico-per-tutti-2027',
+    title: 'Pavimento pelvico per tutti',
+    nota: 'Metodo De Gasquet',
+    quando: 'Venerdì 20:00',
+    durata: '1 ora',
+    incontri: ['2027-02-05', '2027-02-12', '2027-02-19', '2027-02-26', '2027-03-05'],
+  },
+  {
+    slug: 'pavimento-pelvico-post-parto-2027',
     title: 'Pavimento pelvico post parto',
     nota: 'Metodo De Gasquet · puoi partecipare con il tuo bambino',
     quando: 'Lunedì 10:15',
     durata: '1 ora',
-    incontri: ['2026-10-19', '2026-10-26', '2026-11-02', '2026-11-09'],
+    incontri: ['2027-02-15', '2027-02-22', '2027-03-01', '2027-03-08', '2027-03-15', '2027-03-22'],
   },
   {
-    slug: 'pavimento-pelvico-gravidanza',
+    slug: 'massaggio-neonatale-2027',
+    title: 'Massaggio neonatale',
+    nota: 'Metodo AIMI · per bambini da 0 a 7 mesi',
+    quando: 'Mercoledì 10:15',
+    durata: "1h 15'",
+    incontri: ['2027-03-03', '2027-03-10', '2027-03-17', '2027-03-24'],
+  },
+  {
+    slug: 'pavimento-pelvico-gravidanza-2027',
     title: 'Pavimento pelvico in gravidanza',
     nota: 'Metodo De Gasquet · con Sara Zampierin',
-    quando: 'Venerdì 20:00',
+    quando: 'Venerdì 18:45',
     durata: '1 ora',
-    incontri: ['2026-11-13', '2026-11-20', '2026-11-27', '2026-12-04'],
-  },
-  {
-    slug: 'pavimento-pelvico-per-tutti-inverno',
-    title: 'Pavimento pelvico per tutti',
-    nota: 'Metodo De Gasquet',
-    quando: 'Sabato 8:45',
-    durata: '1 ora',
-    incontri: ['2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12'],
+    incontri: ['2027-03-19', '2027-04-02', '2027-04-09', '2027-04-16', '2027-04-23'],
   },
 ];
 
@@ -305,7 +313,7 @@ const tabs = [
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-reveal-stagger>
           {percorsiAttivi.map((p) => (
-            <div class="bg-background-alt border border-border rounded-[22px] p-8">
+            <div class="bg-background-alt border border-border rounded-[22px] p-8 flex flex-col">
               <h3 class="font-serif text-[24px] text-text-main leading-tight mb-2">{p.title}</h3>
               <p class="text-text-secondary text-sm leading-relaxed mb-6">{p.nota}</p>
               <div class="flex flex-wrap gap-6 mb-6 text-sm">
@@ -329,13 +337,16 @@ const tabs = [
                   </span>
                 ))}
               </div>
-              <Button
-                variant="primary"
-                href={WA_BASE + encodeURIComponent(`Ciao! Vorrei iscrivermi al percorso "${p.title}".`)}
-                external={true}
-              >
-                Scrivici per iscriverti
-              </Button>
+              {/* mt-auto: la CTA sta sempre in fondo alla card, alla stessa altezza in tutta la riga */}
+              <div class="mt-auto">
+                <Button
+                  variant="primary"
+                  href={WA_BASE + encodeURIComponent(`Ciao! Vorrei iscrivermi al percorso "${p.title}".`)}
+                  external={true}
+                >
+                  Scrivici per iscriverti
+                </Button>
+              </div>
             </div>
           ))}
         </div>
