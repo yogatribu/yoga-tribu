@@ -40,8 +40,8 @@ Questo documento è la specifica completa per costruire il sito web di Yoga Trib
 **FASI OBBLIGATORIE:**
 
 1. **FASE 1 — Setup e fondazioni:** progetto Astro, palette, font, componenti shared (Header, Footer, Button, Card, Section, Container)
-2. **FASE 2 — Pagine core conversione:** /corsi (overview), /corsi/iyengar, /corsi/ashtanga, /corsi/flow, /corsi/teen-yoga, /abbonamenti, /orari
-3. **FASE 3 — Pagine narrative:** /chi-siamo, 4 pagine /insegnanti/[nome]
+2. **FASE 2 — Pagine core conversione:** /corsi (overview), /corsi/iyengar, /corsi/ashtanga, /corsi/flow, /abbonamenti, /orari
+3. **FASE 3 — Pagine narrative:** /chi-siamo, 3 pagine /insegnanti/[nome]
 4. **FASE 4 — Pagine eventi:** /eventi (overview), /eventi/estate-in-villa, template ritiri/workshop
 5. **FASE 5 — Funzionalità interattive:** /quiz (custom), /contatti (con form)
 6. **FASE 6 — Homepage e accessorie:** Homepage, /404
@@ -111,7 +111,6 @@ yoga-tribu/
 │   │       ├── IntentChips.astro
 │   │       ├── PlanToggle.astro
 │   │       ├── ScheduleFilters.astro
-│   │       └── TeenToggle.astro
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── pages/
@@ -120,16 +119,14 @@ yoga-tribu/
 │   │   │   ├── index.astro
 │   │   │   ├── iyengar.astro
 │   │   │   ├── ashtanga.astro
-│   │   │   ├── flow.astro
-│   │   │   └── teen-yoga.astro
+│   │   │   └── flow.astro
 │   │   ├── abbonamenti.astro
 │   │   ├── orari.astro
 │   │   ├── chi-siamo.astro
 │   │   ├── insegnanti/
 │   │   │   ├── glenda.astro
 │   │   │   ├── giulia.astro
-│   │   │   ├── victor.astro
-│   │   │   └── teen.astro
+│   │   │   └── victor.astro
 │   │   ├── eventi/
 │   │   │   ├── index.astro
 │   │   │   ├── estate-in-villa.astro
@@ -160,7 +157,7 @@ yoga-tribu/
 **Nome:** Yoga Tribù
 **Tagline brand:** *"Non vendiamo lezioni. Vendiamo come ci si sente dopo."*
 
-**Posizionamento:** Studio yoga professionale e tradizionale a Cassola Veneto. Tre stili distinti (Iyengar, Ashtanga, Flow) + Teen Yoga, ciascuno insegnato da specialisti certificati. NON è fitness, NON è yoga lifestyle/social, NON è palestra. È un luogo dove si risolvono problemi reali (dolori fisici, stress, mancanza di consapevolezza corporea) attraverso pratica seria e comunità autentica.
+**Posizionamento:** Studio yoga professionale e tradizionale a Cassola Veneto. Tre stili distinti (Iyengar, Ashtanga, Flow), ciascuno insegnato da specialisti certificati. NON è fitness, NON è yoga lifestyle/social, NON è palestra. È un luogo dove si risolvono problemi reali (dolori fisici, stress, mancanza di consapevolezza corporea) attraverso pratica seria e comunità autentica.
 
 **Target principale:**
 - Età 40+ (focus 30-70)
@@ -235,7 +232,6 @@ yoga-tribu/
 --color-iyengar:    #9c9a66;  /* Ocra (primario) */
 --color-ashtanga:   #7a6b5f;  /* Marrone profondo */
 --color-flow:       #b8a68e;  /* Salvia-sabbia */
---color-teen:       #d4b5a0;  /* Pesca-terra */
 
 /* TESTO */
 --color-text:           #2a2a2a;  /* Testo principale (nero quasi-puro) */
@@ -403,7 +399,6 @@ Ogni stile yoga ha un mood fotografico distintivo (per le foto reali da usare ne
 | **Iyengar** | Toni terrosi, ocra spento, beige caldi | Dettagli precisi: mani, mattoncini, allineamenti |
 | **Ashtanga** | Toni più scuri, marrone profondo | Disciplina, sudore vero, sguardi concentrati |
 | **Flow** | Toni più chiari, salvia, avorio | Movimento, fluidità, luce naturale |
-| **Teen Yoga** | Toni più chiari, pesca-sabbia | Naturale, autentico, non posato |
 
 **Regole foto generali:**
 - ✅ Foto reali in studio, persone vere, luce naturale
@@ -485,7 +480,6 @@ COL 1: SCOPRI I CORSI
 ├── Iyengar Yoga               → /corsi/iyengar
 ├── Ashtanga Yoga              → /corsi/ashtanga
 ├── Flow Yoga                  → /corsi/flow
-├── Teen Yoga                  → /corsi/teen-yoga
 └── Quale corso fa per te?     → /quiz
 ```
 
@@ -496,8 +490,7 @@ COL 1: LA NOSTRA STORIA          COL 2: LE PERSONE
 ├── Chi siamo                   ├── Tutti gli insegnanti  → /chi-siamo#insegnanti
 ├── Filosofia e metodo          ├── Glenda                → /insegnanti/glenda
 └── Lo studio                   ├── Giulia                → /insegnanti/giulia
-                                ├── Victor                → /insegnanti/victor
-                                └── [Teen]                → /insegnanti/teen
+                                └── Victor                → /insegnanti/victor
 ```
 
 **Note:** "Chi siamo", "Filosofia e metodo", "Lo studio" puntano tutti a `/chi-siamo` con eventualmente anchor (`#filosofia`, `#studio`) per navigazione rapida nella stessa pagina.
@@ -551,7 +544,6 @@ CORSI ▼
    ├ Iyengar
    ├ Ashtanga
    ├ Flow
-   ├ Teen Yoga
    └ Quiz: quale fa per te?
 
 CHI SIAMO ▼
@@ -561,8 +553,7 @@ CHI SIAMO ▼
    └ Insegnanti
        ├ Glenda
        ├ Giulia
-       ├ Victor
-       └ Teen
+       └ Victor
 
 ABBONAMENTI ▼
    ├ Tutti i piani
@@ -593,8 +584,8 @@ COL 1: BRAND          COL 2: NAVIGAZIONE    COL 3: PRATICA          COL 4: CONTA
 ┌─────────────────┐   ├ Corsi               ├ Iyengar               📍 Via Giuseppe Mazzini 1
 │  YOGA TRIBÙ     │   ├ Chi Siamo           ├ Ashtanga              36022 Cassola Veneto
 │  [tagline]      │   ├ Abbonamenti         ├ Flow                  
-└─────────────────┘   ├ Orari               ├ Teen Yoga             📞 +39 328 767 5966
-[Citazione brand]     ├ Eventi              └ Quiz                  ✉️ [email placeholder]
+└─────────────────┘   ├ Orari               └ Quiz                  📞 +39 328 767 5966
+[Citazione brand]     ├ Eventi                                      ✉️ [email placeholder]
                       └ Contatti                                    
                                                                     [Social: IG · FB · WA]
 ```
@@ -638,7 +629,6 @@ COL 1: BRAND          COL 2: NAVIGAZIONE    COL 3: PRATICA          COL 4: CONTA
   - Iyengar → /corsi/iyengar
   - Ashtanga → /corsi/ashtanga
   - Flow → /corsi/flow
-  - Teen Yoga → /corsi/teen-yoga
   - Quiz → /quiz
 
 **COL 4 — CONTATTI:**
@@ -659,7 +649,7 @@ COL 1: BRAND          COL 2: NAVIGAZIONE    COL 3: PRATICA          COL 4: CONTA
 
 **Comportamento:**
 - Appare SOLO su mobile (≤768px)
-- Appare SOLO su pagine `/corsi/[stile]` (Iyengar, Ashtanga, Flow, Teen Yoga)
+- Appare SOLO su pagine `/corsi/[stile]` (Iyengar, Ashtanga, Flow)
 - Si attiva dopo scroll del 30% della pagina
 - Si nasconde quando l'utente scrolla VERSO L'ALTO (segno che sta cercando di leggere, non di cliccare)
 - Riappare quando scrolla verso il basso
@@ -688,7 +678,6 @@ COL 1: BRAND          COL 2: NAVIGAZIONE    COL 3: PRATICA          COL 4: CONTA
 - /corsi/iyengar → "Ciao! Vorrei prenotare una prima lezione di Iyengar."
 - /corsi/ashtanga → "Ciao! Vorrei prenotare una prima lezione di Ashtanga."
 - /corsi/flow → "Ciao! Vorrei prenotare una prima lezione di Flow."
-- /corsi/teen-yoga → "Ciao! Vorrei informazioni su Teen Yoga."
 ## 4. PAGINE — STRUTTURA DETTAGLIATA
 
 ## 4.1 PAGINA `/corsi` (OVERVIEW)
@@ -762,8 +751,6 @@ Cosa cerchi?
 
 #### 4.1.3 Griglia card 3 corsi principali
 
-**Decisione architettura:** Teen Yoga NON è in questa griglia. È in una sezione dedicata sotto, perché ha target diverso (genitori/adolescenti) e merita la sua narrazione separata.
-
 ```
 [Background: #f9f5f0, padding 64px 0 96px 0]
 
@@ -834,39 +821,6 @@ Cosa cerchi?
 - Descrizione: "Pratica fresca, sempre diversa. Muoversi, respirare, lasciare fuori il resto."
 - Bullet: Tutti i livelli · 18–45 anni · Movimento, presenza, libertà
 - Link: /corsi/flow
-
-#### 4.1.4 Sezione Teen Yoga (separata, asimmetrica)
-
-```
-[Background: #faf8f5, padding 96px 0]
-
-[Container]
-
-[Layout 2 colonne 50/50 desktop, stack mobile, gap 64px]
-
-COL SINISTRA (testo):
-
-[Tag, color #d4b5a0]: TEEN YOGA
-
-[Headline, New York serif 40px]
-Per chi sta diventando 
-se stesso.
-
-[Body, Inter 16px line-height 1.7]
-Pratica pensata per adolescenti tra i 12 e i 17 anni. 
-Una via concreta per imparare a gestire stress, postura e 
-concentrazione in una fase della vita dove il corpo e la mente 
-cambiano in fretta.
-
-[Spacing 24px]
-
-[CTA testuale]: Scopri Teen Yoga →
-[Link: /corsi/teen-yoga, color #d4b5a0]
-
-COL DESTRA (immagine):
-[Foto reale o placeholder — adolescenti in pratica, naturale, non posato]
-[Aspect ratio 4:5 verticale]
-```
 
 #### 4.1.5 Sezione "Non sai ancora?"
 
@@ -1309,8 +1263,8 @@ e sera. Trova la lezione giusta per te.
 
 [Label]: Filtra per stile
 
-[5 chip cliccabili centrate, gap 12px, wrap su mobile]
-( Tutti )    ( Iyengar )    ( Ashtanga )    ( Flow )    ( Teen )
+[4 chip cliccabili centrate, gap 12px, wrap su mobile]
+( Tutti )    ( Iyengar )    ( Ashtanga )    ( Flow )
 ```
 
 **Specifiche chip:** stesse di /corsi (chip pillola con stati).
@@ -1339,9 +1293,6 @@ e sera. Trova la lezione giusta per te.
 
 13:00         .          [Iyengar   .          [Iyengar   .          .          .
                           L3]                   L3]
-
-16:30         .          .          [Teen      .          .          .          .
-                                     Yoga]
 
 17:30         .          [Ashtanga  .          [Ashtanga  .          .          [Flow]
                           Mysore]               Mysore]
@@ -1377,7 +1328,6 @@ Hover: background #faf8f5, shadow leggera, cursor pointer
 - Iyengar: `#9c9a66`
 - Ashtanga: `#7a6b5f`
 - Flow: `#b8a68e`
-- Teen: `#d4b5a0`
 
 **Click cella:** apre mini-modal centrato con backdrop blur.
 
@@ -1511,19 +1461,6 @@ fondono. Non serve essere flessibili. Serve voler smettere
 di pensare per un'ora.
 ```
 
-**BLOCCO 4 — TEEN YOGA**
-```
-[Headline]: Teen Yoga — Per chi sta crescendo.
-
-[1 paragrafo, max-width 800px centrato]
-
-Pratica pensata per adolescenti (12–17 anni). Una via 
-concreta per imparare a gestire stress, postura e 
-concentrazione in una fase della vita dove il corpo e la 
-mente cambiano in fretta. Lezione settimanale, gruppo 
-dedicato, ambiente protetto.
-```
-
 #### 4.3.7 Sezione "Non trovi un orario adatto a te?"
 
 ```
@@ -1607,7 +1544,6 @@ const lezioni = [
   // MERCOLEDÌ
   { giorno: 'mer', ora: '7:30', stile: 'flow', tipo: 'Flow', insegnante: 'Giulia', durata: '~60 min' },
   { giorno: 'mer', ora: '8:45', stile: 'iyengar', tipo: 'Livello 1', insegnante: 'Glenda', durata: '~90 min' },
-  { giorno: 'mer', ora: '16:30', stile: 'teen', tipo: 'Teen Yoga', insegnante: '[Teen]', durata: '~60 min' },
   { giorno: 'mer', ora: '18:00', stile: 'iyengar', tipo: 'Livello 2', insegnante: 'Glenda', durata: '~90 min' },
   { giorno: 'mer', ora: '19:30', stile: 'iyengar', tipo: 'Livello 2', insegnante: 'Glenda', durata: '~90 min' },
   
@@ -1632,8 +1568,7 @@ const lezioni = [
 - Iyengar: 8 lezioni/settimana (L1×2, L2×5, L3×2, Soft×1) — sì, 10 totali ricontrolla
 - Ashtanga: 6 lezioni/settimana (Mysore×4, Guidata×2)
 - Flow: 3 lezioni/settimana
-- Teen: 1 lezione/settimana
-- **Totale: 18 lezioni/settimana**
+- **Totale: 17 lezioni/settimana**
 
 **Verifica conteggio Iyengar:**
 - L1: lun 8:45, mer 8:45 → 2
@@ -2211,8 +2146,6 @@ Scopri →
 [Link /corsi/flow]
 ```
 
-**Note:** non si include Teen Yoga (target diverso).
-
 #### 4.4.13 CTA finale
 
 ```
@@ -2689,287 +2622,10 @@ Stessa struttura.
 
 ---
 
-## 4.7 PAGINA `/corsi/teen-yoga`
-
-### Identità visiva
-- Palette dominante: `#d4b5a0` (pesca-terra Teen)
-- Background: `#f9f5f0` alternato `#faf8f5`
-- Mood foto: giovanile ma non infantile, fresco, autentico, senza forzature
-
-### CARATTERISTICA UNICA: TOGGLE GENITORE/TEEN
-
-**Funzionamento:**
-- All'inizio della pagina, sotto l'hero compatto, c'è un toggle
-- Default: "Sono un genitore" attivo
-- Click su "Sono un ragazzo / una ragazza" → cambia tono di voce e contenuti delle sezioni dinamiche
-- La struttura della pagina rimane uguale, cambiano testi ed esempi
-
-### Struttura
-
-#### 4.7.1 Hero (60vh)
-
-```
-[Background: foto adolescenti in pratica, naturale, non posato]
-[Overlay leggero rgba(0,0,0,0.3)]
-
-[Centrato]
-
-[Tag]: TEEN YOGA
-
-[Headline grande]
-Per chi sta diventando 
-se stesso.
-
-[Sotto-headline neutra]
-Yoga per ragazze e ragazzi tra i 12 e i 17 anni.
-```
-
-**Note:** sotto-headline neutra, vale per entrambi i target. Le differenze partono dal toggle.
-
-#### 4.7.2 Toggle (sotto hero)
-
-```
-[Background: #f9f5f0, padding 48px 0]
-
-[Centrato]
-
-[Label sopra]: Per chi stai leggendo?
-
-[Toggle pillola, larghezza ~440px]
-[ Sono un genitore ]    Sono un ragazzo / una ragazza
-
-[Default attivo: "Sono un genitore"]
-```
-
-**Specifiche toggle:**
-- Container: background `#e8e4df`, border-radius 9999px, padding 4px
-- Pillola attiva: background `#d4b5a0`, text `#2a2a2a`, border-radius 9999px (uso colore Teen, non #9c9a66, per coerenza con tag)
-- Pillola inattiva: text `#6b6b6b`, transparent
-- Padding pillola: 12px 24px
-- Animazione switch: 250ms ease-out
-
-**Implementazione tecnica:**
-- Vanilla JS con event listener sul toggle
-- Le sezioni dinamiche hanno attributi `data-content="genitore"` o `data-content="teen"`
-- Default: tutti `data-content="teen"` hanno `display: none`, `data-content="genitore"` `display: block`
-- Click toggle → swap visibility
-
-```javascript
-// Pseudocode
-const toggle = document.querySelector('[data-toggle="teen-genitore"]');
-const elementsGenitore = document.querySelectorAll('[data-content="genitore"]');
-const elementsTeen = document.querySelectorAll('[data-content="teen"]');
-
-toggle.addEventListener('click', (e) => {
-  const target = e.target.dataset.target; // 'genitore' or 'teen'
-  
-  elementsGenitore.forEach(el => {
-    el.style.display = target === 'genitore' ? 'block' : 'none';
-  });
-  elementsTeen.forEach(el => {
-    el.style.display = target === 'teen' ? 'block' : 'none';
-  });
-  
-  // Update active state on toggle
-});
-```
-
-#### 4.7.3 Sezione "A chi è dedicato" (DINAMICA)
-
-**VERSIONE GENITORE (default visibile):**
-
-```
-[data-content="genitore"]
-
-[Tag]: A CHI È DEDICATO
-
-[Headline]: Teen Yoga è adatto a tuo figlio se...
-
-[3 colonne]
-
-PASSA TROPPE ORE              VIVE LO STRESS                CERCA UNO SPAZIO
-DAVANTI A SCHERMI             SCOLASTICO                    DOVE STARE BENE
-
-Tablet, computer,             Ansia da prestazione,         I social, gli schermi,
-smartphone. La                pressione voti, ritmi         le aspettative — tutto
-postura ne risente            intensi. Lo yoga è uno        diventa rumore. Lo yoga
-ogni giorno.                  strumento concreto per        è un'ora di silenzio
-                              imparare a respirare e        e movimento puri.
-                              gestire la tensione.
-```
-
-**VERSIONE TEEN (nascosta default):**
-
-```
-[data-content="teen"]
-
-[Tag]: PER TE SE...
-
-[Headline]: Teen Yoga è per te se...
-
-[3 colonne]
-
-SEI SEMPRE COL                LA SCUOLA TI                   VUOI UN POSTO DOVE 
-COLLO PIEGATO SUL             SVUOTA                         NON DEVI ESSERE
-TELEFONO                                                       BRAVO
-
-Spalle in avanti,             Verifiche, voti,              Niente performance,
-schiena curva, mal             pressione costante.           niente confronti, niente
-di testa serale.               Lo yoga ti dà 60              giudizi. Solo tu, il
-Lo yoga rimette a              minuti senza pensieri,        tappetino, il respiro.
-posto la postura,              senza schermi, senza
-toglie tensioni che            stress.
-nemmeno sai di avere.
-```
-
-#### 4.7.4 Sezione "Cosa otterrai" (DINAMICA)
-
-**VERSIONE GENITORE:**
-
-```
-[Headline]: Cosa cambia con la pratica.
-
-[Griglia 4 colonne]
-
-GESTIONE DELLO STRESS         POSTURA CHE MIGLIORA          CONCENTRAZIONE          AUTOSTIMA NEL CORPO
-
-Strumenti concreti per         A 13-17 anni il corpo         Allenarsi a stare       In un'età di insicurezze,
-calmare l'ansia prima di       cambia in fretta. Lo          presenti per un'ora     riscoprire il proprio
-una verifica o di una          yoga lavora sulla             attiva la stessa         corpo come strumento
-situazione difficile.          struttura, non sulla          capacità necessaria      potente, non da
-                               moda — colonna,               nello studio.            giudicare.
-                               cervicale, spalle.
-```
-
-**VERSIONE TEEN:**
-
-```
-[Headline]: Cosa ti porti a casa.
-
-[Griglia 4 colonne, tono più diretto]
-
-DORMI MEGLIO                   SMETTI DI                      SCUOLA UN PO'           SENTIRSI A POSTO
-                              SENTIRTI                       MENO PESANTE             CON SE STESSI
-Anche se vai a letto           CONTRATTO                                              
-tardi, il sonno è              Quelle tensioni alle           Non ti diventerà         A 15 anni nessuno si
-diverso. Più profondo,         spalle e al collo che          divertente, ma           sente "a posto" sempre.
-ti svegli meno stanco.         hai sempre, vanno via.         imparerai a              Lo yoga ti dà uno spazio
-                               Pian piano.                    respirare prima delle    dove non devi essere
-                                                              verifiche.               nessuno.
-```
-
-#### 4.7.5 Sezione FAQ (DINAMICA)
-
-**VERSIONE GENITORE:**
-
-```
-[Headline]: Domande frequenti.
-
-1. Mio figlio/a non ha mai fatto yoga, può iniziare?
-   Sì. Il Teen Yoga è pensato proprio per principianti. 
-   L'insegnante adatta tutto al gruppo, parte sempre dalle basi.
-
-2. È un ambiente sicuro per adolescenti?
-   Sì. Gruppo dedicato di solo adolescenti, insegnante formato 
-   per questa fascia d'età. Niente adulti misti, niente 
-   pressione, ambiente protetto.
-
-3. Quanto dura la lezione?
-   60 minuti, una volta a settimana (mercoledì 16:30).
-
-4. Posso assistere come genitore o no?
-   Preferiamo che il gruppo sia solo di adolescenti. Aiuta i 
-   ragazzi a sentirsi liberi, a non sentirsi osservati. Se vuoi 
-   parlare con l'insegnante prima o dopo la lezione, sei 
-   benvenuto.
-
-5. C'è una prova gratuita per i ragazzi?
-   La prima lezione è di prova, a 10€. Se tuo figlio/a non si 
-   trova bene, non c'è nessun obbligo. Vogliamo che venga perché 
-   ne ha voglia, non per noi.
-```
-
-**VERSIONE TEEN:**
-
-```
-[Headline]: Domande che probabilmente hai.
-
-1. Devo essere flessibile o sportivo? Spoiler: no.
-   Tipo per niente. Lo yoga lavora con il corpo che hai oggi, 
-   non con quello che pensi di dover avere. Se non riesci a 
-   toccarti i piedi, va benissimo. Davvero.
-
-2. Sarò il/la più imbranato/a della classe?
-   No. Il gruppo è di gente come te — alcuni alla prima volta, 
-   alcuni che vengono da 6 mesi, ma nessuno che ti guarda. 
-   L'insegnante è cool e rispetta i tempi di ognuno.
-
-3. Devo dire cose tipo "namasté" o robe spirituali?
-   No. Il nostro Teen Yoga è una pratica vera, non una scena 
-   da film. Si lavora sul corpo, sul respiro, sul presente. 
-   Niente forzatura.
-
-4. I miei amici possono venire con me?
-   Assolutamente sì. Anzi, è meglio. Spesso si crea un piccolo 
-   gruppo di amici che vengono insieme.
-
-5. Quanto costa?
-   La prima lezione è 10€ (prova). Se vuoi continuare, c'è uno 
-   sconto specifico per teen — chiedici i dettagli.
-```
-
-#### 4.7.6 Sezioni STATICHE (uguali per entrambi)
-
-**Insegnante:**
-```
-[Tag]: L'INSEGNANTE
-[1 micro-card del/della Teen Yoga insegnante]
-[PLACEHOLDER nome — da recuperare]
-```
-
-**Come si svolge una lezione (4 step):**
-```
-01                    02                     03                     04
-ARRIVI                COMINCIAMO IN          PRATICA INSIEME        CHIUSURA
-                      CERCHIO                                       
-
-Lo spogliatoio è      Brevissimo check-in,   60 minuti di pratica   5 minuti di
-tuo, ti cambi,        come state, cosa       guidata, posizioni     rilassamento.
-prendi un              avete in giro per      adattate al gruppo,    Esci sereno e
-tappetino.            la testa. 2 minuti,    movimento, respiro,    pronto per il resto
-                      poi via.               qualche risata.        della giornata.
-```
-
-**Orari:**
-```
-[Lista compatta, centrata]
-
-Teen Yoga
-Mercoledì 16:30 (60 min)
-```
-
-**CTA finale:**
-
-```
-[Background: #d4b5a0, text #2a2a2a, padding 96px 0]
-[Note: usiamo il colore Teen come background CTA finale per coerenza visiva con la pagina]
-
-[Centrato]
-
-[Headline]: Vieni a una lezione.
-
-[Sotto-headline]
-Prima lezione di prova a 10€. Senza impegno.
-
-[CTA]: Scrivici su WhatsApp →
-[Link WhatsApp con messaggio: "Ciao! Vorrei informazioni su Teen Yoga."]
-
-[Microcopy]: Risposta entro 1 ora · Cancellabile fino a 24h prima
-```
 ## 4.8 PAGINA `/chi-siamo`
 
 ### Filosofia
-Pagina narrativa, non promozionale. Racconta identità del brand. Glenda ha sezione dedicata e prominente (è il volto del brand). Gli altri 3 insegnanti seguono in griglia.
+Pagina narrativa, non promozionale. Racconta identità del brand. Glenda ha sezione dedicata e prominente (è il volto del brand). Gli altri 2 insegnanti seguono in griglia.
 
 ### Struttura completa
 
@@ -3055,8 +2711,7 @@ Le pratiche principali sono Iyengar e Ashtanga, entrambe rare
 sul territorio. Le persone arrivano da lontano per noi.
 
 A queste si aggiunge il Flow, una pratica complementare per 
-chi cerca movimento più libero, e il Teen Yoga per i nostri 
-ragazzi.
+chi cerca movimento più libero.
 
 Ma quello che ci tiene insieme non sono le tecniche — è 
 l'idea che lo yoga si vive in un gruppo. Una tribù. 
@@ -3189,7 +2844,7 @@ Hover state:
 - Card lift 4px, shadow #shadow-md
 ```
 
-**3 card per:**
+**2 card per:**
 
 ```
 CARD 1 — GIULIA
@@ -3203,12 +2858,6 @@ Tag: ASHTANGA (color #7a6b5f)
 Insegna Ashtanga dal [PLACEHOLDER]
 Citazione: [PLACEHOLDER]
 Link: /insegnanti/victor
-
-CARD 3 — [TEEN INSEGNANTE]
-Tag: TEEN YOGA (color #d4b5a0)
-Insegna dal [PLACEHOLDER]
-Citazione: [PLACEHOLDER]
-Link: /insegnanti/teen
 ```
 
 #### 4.8.6 Lo studio (luogo fisico)
@@ -3325,9 +2974,9 @@ Profilo individuale di ogni insegnante. Trust building. Fa avvicinare le persone
 
 ### Template comune
 
-Tutte le 4 pagine seguono lo stesso template, con varianti:
+Tutte le 3 pagine seguono lo stesso template, con varianti:
 - **Glenda:** versione completa, dettagliata, prominente (è il volto del brand)
-- **Giulia, Victor, Teen:** versione semplificata ma comunque ricca
+- **Giulia, Victor:** versione semplificata ma comunque ricca
 
 ### Struttura template
 
@@ -3388,7 +3037,7 @@ Insegna [stile] dal [PLACEHOLDER anno]
 
 **Differenza tra Glenda e gli altri:**
 - Glenda: 5-6 paragrafi più ricchi
-- Giulia/Victor/Teen: 4 paragrafi più concisi
+- Giulia/Victor: 4 paragrafi più concisi
 
 #### 4.9.3 Sezione "La mia filosofia"
 
@@ -3467,12 +3116,6 @@ Mar 19:00                      Mar 17:30
 Gio 19:00                      Gio 17:30
                                Ven 7:00
                                Sab 8:30
-```
-
-**[Teen] (Teen Yoga):**
-```
-TEEN YOGA
-Mer 16:30
 ```
 
 #### 4.9.6 CTA finale
@@ -5112,8 +4755,6 @@ const messaggi = {
     "Ciao! Vorrei prenotare una prima lezione di Ashtanga.",
   primaLezioneFlow: 
     "Ciao! Vorrei prenotare una prima lezione di Flow.",
-  primaLezioneTeen: 
-    "Ciao! Vorrei informazioni su Teen Yoga.",
   
   // LEZIONI SPECIFICHE PER LIVELLO IYENGAR (CTA sui tab livelli)
   iyengarL1: 
@@ -5344,33 +4985,12 @@ corsi_che_tiene:
       - "Sabato 8:30"
 ```
 
-### 7.4 [Teen — nome da recuperare]
-
-```yaml
-nome: "[PLACEHOLDER]"
-slug: "teen"
-stili: ["teen"]
-anno_inizio_insegnamento: "[PLACEHOLDER]"
-citazione: "[PLACEHOLDER]"
-bio_breve: "[PLACEHOLDER]"
-bio_completa: |
-  [PLACEHOLDER — 4 paragrafi, tono adatto a leggibilità per genitori e adolescenti]
-filosofia: |
-  [PLACEHOLDER]
-certificazioni:
-  - "[PLACEHOLDER]"
-corsi_che_tiene:
-  teen:
-    - "Mercoledì 16:30"
-```
-
 ⚠️ **AZIONE RICHIESTA UTENTE:**
-1. Recuperare nome dell'insegnante Teen Yoga
-2. Compilare tutte le bio (Glenda lunga, altri 3 più brevi)
-3. Verificare se Glenda insegna ANCHE Ashtanga oltre a Iyengar
-4. Recuperare anni di inizio insegnamento per ciascuno
-5. Compilare certificazioni reali
-6. Fornire foto reali (formato 4:5 verticale, qualità alta)
+1. Compilare tutte le bio (Glenda lunga, altri 2 più brevi)
+2. Verificare se Glenda insegna ANCHE Ashtanga oltre a Iyengar
+3. Recuperare anni di inizio insegnamento per ciascuno
+4. Compilare certificazioni reali
+5. Fornire foto reali (formato 4:5 verticale, qualità alta)
 ## 8. SEO E SCHEMA.ORG
 
 ### 8.1 Strategia SEO generale
@@ -5431,18 +5051,16 @@ corsi_che_tiene:
 | Pagina | Title | Description (max 155 caratteri) |
 |---|---|---|
 | `/` | Yoga Tribù — Studio yoga professionale a Cassola Veneto | Studio yoga a Cassola Veneto. Iyengar, Ashtanga, Flow con insegnanti certificati. Risolvi dolori reali con pratica tradizionale. |
-| `/corsi` | I corsi — Yoga Tribù | Iyengar, Ashtanga, Flow e Teen Yoga a Cassola Veneto. Trova lo stile giusto per la fase di vita in cui sei. |
+| `/corsi` | I corsi — Yoga Tribù | Iyengar, Ashtanga e Flow a Cassola Veneto. Trova lo stile giusto per la fase di vita in cui sei. |
 | `/corsi/iyengar` | Iyengar Yoga a Cassola Veneto — Yoga Tribù | Pratica tradizionale Iyengar con insegnanti certificati. Risolvi dolori cronici di schiena, spalle, ginocchia con tecnica precisa. |
 | `/corsi/ashtanga` | Ashtanga Yoga a Cassola Veneto — Yoga Tribù | Ashtanga Vinyasa Yoga, Guidata e Mysore. Pratica costante per disciplina, forza e silenzio interiore. |
 | `/corsi/flow` | Flow Yoga a Cassola Veneto — Yoga Tribù | Flow Yoga: pratica fluida e sempre diversa. Movimento, respiro, libertà — un'ora per smettere di pensare. |
-| `/corsi/teen-yoga` | Teen Yoga per adolescenti — Yoga Tribù | Yoga per ragazzi e ragazze tra i 12 e 17 anni. Gestione dello stress, postura, concentrazione in un ambiente protetto. |
 | `/abbonamenti` | Abbonamenti e prezzi — Yoga Tribù | Prima lezione 10€, pacchetti da 10 e 20 lezioni, lezioni private. Tutti gli stili, nessun vincolo annuale. |
 | `/orari` | Orari delle lezioni — Yoga Tribù | Lezioni di yoga a Cassola Veneto ogni giorno della settimana. Iyengar, Ashtanga, Flow — mattina e sera. |
 | `/chi-siamo` | Chi siamo — Yoga Tribù | Studio yoga a Cassola Veneto. Insegnanti formati per anni in Iyengar, Ashtanga e Flow. Una tribù vera, non una palestra. |
 | `/insegnanti/glenda` | Glenda — Insegnante Iyengar e Ashtanga — Yoga Tribù | [PLACEHOLDER — basato su bio reale] |
 | `/insegnanti/giulia` | Giulia — Insegnante Flow — Yoga Tribù | [PLACEHOLDER] |
 | `/insegnanti/victor` | Victor — Insegnante Ashtanga — Yoga Tribù | [PLACEHOLDER] |
-| `/insegnanti/teen` | [PLACEHOLDER] — Insegnante Teen Yoga — Yoga Tribù | [PLACEHOLDER] |
 | `/eventi` | Eventi e ritiri — Yoga Tribù | Estate in Villa, ritiri, workshop mensili. Esperienze yoga immersive a Cassola Veneto e in Italia. |
 | `/eventi/estate-in-villa` | Estate in Villa 2026 — Yoga Tribù | Una settimana di pratica yoga sotto il porticato di una villa. Iyengar, Ashtanga, Flow e meditazione all'aperto. |
 | `/quiz` | Quale yoga fa per te? — Yoga Tribù | Quiz: 5 domande, 60 secondi. Scopri quale stile yoga è giusto per te tra Iyengar, Ashtanga e Flow. |
@@ -5806,7 +5424,7 @@ Sitemap: https://yogatribu.it/sitemap-index.xml
 
 **`Tag.astro`**
 - Tag uppercase piccolo (12px)
-- Props: `color` (default ocra | iyengar | ashtanga | flow | teen)
+- Props: `color` (default ocra | iyengar | ashtanga | flow)
 
 **`Heading.astro`**
 - Props: `level` (1-4), `serif` (boolean, default true), `italic`
@@ -5901,10 +5519,7 @@ Sitemap: https://yogatribu.it/sitemap-index.xml
 - Switch tra 2 set di card
 
 **`ScheduleFilters.astro`** — Filtri stile per griglia orari
-- 5 chip cliccabili (Tutti, Iyengar, Ashtanga, Flow, Teen)
-
-**`TeenToggle.astro`** — Toggle Genitore / Teen (in /corsi/teen-yoga)
-- Switch contenuti dinamici basati su data-content
+- 4 chip cliccabili (Tutti, Iyengar, Ashtanga, Flow)
 
 ---
 
@@ -5929,7 +5544,6 @@ module.exports = {
         iyengar: '#9c9a66',
         ashtanga: '#7a6b5f',
         flow: '#b8a68e',
-        teen: '#d4b5a0',
         
         // Testo
         'text-main': '#2a2a2a',
@@ -6238,7 +5852,6 @@ Per foto interne dello studio con persone presenti: consenso o foto in cui le pe
 - [ ] Foto Estate in Villa (edizioni passate)
 - [ ] Almeno 3 testimonianze reali con foto e consenso
 - [ ] Bio completa di Glenda (5-6 paragrafi)
-- [ ] Verifica nome insegnante Teen Yoga
 - [ ] P. IVA 04505320244 e intestazione "Antico Glenda Francesca Romana" confermate in footer e privacy
 - [ ] Email aziendale configurata e linkata
 - [ ] Indirizzo Google Maps verificato
@@ -6307,7 +5920,6 @@ Per foto interne dello studio con persone presenti: consenso o foto in cui le pe
 - [ ] Menu mobile si apre/chiude con tap
 - [ ] Sticky CTA su pagine corso si nasconde/mostra correttamente
 - [ ] Toggle In Studio / Private funzionante in /abbonamenti
-- [ ] Toggle Genitore / Teen funzionante in /corsi/teen-yoga
 - [ ] Tab livelli Iyengar funzionante
 - [ ] Tab Guidata/Mysore Ashtanga funzionante
 - [ ] Filtri stile in /orari funzionano

@@ -18,14 +18,13 @@ const STILE_TO_SLUG: Record<string, string> = {
   'iyengar': 'iyengar',
   'ashtanga': 'ashtanga',
   'flow': 'vinyasa',
-  'teen': 'teen-yoga',
   'workshop': 'workshop',
   'kundalini': 'kundalini',
 };
 
-// Allineato al volantino orari (da settembre 2026). Flow e Teen Yoga non
-// sono nel volantino (copre solo Iyengar/Ashtanga/Approfondimenti): restano
-// come prima, sono comunque nascosti finché non sono in PRATICHE_ATTIVE.
+// Allineato al volantino orari (da settembre 2026). Il Vinyasa non è
+// nel volantino (copre solo Iyengar/Ashtanga/Approfondimenti): resta come prima,
+// è comunque nascosto finché non è in PRATICHE_ATTIVE.
 const tutteLeLezioni = [
   // LUNEDÌ
   { giorno: 'lun', ora: '7:00',  stile: 'iyengar',  tipo: 'Flessibilità', insegnante: 'Glenda', durata: '75 min' },
@@ -50,7 +49,6 @@ const tutteLeLezioni = [
   { giorno: 'gio', ora: '19:00', stile: 'ashtanga', tipo: 'Guidata',   insegnante: 'Victor', durata: '75 min' },
   // VENERDÌ
   { giorno: 'ven', ora: '7:00',  stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
-  { giorno: 'ven', ora: '17:00', stile: 'teen',     tipo: 'Teen Yoga', insegnante: 'Asia',   durata: '60 min' },
   // SABATO
   { giorno: 'sab', ora: '8:30',  stile: 'ashtanga', tipo: 'Mysore',    insegnante: 'Victor', durata: '60-90 min' },
   { giorno: 'sab', ora: '10:00', stile: 'flow',     tipo: 'Vinyasa',   insegnante: 'Giulia', durata: '60 min' },
@@ -65,7 +63,6 @@ const tuttiStiliLegenda = [
   { stile: 'iyengar', label: 'Iyengar',   color: '#9c9a66' },
   { stile: 'ashtanga', label: 'Ashtanga', color: '#7a6b5f' },
   { stile: 'flow',     label: 'Vinyasa',  color: '#b8a68e' },
-  { stile: 'teen',     label: 'Teen Yoga', color: '#d4b5a0' },
   { stile: 'kundalini', label: 'Kundalini', color: '#8c7ba0' },
 ];
 const legendaAttiva = tuttiStiliLegenda.filter(s => PRATICHE_ATTIVE.includes(STILE_TO_SLUG[s.stile] ?? s.stile));

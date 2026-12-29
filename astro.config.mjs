@@ -11,9 +11,7 @@ const pagesExcludedFromSitemap = new Set([
   '/quiz/',
   '/recensione/',
   '/pratiche/flow/',
-  '/pratiche/teen-yoga/',
   '/pratiche/vinyasa/',
-  '/insegnanti/asia/',
   '/insegnanti/giulia/',
   '/insegnanti/mattia/',
 ]);
@@ -38,7 +36,10 @@ export default defineConfig({
     '/corsi/iyengar': '/pratiche/iyengar',
     '/corsi/ashtanga': '/pratiche/ashtanga',
     '/corsi/vinyasa': '/pratiche/vinyasa',
-    '/corsi/teen-yoga': '/pratiche/teen-yoga',
+    // Pagine tolte: chi ha il vecchio link arriva all'elenco
+    '/corsi/teen-yoga': '/pratiche',
+    '/pratiche/teen-yoga': '/pratiche',
+    '/insegnanti/asia': '/chi-siamo',
     '/corsi/salute-femminile': '/pratiche/salute-femminile',
   },
 });
