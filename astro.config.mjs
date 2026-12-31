@@ -36,10 +36,6 @@ export default defineConfig({
     '/corsi/iyengar': '/pratiche/iyengar',
     '/corsi/ashtanga': '/pratiche/ashtanga',
     '/corsi/vinyasa': '/pratiche/vinyasa',
-    // Pagine tolte: chi ha il vecchio link arriva all'elenco
-    '/corsi/teen-yoga': '/pratiche',
-    '/pratiche/teen-yoga': '/pratiche',
-    '/insegnanti/asia': '/chi-siamo',
     '/corsi/salute-femminile': '/pratiche/salute-femminile',
   },
 });
